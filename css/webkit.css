@@ -39,7 +39,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* ---------- Window ---------- */
 
-html, body { background: var(--web-page) !important; }
+html, body { background: var(--web-wait, var(--web-page)) !important; }
 
 /* A native window has no page artwork. */
 :is(
@@ -59,12 +59,16 @@ html, body { background: var(--web-page) !important; }
 }
 ::-webkit-scrollbar-thumb:hover { background-color: light-dark(rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.42)); }
 
-/* Hide the page until it has been recoloured, but never for long: scripts can be off, and never run at checkout. */
-@media (prefers-color-scheme: light) {
-	html:not([data-tahoe-recolored]) { background: #f5f5f7 !important; }
-}
+/*
+ * Hide the page until it has been recoloured. Both animations end by themselves, because scripts can
+ * be off and never run at checkout: the page is then shown as it is, in its dark colours.
+ */
 html:not([data-tahoe-recolored]) body { animation: tahoe-wait 0.7s step-end; }
 @keyframes tahoe-wait { from { opacity: 0; } }
+@media (prefers-color-scheme: light) {
+	html:not([data-tahoe-recolored]) { animation: tahoe-wait-page 0.7s step-end; }
+}
+@keyframes tahoe-wait-page { from { --web-wait: #f5f5f7; } }
 
 /* ---------- Toolbar ---------- */
 

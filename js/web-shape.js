@@ -112,7 +112,9 @@ export const web = {
 
 	normalise(property, value) {
 		if (scaleStep(property, value)) return '';
-		if (property.startsWith('--') || value.includes('url(')) return value;
+		/* A variable called white should stay white; one for a text colour should not. */
+		if (property.startsWith('--')) return /color/i.test(property) && !/white|black/i.test(property) ? named(value.trim()) : value;
+		if (value.includes('url(')) return value;
 		if (property === 'background-image' && flatten(value)) return '';
 		return named(value.replace(/\b(white|black)\b/g, (name) => NAMED[name]));
 	},

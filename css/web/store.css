@@ -127,3 +127,14 @@ a.linkbar:hover, a.game_area_details_specs_ctn:hover { background: var(--fill) !
 .payment_method_box { border: 0 !important; border-radius: 7px; background: var(--fill) !important; }
 .nav_item { border: 0 !important; border-radius: 7px; }
 .nav_item.active { background: var(--fill-hover) !important; }
+
+/* ---------- Hover previews ---------- */
+
+.game_hover_box {
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: light-dark(#fff, #2c2c2e) !important;
+	box-shadow: var(--web-hairline), 0 10px 30px rgba(0, 0, 0, 0.28) !important;
+}
+.hover_arrow_left, .hover_arrow_right { display: none !important; }
+.hover_review_summary { border-radius: 7px; }

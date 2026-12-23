@@ -247,17 +247,28 @@ html body .Shared_Radio_Group {
 }
 
 html body .Shared_Radio_Group .RadioButton {
-	height: 26px;
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0 0.3em;
+	box-sizing: border-box;
+	height: auto;
+	min-height: 28px;
 	margin: 0;
+	padding: 4px 10px;
 	border: 0;
 	border-radius: 999px;
 	background: none;
 	box-shadow: none;
 	color: var(--label);
 	font-size: 13px;
-	line-height: 26px;
+	line-height: 16px;
 	text-shadow: none;
 }
+
+html body .Shared_Radio_Group .RadioButton > br { display: none; }
+html body .Shared_Radio_Group .RadioButton > span { line-height: inherit; }
 
 html body .Shared_Radio_Group .RadioButton::before,
 html body .Shared_Radio_Group .RadioButton::after { display: none; }
@@ -296,6 +307,20 @@ html.ContextMenuPopup .DialogMenuPosition {
 }
 
 html .contextMenu .contextMenuContents { background: none !important; }
+
+/* Steam draws a second frame inside the notifications menu. */
+html .contextMenu .contextMenuContents.NotificationsMenu { border: 0; box-shadow: none; }
+
+html .NotificationHeader .AllNotificationsButton {
+	padding: 5px 14px;
+	border-radius: 999px;
+	background: var(--fill);
+	color: var(--label);
+	font: 500 13px/18px var(--font);
+}
+
+html .NotificationHeader .AllNotificationsButton:hover { background: var(--fill-hover); }
+html .NotificationHeader .AllNotificationsButton:active { background: var(--fill-press); }
 
 /* Space between a menu and the button it hangs from, on whichever side it opens. */
 html:not(.ContextMenuPopup) .contextMenu { margin: var(--menu-gap) 0; }
@@ -356,6 +381,11 @@ html .ModalPosition_Content .ModalDialog {
 
 html .ModalPosition_TopBar { display: none; }
 
+/* A dialog in its own window: macOS rounds the corners, and the content starts below the traffic lights. */
+html.ModalDialogPopup .PopupFullWindow > .ModalPosition > .ModalPosition_Content > .DialogContent { border-radius: 0; }
+html.ModalDialogPopup .PopupFullWindow > .title-area.OSX ~ .ModalPosition > .ModalPosition_Content > .DialogContent { padding-top: var(--toolbar-h); }
+html.ModalDialogPopup .title-area.OSX { align-items: flex-start; }
+
 /* ---- Dropdown lists: the outer box scrolls, so it carries the material ---- */
 html .DialogMenuPosition:has(> .DialogDropDownMenu) {
 	box-sizing: border-box;
@@ -407,3 +437,23 @@ html :is(.TextToolTip, .ToolTipCustom) {
 
 html .ToolTipCustom .ToolTipTitle { color: var(--label); font-weight: 600; }
 html .ToolTipCustom .ToolTipInsetContent { color: var(--label-2); }
+
+/* ---- Notifications: laid out like a macOS banner ---- */
+html .DesktopToastPopup { height: 100%; background: var(--glass-menu); }
+html .DesktopToastPopup::before { background: var(--fill); }
+html .DesktopToastPopup:hover::before { opacity: 1; }
+html .DesktopToastPopup .DesktopToastBackground { display: none; }
+
+html .DesktopToastPopup .StandardLogoDimensions > * { border-radius: 10px; overflow: hidden; }
+html .DesktopToastPopup .StandardLogoDimensions img { border-radius: 7px; }
+
+html .DesktopToastTemplate .Title {
+	color: var(--label);
+	font: 600 12px/16px var(--font);
+}
+
+html .DesktopToastTemplate .Icon { color: var(--label-2); }
+html .DesktopToastTemplate .StandardNotificationDescription { color: var(--label); font: 500 12px/15px var(--font); }
+html .DesktopToastTemplate .StandardNotificationSubText { color: var(--label-2); font: 400 11px/14px var(--font); }
+
+html input.DialogInput::placeholder { color: var(--label-2); font-style: normal; }

@@ -13,16 +13,57 @@ html .LeftListSizableContainer {
 	background: none;
 }
 
+/* Around the pane, artwork is softened like it is under the toolbar, so that no hard strip shows. */
+html .LeftListSizableContainer::before,
+html .LeftListSizableContainer::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+html .LeftListSizableContainer::before {
+	right: -1px; /* no gap before the toolbar's own fade */
+	bottom: auto;
+	height: calc(var(--toolbar-h) + 10px);
+	background: linear-gradient(light-dark(rgba(255, 255, 255, 0.4), rgba(30, 30, 32, 0.35)), transparent);
+	backdrop-filter: blur(6px);
+	mask: linear-gradient(#000 25%, transparent);
+}
+
+html .LeftListSizableContainer::after {
+	z-index: -1;
+	backdrop-filter: blur(30px);
+	mask: linear-gradient(to right, #000 40%, transparent);
+}
+
+/* The glass is on ::before, so that the filter panel can open outside the pane. */
 html .LeftListSizableContainer > .Container {
+	position: relative;
+	isolation: isolate;
+	z-index: 1;
 	box-sizing: border-box;
 	height: calc(100% - 16px);
 	margin: 8px 0 8px 8px;
 	padding-top: 44px;
-	overflow: hidden;
+	overflow: visible;
+	background: none;
+}
+
+html .LeftListSizableContainer > .Container::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
 	border-radius: var(--radius-window);
 	background: var(--glass-thick);
 	box-shadow: var(--glass-rim), var(--glass-lift);
 	backdrop-filter: blur(36px) saturate(190%);
+}
+
+html .LeftListSizableContainer > .Container > .Container:last-child {
+	border-radius: 0 0 var(--radius-window) var(--radius-window);
+	overflow: hidden;
 }
 
 html .LibraryWindowDivider { z-index: 6; background: transparent; }
@@ -89,10 +130,61 @@ html .LeftListSizableContainer .Container:has(> .SearchInput):focus-within {
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mac-accent) 45%, transparent);
 }
 
-html .LeftListSizableContainer .AdvancedSearchButton { background: none; box-shadow: none; }
+html .LeftListSizableContainer .Container:has(> .SearchInput):hover { background: var(--fill-hover); }
+html .LeftListSizableContainer .SearchInput { min-height: 30px; }
+
+html .LeftListSizableContainer .SearchInput input.DialogInput:hover {
+	background-color: transparent;
+	box-shadow: none;
+}
+
+html .LeftListSizableContainer .SearchInput line { stroke: var(--label-2); }
+
+html .LeftListSizableContainer .Container > .AdvancedSearchContainer.AdvancedSearchContainer:is(*, :hover) {
+	height: 30px;
+	border-radius: 0;
+	background: none;
+}
+
+html .LeftListSizableContainer .AdvancedSearchContainer .AdvancedSearchButton.AdvancedSearchButton {
+	box-sizing: border-box;
+	min-width: 0;
+	width: 24px;
+	height: 24px;
+	margin: 3px 4px;
+	border-radius: 50%;
+	background: none;
+	box-shadow: none;
+}
+
+html .LeftListSizableContainer .AdvancedSearchContainer .AdvancedSearchButton.AdvancedSearchButton > div { display: flex; }
+html .LeftListSizableContainer .AdvancedSearchContainer .AdvancedSearchButton.AdvancedSearchButton svg { width: 16px; height: 16px; margin: 0; }
+html .LeftListSizableContainer .AdvancedSearchContainer .AdvancedSearchButton.AdvancedSearchButton svg path { fill: var(--label-2); }
+html .LeftListSizableContainer .AdvancedSearchContainer .AdvancedSearchButton.AdvancedSearchButton:hover { background: var(--fill-hover); }
+html .LeftListSizableContainer .AdvancedSearchContainer.Extended .AdvancedSearchButton.AdvancedSearchButton { background: var(--mac-accent); }
+html .LeftListSizableContainer .AdvancedSearchContainer.Extended .AdvancedSearchButton.AdvancedSearchButton svg path { fill: #fff; }
+
+html .AdvancedSearchContainer .AdvancedSearchPaneContainer.AdvancedSearchPaneContainer::before { display: none; } /* the square joint between button and panel */
+
+html .AdvancedSearchContainer .AdvancedSearchPaneContainer .AdvancedSearchPane.AdvancedSearchPane {
+	margin-inline-start: 8px;
+	border-radius: 14px;
+	background: var(--glass-thick);
+	box-shadow: var(--glass-rim), 0 12px 40px rgba(0, 0, 0, 0.26);
+	backdrop-filter: blur(36px) saturate(190%);
+	color: var(--label);
+	font-family: var(--font);
+}
+
+html .AdvancedSearchPane :is(input, .DialogCheckbox_Container, .Row) {
+	font-family: var(--font);
+	font-style: normal;
+	font-weight: 400;
+}
 
 /* Rows. The virtualised list fixes row height, so shape only the inside. */
 html .LeftListSizableContainer .CollapseIconParent {
+	align-items: center;
 	background: none;
 	box-shadow: none;
 }
@@ -107,6 +199,12 @@ html .LeftListSizableContainer .CollapseIconParent .SectionName {
 
 html .LeftListSizableContainer .SectionCount { color: var(--label-3); font-size: 11px; }
 html .LeftListSizableContainer .SectionRule { visibility: hidden; }
+
+/* One centre line for the plus or minus, the name and the count. */
+html .LeftListSizableContainer .CollapseIconParent > .Container { display: flex; align-items: center; height: 100%; }
+html .LeftListSizableContainer .CollapseIconParent > .Container > svg { margin-block: 0; }
+html .LeftListSizableContainer .CollapseIconParent > .SectionHeaderContent { align-items: center; padding-block: 0; }
+html .LeftListSizableContainer .CollapseIconParent :is(.SectionName, .SectionCount) { height: 16px; margin-block: 0; line-height: 16px; }
 
 html .LeftListSizableContainer .Container:has(> .GameListEntryContainer) {
 	box-sizing: border-box;
@@ -169,7 +267,34 @@ html .PartnerEventRowCapsule_Container,
 html .PartnerEventRowCapsule_MainImageContainer,
 html .PartnerEventRowCapsule_MainImage { border-radius: var(--radius-card); }
 
-html .GameIconAndName { border-radius: 10px; overflow: hidden; }
+html .GameIconAndName {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	height: 24px;
+	padding: 0 10px 0 4px;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+html .GameIconAndName > .GameIcon { width: 16px; height: 16px; border-radius: 4px; overflow: hidden; }
+html .GameIconAndName > .GameIcon img { width: 16px; height: 16px; }
+html .GameIconAndName > :not(.GameIcon) { display: flex; align-items: center; height: auto; padding: 0; line-height: 16px; }
+
+/* News: hovering blurs the picture behind a summary. */
+html .PartnerEventRowCapsule_Container,
+html .PartnerEventRowCapsule_Container :is(.PartnerEventRowCapsule_MainImageContainer, .EventSummaryContainer) { border-radius: 12px; overflow: hidden; }
+
+html .PartnerEventRowCapsule_Container.HoversEnabled:hover .EventSummaryContainer { background: rgba(28, 28, 30, 0.72); }
+
+html .EventSummaryContainer .EventSummaryType {
+	color: rgba(255, 255, 255, 0.6);
+	font: 600 11px/14px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .EventSummaryContainer .EventSummaryText { font: 400 13px/18px var(--font); }
 
 html .AppPortraitBanner {
 	border-radius: 0 0 8px 8px;
@@ -228,6 +353,36 @@ html .PlayButtonContainer.Green .PlayButton {
 	background: light-dark(#30b950, #30b950);
 	box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(48, 185, 80, 0.3);
 }
+
+/* The arrow beside it, for choosing another computer: Steam draws it as the button's square end. */
+html .PlayButtonContainer > .StreamingSelector {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	margin-left: 8px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--mac-accent);
+	box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 2px 8px color-mix(in srgb, var(--mac-accent) 30%, transparent);
+	color: #fff;
+}
+
+html .PlayButtonContainer.Green > .StreamingSelector {
+	background: #30b950;
+	box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(48, 185, 80, 0.3);
+}
+
+html .PlayButtonContainer > .StreamingSelector > svg { display: none; }
+
+html .PlayButtonContainer > .StreamingSelector::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.8 5l4.2 4.2L11.2 5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html .PlayButtonContainer > .StreamingSelector:hover { filter: brightness(1.07); }
 
 html .PlayButtonContainer .PlayButton:hover { filter: brightness(1.07); }
 html .PlayButtonContainer .PlayButton:active { transform: scale(0.97); }
@@ -363,6 +518,21 @@ html .ItemLists .SectionTitle .Title {
 html .ItemLists .SectionTitle .Count { color: var(--label-3); font-size: 15px; font-weight: 500; }
 html .ItemLists .SectionTitle .Rule { background: none; }
 html .ItemLists .SectionItem { border-radius: 12px; }
+
+html body .RemoveAllButton.RemoveAllButton.RemoveAllButton.DialogButton:enabled {
+	box-sizing: border-box;
+	min-width: 0;
+	min-height: 30px;
+	padding: 6px 18px;
+	border-radius: 999px;
+	background: var(--fill);
+	color: var(--label);
+	font: 500 13px/18px var(--font);
+}
+
+html body .RemoveAllButton.RemoveAllButton.RemoveAllButton.DialogButton:enabled:hover { background: var(--fill-hover); }
+html body .RemoveAllButton.RemoveAllButton.RemoveAllButton.DialogButton:enabled:active { background: var(--fill-press); }
+
 html .ItemLists .DownloadItemName { font-size: 14px; font-weight: 500; }
 
 html :is(.TopSection, .ItemLists) button.Button.DialogButton {
@@ -381,6 +551,22 @@ html :is(.TopSection, .ItemLists) button.Button.DialogButton {
 
 html :is(.TopSection, .ItemLists) button.Button.DialogButton:hover { background: var(--fill-hover) !important; }
 html :is(.TopSection, .ItemLists) button.Button.DialogButton svg { width: 16px; height: 16px; }
+
+/* Download now is tinted; pause and resume, on the running download, are filled. */
+html .SectionItem button.Button.DialogButton:not(.RemoveFromQueue) {
+	background: color-mix(in srgb, var(--mac-accent) 14%, transparent) !important;
+	color: var(--mac-accent) !important;
+}
+
+html .SectionItem button.Button.DialogButton:not(.RemoveFromQueue):hover { background: color-mix(in srgb, var(--mac-accent) 24%, transparent) !important; }
+
+html .SectionItem.Active button.Button.DialogButton:not(.RemoveFromQueue) {
+	background: var(--mac-accent) !important;
+	color: #fff !important;
+}
+
+html .SectionItem.Active button.Button.DialogButton:not(.RemoveFromQueue):hover { background: color-mix(in srgb, var(--mac-accent) 88%, light-dark(black, white)) !important; }
+html .SectionItem button.Button.DialogButton:not(.RemoveFromQueue) svg { color: inherit !important; }
 
 /* ---- Hover preview: sits over game screenshots, so it stays dark ---- */
 html .HoverPosition .AppPortraitHover {
@@ -410,7 +596,8 @@ html .MainPanel .BasicHomeDropDownControlButton {
 }
 html .MainPanel .SortingDropDownLabel { font-size: 12px; letter-spacing: 0; text-transform: none; }
 html .MainPanel .SortingDropDown .DialogDropDown { padding: 0 8px; background: var(--fill); }
-html .MainPanel .SortingDropDown .DialogDropDown_CurrentDisplay { background: none; font-size: 12px; }
+html .MainPanel .SortingDropDown :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) { background: none; }
+html .MainPanel .SortingDropDown .DialogDropDown_CurrentDisplay { font-size: 12px; }
 html .MainPanel .PlayNextSubHead { color: var(--label-2); font-weight: 400; letter-spacing: 0; }
 
 /* ---- Collections: the list, and one collection ---- */
@@ -445,3 +632,47 @@ html .MainPanel .Collection:not(.NewCollection) {
 
 html .MainPanel .Collection:not(.NewCollection) .CollectionLabel,
 html .MainPanel .Collection:not(.NewCollection) .CollectionLabel * { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+
+/* The value a shelf is sorted by, under each cover. Steam draws the award in the badge's own blue. */
+html .LibraryItemBoxSubscript {
+	padding-inline: 10px;
+	border-radius: 999px;
+	font: 500 11px/16px var(--font);
+	letter-spacing: 0;
+}
+
+html .LibraryItemBoxSubscript.CompletedGroups { gap: 5px; }
+
+html .LibraryItemBoxSubscript.AllAchieved {
+	--award-base-color: #fff;
+	--award-dlc-color: rgba(255, 255, 255, 0.7);
+	background: var(--mac-accent);
+	color: #fff;
+	font-weight: 600;
+}
+
+/* Copies in the Steam family */
+html .LibraryItemBox .NumberOfCopies {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: auto;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 10px;
+	background: rgba(30, 30, 32, 0.55);
+	box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+	backdrop-filter: blur(12px) saturate(180%);
+	color: #fff;
+	font: 600 11px/20px var(--font);
+}
+
+/* The options button on a news card */
+html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- { padding: 8px 8px 0 0; }
+html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY- { width: 20px; height: 20px; border-radius: 50%; overflow: hidden; }
+html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY-,
+html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY-::after { background-position: center; background-repeat: no-repeat; }
+html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY-::after { width: 100%; height: 100%; }

@@ -1,6 +1,6 @@
 import { startRecolor } from './recolor.js';
 import { attachLens } from './lens.js';
-import { keepFocusOnHover, menuHasFocus } from './menus.js';
+import { adjustPopups, menuHasFocus } from './menus.js';
 
 const root = document.documentElement;
 
@@ -50,7 +50,7 @@ if (!root.hasAttribute('data-tahoe')) {
 			root.style.setProperty('--sidebar-w', `${Math.round(furthest(sidebars, 'right'))}px`);
 		}),
 		'tahoe-lens': attachLens,
-		'tahoe-tabs': keepFocusOnHover,
+		'tahoe-tabs': adjustPopups,
 	};
 	const seen = new WeakSet();
 	document.addEventListener('animationstart', (event) => {

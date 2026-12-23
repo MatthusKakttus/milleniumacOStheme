@@ -56,7 +56,7 @@ html .TopBar.OSX > .SuperNavBar {
 	height: 32px;
 	min-height: 32px;
 	padding: 0;
-	transform: translateX(-50%);
+	transform: translateX(round(-50%, 1px)); /* on whole pixels, or the two arrows blur differently */
 	-webkit-app-region: no-drag;
 }
 
@@ -113,24 +113,41 @@ html .SuperNav > .SuperNavMenu:hover:not(.Selected) { background: var(--fill); }
 html .SuperNav > .SuperNavMenu.Selected { background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.17)); }
 html .SuperNav > .SuperNavMenu.Selected .MenuButton { color: var(--mac-accent); font-weight: 600; text-shadow: none; }
 
-/* Back and forward: a separate pair of round buttons left of the tabs. */
-html .SuperNavBar > .SuperNav > svg {
+/* Back and forward: one capsule left of the tabs, split by a hairline until hovered. */
+html .SuperNavBar > .SuperNav::after {
+	content: "";
 	position: absolute;
-	right: calc(100% + 46px);
-	box-sizing: border-box;
-	width: 32px;
+	top: 0;
+	right: calc(100% + 10px);
+	z-index: -1;
+	width: 66px;
 	height: 32px;
-	margin: 0;
-	padding: 9px;
-	border-radius: 50%;
-	background: var(--glass);
+	border-radius: 16px;
+	background: linear-gradient(var(--separator), var(--separator)) center / 1px 18px no-repeat, var(--glass);
 	box-shadow: var(--glass-rim), var(--glass-lift);
 	backdrop-filter: var(--glass-blur);
-	color: var(--label);
 }
 
-html .SuperNavBar > .SuperNav > svg + svg { right: calc(100% + 10px); }
-html .SuperNavBar > .SuperNav > svg:hover { background: var(--fill-hover); }
+html .SuperNavBar > .SuperNav:has(> .Arrow.Enabled:hover)::after { background: var(--glass); }
+
+html .SuperNavBar > .SuperNav > svg {
+	position: absolute;
+	top: 3px;
+	right: calc(100% + 44px);
+	box-sizing: border-box;
+	width: 29px;
+	height: 26px;
+	margin: 0;
+	padding: 6px 7.5px;
+	border-radius: 13px;
+	color: var(--label);
+	transition: background-color 0.2s;
+}
+
+html .SuperNavBar > .SuperNav > svg + svg { right: calc(100% + 13px); }
+html .SuperNavBar > .SuperNav > .Arrow.Disabled { color: var(--label-3); }
+html .SuperNavBar > .SuperNav > .Arrow.Enabled:hover { background: var(--fill); }
+html .SuperNavBar > .SuperNav > .Arrow.Enabled:active { background: var(--fill-press); }
 
 /* One chevron for both: Steam already mirrors the back button. */
 html .SuperNavBar > .SuperNav > svg > path {
@@ -152,7 +169,7 @@ html .TopBar.OSX .title-area.OSX .title-bar-actions.window-controls {
 	padding: 19px 0 0 20px;
 }
 
-/* Trailing items: one round glass button each, like back and forward. */
+/* Trailing items: one round glass button each. */
 html .TopBar.OSX > .TitleBar > .TitleBarControls {
 	position: absolute;
 	top: 10px;
@@ -308,6 +325,32 @@ html .BottomBar :is(.AddGameButton, .DownloadStatusContent, .FriendsButton) .Tex
 	color: var(--label);
 	font-size: 12px;
 	font-weight: 500;
+}
+
+/* While downloading, the pill also holds the game's icon and a progress bar. */
+html .BottomBar .DownloadStatusContent:has(.DetailedDownloadProgress) {
+	height: 38px;
+	padding: 0 18px 0 12px;
+	border-radius: 19px;
+}
+
+html .DetailedDownloadProgress .Icon,
+html .DetailedDownloadProgress .Icon img {
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+html .DetailedDownloadProgress .Icon > :not(img, :has(img)) { display: none; } /* bevel */
+html .DetailedDownloadProgress .Icon > :has(> img) { width: 24px; height: 24px; }
+html .DetailedDownloadProgress .ProgressBarWrapper { gap: 4px; }
+html .DetailedDownloadProgress .ProgressBarWrapper .Status { color: var(--label-2); line-height: 14px; }
+
+html .DetailedDownloadProgress .ProgressBarWrapper .ProgressBar {
+	--color-progress-bar-foreground: var(--mac-accent);
+	--color-progress-bar-background: var(--fill-press);
+	height: 4px;
 }
 
 /* ---- Narrow windows: tabs move beside the sidebar so they never meet the trailing items ---- */

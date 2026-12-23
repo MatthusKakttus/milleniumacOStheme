@@ -93,6 +93,14 @@ html .PagedSettingsDialog_PageContent .Field {
 	box-sizing: border-box;
 }
 
+
+/* Controls stay centred beside a label that wraps. */
+html .PagedSettingsDialog_PageContent .Field .FieldRightColumn {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
 html .PagedSettingsDialog_PageContent .Field.Background { margin-bottom: 8px; background: var(--card); }
 html .PagedSettingsDialog_PageContent .Field .FieldLabel { color: var(--label); font-size: 13px; }
 
@@ -137,3 +145,171 @@ html:root {
 	--MillenniumTextColor-Muted: var(--label-2);
 	--MillenniumControls-BorderRadius: 8px;
 }
+
+/* ---- NotProton's compatibility options: checkboxes, shown as switches like the rest of the page ---- */
+html body .DialogCheckbox_Container.MSCXRow {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	box-sizing: border-box;
+	min-height: 46px;
+	margin: 0 0 8px;
+	padding: 12px 16px 12px 12px;
+	border-radius: var(--radius-card);
+	background: var(--card) !important;
+	box-shadow: none !important;
+}
+
+html body .MSCXRow .DialogToggle_Label { flex: 1; }
+html body .MSCXRow > :empty { display: none; }
+
+html body .MSCXRow .DialogToggle_Label,
+html body .MSCXRow .DialogToggle_Label span {
+	height: auto;
+	margin: 0;
+	color: var(--label);
+	font-size: 13px;
+	line-height: 18px;
+}
+
+html body .MSCXRow .DialogCheckbox {
+	position: relative;
+	flex: none;
+	width: 44px;
+	height: 22px;
+	margin: 0;
+	border: 0;
+	border-radius: 11px;
+	background: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.18)) !important;
+	box-shadow: none;
+	transition: background-color 0.2s;
+}
+
+html body .MSCXRow .DialogCheckbox.Active { background: var(--mac-accent) !important; }
+html body .MSCXRow .DialogCheckbox > svg { display: none; }
+
+html body .MSCXRow .DialogCheckbox::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 26px;
+	height: 18px;
+	border-radius: 9px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+	transition: transform 0.3s var(--spring);
+}
+
+html body .MSCXRow .DialogCheckbox.Active::after { transform: translateX(14px); }
+
+/* ---- Game Recording introduction: a welcome sheet ---- */
+html .IntroContainer:has(> .SinglePageIntro) { background: light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)); }
+
+html .SinglePageIntro {
+	border-radius: 20px;
+	background: var(--window);
+	box-shadow: 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16)), 0 16px 48px rgba(0, 0, 0, 0.28);
+	color: var(--label);
+}
+
+html .SinglePageIntro .SinglePageHeading {
+	margin-top: 12px;
+	color: var(--label);
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .SinglePageIntro .Tagline {
+	margin-top: 6px;
+	color: var(--label-2);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+html .SinglePageIntro .IconCircle { background: var(--mac-accent); color: #fff; }
+html .SinglePageIntro .IconCircle svg { width: 20px; height: 20px; color: #fff; }
+html .SinglePageIntro .IconCircle svg path { fill: #fff; }
+html .SinglePageIntro .Muted .IconCircle { background: #8e8e93; }
+
+html .SinglePageIntro .Bullet .Title {
+	color: var(--label);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .SinglePageIntro .Bullet .Slug {
+	color: var(--label-2);
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 400;
+}
+
+html .SinglePageIntro .CloseButton { width: 14px; height: 14px; padding: 5px; border-radius: 50%; background: var(--fill); }
+html .SinglePageIntro .CloseButton line { stroke: var(--label-2); }
+html .SinglePageIntro .CloseButton:hover { background: var(--fill-hover); }
+
+/* ---- Storage ---- */
+html .InstallDropdownOption .DriveName { display: flex; align-items: center; }
+html .InstallDropdownOption.IsSelectedDropdownOption .DriveName { text-decoration: none; }
+html .InstallDropdownOption .DriveName > .tool-tip-source { display: flex; }
+
+html .InstallDropdownOption.InstallDropdownOption .DriveName svg {
+	margin-block: 0;
+	color: light-dark(#f59e00, #ffd60a);
+}
+
+/* Steam sets its own font and capitals on every label here. */
+html .ContentManagement :is(div, span) {
+	font-family: var(--font) !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+html .ContentManagement .DriveUsageGames { background: #0a84ff; }
+html .ContentManagement .DriveUsageDLC { background: #bf5af2; }
+html .ContentManagement .DriveUsageMedia { background: #30d158; }
+html .ContentManagement :is(.DriveUsageOther, .DriveUsageOtherDot) { background: #ff9f0a; }
+html .ContentManagement .DriveUsageFreeSpace { background: light-dark(#c7c7cc, #636366); }
+html .ContentManagement .DriveUsageIndicator { background: light-dark(#e5e5ea, #3a3a3c); }
+
+html .ContentManagement .DriveSettingsButton {
+	border-radius: 50%;
+	background: var(--fill);
+	color: var(--label);
+}
+
+html .ContentManagement .DriveSettingsButton:is(:hover, :focus) { background: var(--fill-hover); color: var(--label); }
+
+html .ContentManagement .SortingDropDownControlButton.SortingDropDownControlButton {
+	padding-inline: 10px;
+	border-radius: 999px;
+	color: var(--label);
+	font: 500 13px/18px var(--font);
+}
+
+html .ContentManagement .SortingDropDownControlButton.SortingDropDownControlButton:is(:hover, :focus) { background: var(--fill); }
+
+html .ContentManagement .AppBody { box-sizing: border-box; border-radius: var(--radius-card); }
+html .ContentManagement .AppName { font: 500 13px/20px var(--font); }
+html .ContentManagement .AppBodyPortrait,
+html .ContentManagement .LibraryItemBox,
+html .ContentManagement .LibraryItemBox :is(.Container, img) { border-radius: 6px; }
+
+html .ContentManagement .DialogCheckbox.DialogCheckbox.DialogCheckbox {
+	border: 0;
+	border-radius: 5px;
+	background: light-dark(#fff, rgba(255, 255, 255, 0.08)) !important;
+	box-shadow: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.25));
+}
+
+html .ContentManagement .DialogCheckbox.DialogCheckbox.DialogCheckbox.Active { background: var(--mac-accent) !important; box-shadow: none; }
+html .ContentManagement .DialogCheckbox.Active svg path { fill: #fff; stroke: #fff; }
+
+html .SortingDropDownItems:is(:hover, .ContextMenuAutoFocus) > * { color: #fff; }

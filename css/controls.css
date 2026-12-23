@@ -217,7 +217,7 @@ html body .Toggle > .ToggleRail {
 html body .Toggle > .ToggleRail.Highlight.Off { width: 0; opacity: 0; }
 html body .Toggle > .ToggleRail.Highlight.On { width: 44px; background: var(--mac-accent); }
 
-html body .Toggle > .ToggleSwitch {
+html body .Toggle > .ToggleSwitch.ToggleSwitch {
 	top: 2px;
 	left: 2px;
 	width: 26px;
@@ -228,13 +228,13 @@ html body .Toggle > .ToggleSwitch {
 	transition: transform 0.3s var(--spring);
 }
 
-html body .Toggle > .ToggleSwitch.On { transform: translateX(14px); }
-html body .Toggle > .ToggleSwitch.Off { transform: none; }
+html body .Toggle > .ToggleSwitch.ToggleSwitch.On { transform: translateX(14px); }
+html body .Toggle > .ToggleSwitch.ToggleSwitch.Off { transform: none; }
 
 /* The Settings variant slides a second fill inside the rail and marks state on the parent. */
 html body .Toggle > .ToggleRail::before { display: none; }
 html body .Toggle.On > .ToggleRail { background: var(--mac-accent); }
-html body .Toggle.On > .ToggleSwitch { transform: translateX(14px); }
+html body .Toggle.On > .ToggleSwitch.ToggleSwitch { transform: translateX(14px); }
 
 /* ---- Segmented controls ---- */
 html body .Shared_Radio_Group {
@@ -385,6 +385,7 @@ html .ModalPosition_TopBar { display: none; }
 html.ModalDialogPopup .PopupFullWindow > .ModalPosition > .ModalPosition_Content > .DialogContent { border-radius: 0; }
 html.ModalDialogPopup .PopupFullWindow > .title-area.OSX ~ .ModalPosition > .ModalPosition_Content > .DialogContent { padding-top: var(--toolbar-h); }
 html.ModalDialogPopup .title-area.OSX { align-items: flex-start; }
+html.ModalDialogPopup .PopupFullWindow > .ModalPosition.ModalPosition { background: var(--window); }
 
 /* ---- Dropdown lists: the outer box scrolls, so it carries the material ---- */
 html .DialogMenuPosition:has(> .DialogDropDownMenu) {

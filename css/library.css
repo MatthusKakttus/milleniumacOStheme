@@ -90,19 +90,71 @@ html .HomeBox .Bar::after,
 html .HomeBox .Bar > .Icon { display: none; }
 html .HomeBox .Bar > .Label { color: var(--label); font-size: 13px; font-weight: 500; }
 html :is(.HomeBox, .CollectionBar) .Bar:hover { background: var(--fill); }
-html .CollectionBar .Bar .CollectionIconBox { border-radius: 2.5px; background: var(--label-2) !important; }
+html .CollectionBar .Bar .CollectionIconBox { display: none; }
+
+/* A stack of cards */
+html .CollectionBar .Bar .CollectionIcon {
+	box-sizing: border-box;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	background: var(--label-2);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='8' width='15' height='9.5' rx='2.6'/%3E%3Cpath d='M4.6 5.2h10.8M6.7 2.5h6.6'/%3E%3C/g%3E%3C/svg%3E") center / 18px no-repeat;
+}
 
 /* The current page: Steam marks it with a class that has no readable name. */
 html :is(.HomeBox, .CollectionBar) .Bar[aria-current="page"] { background: light-dark(rgba(0, 0, 0, 0.085), rgba(255, 255, 255, 0.14)); }
 html .HomeBox .Bar[aria-current="page"] > .Label { color: var(--mac-accent); }
-html .CollectionBar .Bar[aria-current="page"] .CollectionIconBox { background: var(--mac-accent) !important; }
+html .CollectionBar .Bar[aria-current="page"] .CollectionIcon { background: var(--mac-accent); }
 
 /* Search and filters */
-html .GameListHomeAndSearch + .Bar { padding: 4px 10px; background: none; box-shadow: none; }
+html .GameListHomeAndSearch + .Bar {
+	align-items: center;
+	padding: 8px 10px;
+	background: none;
+	box-shadow: none;
+}
+
+html .GameListHomeAndSearch + .Bar .SearchBar { height: 30px; min-height: 0; }
+
+/* Four buttons on one centre line, the last one below the collections button. */
+html .GameListHomeAndSearch + .Bar .ViewFiltersBar { margin: 0 3px 0 6px; }
+
+html .GameListHomeAndSearch + .Bar .Filters .CheckboxWithImage {
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	border-radius: 50%;
+}
+
+html .GameListHomeAndSearch + .Bar .Filters .CheckboxWithImage:hover { background: var(--fill-hover); }
+
+html .GameListHomeAndSearch + .Bar .Filters .CheckboxWithImage svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	transform: none;
+}
+
+/* Sits on the same baseline as the others; its leaf alone reaches higher. */
+html .GameListHomeAndSearch + .Bar .Filters .CheckboxWithImage .SVGIcon_AppleLogo { width: 14px; height: 14px; margin-bottom: 1px; }
+html .GameListHomeAndSearch + .Bar .Filters .CheckboxWithImage .SVGIcon_AppleLogo path { fill: var(--library-filter-checkbox-icon-color, var(--label-2)); stroke: none; }
+
+html .GameListHomeAndSearch + .Bar .Filters :is(.SVGIcon_WindowsLogo, .SVGIcon_SortBy, .SVGIcon_ReadyToPlay) {
+	background: var(--library-filter-checkbox-icon-color, var(--label-2));
+	mask: var(--glyph) center / contain no-repeat;
+}
+
+html .GameListHomeAndSearch + .Bar .Filters :is(.SVGIcon_WindowsLogo, .SVGIcon_SortBy, .SVGIcon_ReadyToPlay) > * { display: none; }
+html .GameListHomeAndSearch + .Bar .Filters .SVGIcon_WindowsLogo { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.7' y='1.7' width='5.9' height='5.9' rx='1.1'/%3E%3Crect x='1.7' y='8.4' width='5.9' height='5.9' rx='1.1'/%3E%3Crect x='8.4' y='1.7' width='5.9' height='5.9' rx='1.1'/%3E%3Crect x='8.4' y='8.4' width='5.9' height='5.9' rx='1.1'/%3E%3C/svg%3E"); }
+html .GameListHomeAndSearch + .Bar .Filters .SVGIcon_SortBy { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.35 6.2A6 6 0 1 1 2 8.6M1.7 3.2l.5 3.2 3.2-.5M8 4.9V8.2l2.2 1.4'/%3E%3C/g%3E%3C/svg%3E"); }
+html .GameListHomeAndSearch + .Bar .Filters .SVGIcon_ReadyToPlay { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 3.1v9.8a.9.9 0 0 0 1.4.8l7.6-4.9a.95.95 0 0 0 0-1.6L6 2.3a.9.9 0 0 0-1.4.8z' stroke='black' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 html .LeftListSizableContainer .SearchBar .MenuHeader {
-	height: 28px;
-	border-radius: 14px;
+	box-sizing: border-box;
+	height: 30px;
+	border-radius: 15px;
 	background: var(--fill);
 	box-shadow: none;
 }
@@ -152,7 +204,7 @@ html .LeftListSizableContainer .AdvancedSearchContainer .AdvancedSearchButton.Ad
 	min-width: 0;
 	width: 24px;
 	height: 24px;
-	margin: 3px 4px;
+	margin: 3px 3px 3px 5px;
 	border-radius: 50%;
 	background: none;
 	box-shadow: none;

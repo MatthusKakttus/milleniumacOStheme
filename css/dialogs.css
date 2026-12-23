@@ -328,3 +328,52 @@ html .MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title {
 }
 
 html .MillenniumDesktopSidebar .Field { border-radius: 10px; }
+
+/* ---- What's New settings, in their own window ---- */
+html .WhatsNewSettingsContent {
+	box-sizing: border-box;
+	height: 100%;
+	padding: var(--toolbar-h) 24px 0;
+}
+
+html .WhatsNewSettingsContent > .DialogHeader { color: var(--label); font-size: 20px; font-weight: 600; }
+html .WhatsNewSettings { padding-bottom: 24px; }
+html .WhatsNewSettings .WhatsNewHeaderText.WhatsNewHeaderText { color: var(--label-2); font-weight: 400; }
+
+html .WhatsNewSettings > .DialogLabel:not(.WhatsNewHeaderText) {
+	margin-bottom: 8px;
+	color: var(--label-2);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .WhatsNewSettings > ._DialogInputContainer._DialogInputContainer {
+	align-items: center;
+	box-sizing: border-box;
+	padding: 12px 16px;
+	border-radius: var(--radius-card);
+	background: var(--card);
+	box-shadow: none;
+}
+
+html .WhatsNewSettings .DialogToggle_Label { color: var(--label); font-size: 13px; }
+html .WhatsNewSettings .DialogToggle_Description { color: var(--label-2); font-size: 12px; }
+html .WhatsNewSettings .WhatsNewGameListSection { max-height: 120px; }
+html .WhatsNewSettings .WhatsNewGameListRow { align-items: center; }
+
+html .WhatsNewSettings .WhatsNewSettingsUndoButton.WhatsNewSettingsUndoButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	padding: 5px;
+	border-radius: 50%;
+	background: var(--fill-hover);
+}
+
+html .WhatsNewSettings .WhatsNewSettingsUndoButton:hover { background: var(--fill-press); }
+html .WhatsNewSettings .WhatsNewSettingsUndoButton svg :is(line, path, polygon) { stroke: var(--label-2); fill: var(--label-2); }

@@ -251,7 +251,16 @@ div[role="combobox"][aria-haspopup="listbox"] > :last-child > svg { visibility: 
 	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="m2 6.6 2.7 2.9L10 2.8" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 12px no-repeat;
 }
 
-/* The card that opens over a game under the pointer */
+/* Tooltips, and the card that opens over a game under the pointer: always solid, as they cover text. */
+:is(.store_tooltip, .jstooltip, .community_tooltip, .tooltip), [popover="manual"]:not([role]) > div:only-child > div:only-child {
+	border: 0 !important;
+	border-radius: 8px !important;
+	background: var(--popover-background) !important;
+	box-shadow: var(--popover-shadow) !important;
+	color: var(--label) !important;
+}
+:is(.store_tooltip, .jstooltip, .community_tooltip, .tooltip) { padding: 6px 10px !important; }
+[data-key="hover div"] > [popover="manual"] > div:only-child > div:only-child { border-radius: 12px !important; }
 [data-key="hover div"] > [popover] [data-tahoe-card=""] { border-radius: 12px !important; box-shadow: var(--popover-shadow) !important; overflow: hidden; }
 [data-key="hover div"] > [popover] :has(> .WishlistButtonText) { border-radius: 999px !important; background: rgba(0, 0, 0, 0.45) !important; box-shadow: none !important; color: #fff !important; }
 

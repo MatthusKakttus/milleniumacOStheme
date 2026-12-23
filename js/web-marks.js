@@ -206,7 +206,11 @@ function cards(doc) {
 		const style = getComputedStyle(el);
 		if (style.position === 'fixed' || style.position === 'absolute' || !(isPanel(style) || isRaised(style))) continue;
 		if (width > 1400 || width >= doc.documentElement.clientWidth * 0.95) el.dataset.tahoeCard = 'none';
-		else el.dataset.tahoeCard = el.parentElement.closest('[data-tahoe-card=""]') ? 'none' : '';
+		else {
+			/* A pop-up belongs to the card it was opened from, but floats above it. */
+			const outer = el.parentElement.closest('[data-tahoe-card=""], [popover]');
+			el.dataset.tahoeCard = outer?.dataset.tahoeCard === '' ? 'none' : '';
+		}
 	}
 }
 

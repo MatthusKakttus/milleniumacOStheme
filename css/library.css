@@ -479,6 +479,23 @@ html .PlayButtonContainer .PlayButton :is(.ButtonText, svg, path) {
 	text-shadow: none;
 }
 
+/* Streaming from another computer: its name goes on a second line, and both have to fit the capsule. */
+html .PlayButtonContainer .PlayButton.HasRemoteText { padding: 0 18px 0 14px; }
+
+html .PlayButtonContainer .PlayButton.HasRemoteText .ButtonText {
+	font-size: 14px;
+	line-height: 16px;
+	white-space: nowrap;
+}
+
+html .PlayButtonContainer .PlayButton.HasRemoteText .ButtonText.ButtonRemoteText {
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 13px;
+	opacity: 0.9;
+}
+
 html .PlayBarLabel {
 	color: var(--label-2);
 	font-size: 11px;
@@ -580,6 +597,51 @@ html .LibraryItemActionButton :is(svg, path) { color: #fff; }
 /* ---- Downloads ---- */
 html .TopSection { background: none; }
 html .Section.Empty.Active { background: var(--window-2); }
+
+/*
+ * The computer whose downloads are shown: a label and a pop-up button in one glass capsule, because a
+ * running download puts its artwork behind them. Steam writes the label in capitals. It is a block, not
+ * a flex box, so that ::first-letter applies.
+ */
+html .DownloadsPage .RemoteClientManagementRow { margin-left: 24px; bottom: 12px; }
+
+html .DownloadsPage .RemoteClientManagementBackground {
+	display: block;
+	box-sizing: border-box;
+	height: 36px;
+	padding: 3px 3px 3px 14px;
+	border-radius: 999px;
+	background: var(--glass-thick);
+	backdrop-filter: var(--glass-blur);
+	box-shadow: 0 0 0 0.5px var(--separator), 0 2px 8px rgba(0, 0, 0, 0.1);
+	color: var(--label-2);
+	font-size: 13px;
+	line-height: 30px;
+	text-transform: lowercase;
+	white-space: nowrap;
+}
+
+html .DownloadsPage .RemoteClientManagementBackground::first-letter { text-transform: uppercase; }
+
+html .DownloadsPage .RemoteClientDownloadsSelector {
+	display: inline-block;
+	width: 210px;
+	margin-left: 10px;
+	text-transform: none;
+	vertical-align: top;
+}
+
+html .DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer {
+	padding: 0 12px;
+	background: var(--fill) !important;
+	color: var(--label);
+	line-height: 18px;
+}
+
+/* Steam tints the arrow green for another computer. */
+html .DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer :is(svg, polygon) { fill: var(--label-2) !important; }
+
+html .DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer:hover { background: var(--fill-hover) !important; }
 
 html :is(.DownloadGraphStats, .DetailsAndType, .SectionItemColumn) :is(.LegendText, .Stat, .AutoUpdateSettings) {
 	color: var(--label-2);

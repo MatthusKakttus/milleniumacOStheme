@@ -1,6 +1,7 @@
 import { startRecolor } from './recolor.js';
 import { attachLens } from './lens.js';
 import { adjustPopups, menuHasFocus } from './menus.js';
+import { flattenStylesheets } from './selectors.js';
 
 const root = document.documentElement;
 
@@ -39,6 +40,14 @@ if (!root.hasAttribute('data-tahoe')) {
 			observer.observe(el);
 		};
 	};
+	/* Blurring what is behind the sidebar is costly, so only do it while artwork is there. */
+	const artwork = new Set();
+	const artworkInView = new IntersectionObserver((entries) => {
+		for (const { target, isIntersecting } of entries) artwork[isIntersecting ? 'add' : 'delete'](target);
+		for (const el of artwork) if (!el.isConnected) artwork.delete(el);
+		root.toggleAttribute('data-tahoe-artwork', artwork.size > 0);
+	});
+
 	const pages = new Set();
 	const sidebars = new Set();
 
@@ -49,8 +58,12 @@ if (!root.hasAttribute('data-tahoe')) {
 		'tahoe-sidebar': track(sidebars, () => {
 			root.style.setProperty('--sidebar-w', `${Math.round(furthest(sidebars, 'right'))}px`);
 		}),
+		'tahoe-artwork': (el) => artworkInView.observe(el),
 		'tahoe-lens': attachLens,
-		'tahoe-tabs': adjustPopups,
+		'tahoe-tabs': (el) => {
+			adjustPopups(el);
+			flattenStylesheets(); /* only the main window scrolls enough to need it */
+		},
 	};
 	const seen = new WeakSet();
 	document.addEventListener('animationstart', (event) => {

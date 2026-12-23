@@ -37,8 +37,9 @@ Then choose **Tahoe** in Millennium's Themes settings. JavaScript must be allowe
 |---|---|
 | `js/recolor.js` | Rewrites the colours in Steam's stylesheets in place as `light-dark()` pairs, so nothing needs regenerating when Steam updates |
 | `js/lens.js` | Builds an SVG displacement map per glass control for the refraction |
-| `js/menus.js` | Keeps focus in the main window while a tab menu is open, so the cursor stays a hand |
-| `js/main.js` | Tracks window focus, page type and sidebar width |
+| `js/menus.js` | Keeps focus in the main window while a tab menu is open, so the cursor stays a hand, and rounds notifications while Steam is active |
+| `js/selectors.js` | Rewrites the class lists Millennium generates as plain selectors, which Chromium can index, so scrolling stays smooth |
+| `js/main.js` | Tracks window focus, page type, sidebar width and artwork behind the sidebar |
 | `css/tokens.css` | Colours, materials and type |
 | `css/controls.css` | Buttons, switches, menus, traffic lights |
 | `css/shell.css`, `css/library.css` | Main window |

@@ -5,10 +5,12 @@
 @keyframes tahoe-sidebar { from { --m: 0; } }
 @keyframes tahoe-lens { from { --m: 0; } }
 @keyframes tahoe-tabs { from { --m: 0; } }
+@keyframes tahoe-artwork { from { --m: 0; } }
 
 html[data-tahoe] :is(.LocalContentContainer, .ContentFrame > .PagedSettingsDialog) { animation: tahoe-local 1ms; }
 html[data-tahoe] :is(.LeftListSizableContainer, .ContentFrame .PagedSettingsDialog_PageListColumn) { animation: tahoe-sidebar 1ms; }
 html[data-tahoe] .SuperNavBar { animation: tahoe-tabs 1ms; }
+html[data-tahoe] .TopCapsule { animation: tahoe-artwork 1ms; }
 html[data-tahoe] :is(.SuperNav, .TitleBarControls .Button, .TitleBarControls .AccountMenu, .AddGameButton, .DownloadStatusContent, .FriendsButton) { animation: tahoe-lens 1ms; }
 
 /* ---- Window ---- */

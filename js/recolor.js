@@ -167,7 +167,7 @@ export function startRecolor(doc) {
 	const process = (sheet) => {
 		if (!sheet || done.has(sheet)) return;
 		const owner = sheet.ownerNode;
-		if (OWN_STYLES.has(owner?.id) || owner?.id === 'millennium-injected') return;
+		if (OWN_STYLES.has(owner?.id) || owner?.id === 'millennium-injected' || owner?.className === 'tahoe-flat') return;
 		let rules;
 		try {
 			rules = sheet.cssRules;

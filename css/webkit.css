@@ -1,0 +1,58 @@
+/*
+ * Store, community and other steampowered.com pages.
+ * Millennium 3.8 cannot inject into web pages on macOS; this applies on Windows and Linux.
+ * Pages keep Valve's dark palette and get macOS type, shapes and controls.
+ */
+:root {
+	--tahoe-accent: var(--SystemAccentColor, #0a84ff);
+	--tahoe-font: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+}
+
+body,
+body :is(div, span, a, p, h1, h2, h3, h4, li, td, button, input, textarea, select, label) {
+	font-family: var(--tahoe-font);
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+
+::-webkit-scrollbar-thumb {
+	min-height: 36px;
+	border: 3px solid transparent;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.26) padding-box;
+}
+
+/* Buttons */
+:is(
+	.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_grey_black,
+	.btnv6_green_white_innerfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui, .btn_darkblue_white_innerfade
+) {
+	border-radius: 999px;
+	box-shadow: none;
+}
+
+:is(
+	.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_grey_black,
+	.btnv6_green_white_innerfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui, .btn_darkblue_white_innerfade
+) > span {
+	border-radius: 999px;
+	text-shadow: none;
+}
+
+:is(.btn_green_steamui, .btnv6_green_white_innerfade),
+:is(.btn_green_steamui, .btnv6_green_white_innerfade) > span { background: #30b950; color: #fff; }
+
+/* Fields, cards and artwork */
+:is(input[type="text"], input[type="search"], input[type="password"], textarea, select) { border-radius: 8px; }
+
+:is(.game_area_purchase_game, .game_area_dlc_section, .block_content_inner, .dselect_container .trigger, .popup_block_new, .newmodal_content) {
+	border-radius: 12px;
+}
+
+:is(.store_capsule, .small_cap, .sale_capsule, .home_marketing_message, .highlight_player_item, .carousel_container .capsule) {
+	border-radius: 10px;
+	overflow: hidden;
+}

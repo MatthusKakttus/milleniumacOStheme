@@ -1,0 +1,139 @@
+/* Settings, game properties and other dialogs: laid out like System Settings. */
+html body.ModalDialogBody { background: var(--window); }
+
+/* Sidebar: floating glass pane */
+html .PagedSettingsDialog { background: var(--window); }
+
+html .PagedSettingsDialog > .PagedSettingsDialog_PageListColumn {
+	box-sizing: border-box;
+	min-width: 200px;
+	margin: 8px 0 8px 8px;
+	padding-top: 44px;
+	overflow: hidden;
+	border-radius: var(--radius-window);
+	background: var(--window-2);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+}
+
+html .PagedSettingsDialog .PagedSettingsDialog_Title {
+	margin: 4px 0 10px;
+	padding-inline: 18px;
+	color: var(--label-2);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* The Settings window needs no title: its sidebar already says what it is. */
+html.MillenniumWindow_Settings .PagedSettingsDialog_Title { display: none; }
+
+html .PagedSettingsDialog .PagedSettingsDialog_PageListItem {
+	min-height: 32px;
+	margin: 0 8px 1px;
+	padding: 4px 8px;
+	box-sizing: border-box;
+	border-radius: 9px;
+	color: var(--label);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+html .PagedSettingsDialog .PagedSettingsDialog_PageListItem:hover { background: var(--fill); }
+html .PagedSettingsDialog .PagedSettingsDialog_PageListItem.Active { background: var(--mac-accent); color: #fff; }
+html .PagedSettingsDialog .PagedSettingsDialog_PageListItem.Active > * { color: inherit; }
+html .PagedSettingsDialog .PageListSeparator { margin: 6px 16px; background: none; }
+
+html .PagedSettingsDialog_PageListItem .PageListItem_Icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	margin-inline-end: 8px;
+	border-radius: 6px;
+	background: linear-gradient(rgba(255, 255, 255, 0.18), transparent) var(--tile, #8e8e93);
+	color: #fff;
+}
+
+html .PagedSettingsDialog_PageListItem .PageListItem_Icon svg { width: 14px; height: 14px; color: #fff; }
+
+/* Icon tile colours, keyed on Steam's settings routes so they hold in every language. */
+html .PagedSettingsDialog_PageListItem[id*="/settings/account"] { --tile: #0a84ff; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/friends"] { --tile: #34c759; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/family"] { --tile: #ff9f0a; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/security"] { --tile: #8e8e93; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/notifications"] { --tile: #ff3b30; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/interface"] { --tile: #5856d6; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/store"] { --tile: #0a84ff; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/library"] { --tile: #ff9500; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/downloads"] { --tile: #30b0c7; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/storage"] { --tile: #8e8e93; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/cloud"] { --tile: #32ade6; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/ingame"] { --tile: #af52de; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/compatibility"] { --tile: #5e5ce6; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/accessibility"] { --tile: #0a84ff; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/controller"] { --tile: #48484a; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/gamerecording"] { --tile: #ff3b30; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/music"] { --tile: #ff2d55; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/broadcast"] { --tile: #af52de; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/remoteplay"] { --tile: #34c759; }
+html .PagedSettingsDialog_PageListItem[id*="/settings/voice"] { --tile: #ff9500; }
+
+/* Page */
+html .PagedSettingsDialog > .PagedSettingDialog_ContentColumn,
+html .PagedSettingDialog_ContentColumn > .PagedSettingsDialog_PageContent { background: none; }
+
+html .PagedSettingsDialog_PageContent .DialogHeader { color: var(--label); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+
+html .PagedSettingsDialog_PageContent .Field {
+	flex: none;
+	border-radius: var(--radius-card);
+	box-sizing: border-box;
+}
+
+html .PagedSettingsDialog_PageContent .Field.Background { margin-bottom: 8px; background: var(--card); }
+html .PagedSettingsDialog_PageContent .Field .FieldLabel { color: var(--label); font-size: 13px; }
+
+html .PagedSettingsDialog_PageContent .DialogButton.SettingsDialogFatButton {
+	border-radius: var(--radius-card);
+	background: var(--card);
+}
+
+html .PagedSettingsDialog_PageContent .DialogButton.SettingsDialogFatButton:hover { background: var(--fill-hover); }
+html .PagedSettingsDialog_PageContent :is(.DialogControlsSectionHeader, .SettingsDialogSubHeader) {
+	color: var(--label-2);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* ---- Millennium's settings: the same dialog, as a page of the main window ---- */
+html .ContentFrame > .PagedSettingsDialog { height: 100%; }
+
+html .ContentFrame > .PagedSettingsDialog .PagedSettingsDialog_PageContent {
+	box-sizing: border-box;
+	height: 100%;
+	padding-top: calc(var(--toolbar-h) + 8px);
+	background: none;
+}
+
+/* Clears the floating buttons at the bottom of the window. */
+html .ContentFrame > .PagedSettingsDialog .DialogBody { padding-bottom: 60px; }
+
+html .MillenniumSettings .PageListItem_Icon svg { width: 14px !important; height: 14px !important; }
+html .PagedSettingsDialog_PageListItem[id*="/millennium/settings/general"] { --tile: #8e8e93; }
+html .PagedSettingsDialog_PageListItem[id*="/millennium/settings/themes"] { --tile: #ff9500; }
+html .PagedSettingsDialog_PageListItem[id*="/millennium/settings/quickcss"] { --tile: #5856d6; }
+html .PagedSettingsDialog_PageListItem[id*="/millennium/settings/plugins"] { --tile: #34c759; }
+html .PagedSettingsDialog_PageListItem[id*="/millennium/settings/updates"] { --tile: #0a84ff; }
+html .PagedSettingsDialog_PageListItem[id*="/millennium/settings/logs"] { --tile: #48484a; }
+
+html:root {
+	--MillenniumText-Font: var(--font);
+	--MillenniumTextColor-Normal: var(--label);
+	--MillenniumTextColor-Muted: var(--label-2);
+	--MillenniumControls-BorderRadius: 8px;
+}

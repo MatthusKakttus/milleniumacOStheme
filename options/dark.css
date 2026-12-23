@@ -1,0 +1,2 @@
+/* Options load before the main stylesheets, so they need the extra specificity. */
+:root:root[data-tahoe-recolored] { color-scheme: dark; }

@@ -1,0 +1,51 @@
+/* Friends list and chat windows. */
+html.friendsui-container body { background: var(--window); }
+
+html .friendListHeaderContainer {
+	box-sizing: content-box;
+	padding-top: 34px;
+	border: 0;
+	background: var(--window-2);
+	box-shadow: inset 0 -0.5px var(--separator);
+}
+
+html .friendListHeaderContainer .title-area { height: 44px; }
+html .friendListHeaderContainer .currentUserContainer { background: none; }
+html .friendlist .OfflineContainer { background: none; }
+html .friendlist .friendListFooter { border: 0; background: none; box-shadow: none; }
+
+html :is(.friendlist, .chatWindow) .avatarHolder,
+html :is(.friendlist, .chatWindow) .avatarHolder img.avatar { border-radius: 50%; }
+
+html .OfflineContainer .summaryText {
+	color: var(--label);
+	font-size: 15px;
+	font-weight: 600;
+	text-transform: none;
+}
+
+html .OfflineContainer .retryButton {
+	height: 32px;
+	border-radius: 16px;
+	background: var(--mac-accent);
+	box-shadow: none;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 500;
+	text-transform: none;
+}
+
+/* Friend rows and groups */
+html .friendlist .friendGroup { border: 0; background: none; }
+html .friendlist .friend { border-radius: var(--radius-control); }
+html .friendlist .friend:hover { background: var(--fill); }
+html .friendlist .friend.selected { background: color-mix(in srgb, var(--mac-accent) 18%, transparent); }
+
+/* Chat */
+html .chatWindow .chatEntry textarea {
+	border: 0;
+	border-radius: 16px;
+	background: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
+	color: var(--label);
+}

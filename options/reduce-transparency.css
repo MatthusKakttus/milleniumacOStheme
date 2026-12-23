@@ -1,0 +1,6 @@
+:root {
+	--glass: var(--window-2) !important;
+	--glass-thick: var(--window-2) !important;
+	--glass-menu: var(--window-2) !important;
+	--glass-blur: none !important;
+}

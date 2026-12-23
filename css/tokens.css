@@ -1,0 +1,44 @@
+/* Design tokens: macOS 26 colours, type and materials. Loaded in every themed window. */
+:root {
+	/* Until js/recolor.js has converted Steam's palette, only the dark appearance is legible. */
+	color-scheme: dark;
+
+	--mac-accent: var(--SystemAccentColor, #0a84ff);
+
+	--label: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.88));
+	--label-2: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.58));
+	--label-3: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+	--separator: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.1));
+
+	--window: light-dark(#ffffff, #1e1e20);
+	--window-2: light-dark(#f5f5f7, #28282a);
+	--card: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.055));
+	--fill: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.09));
+	--fill-hover: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.14));
+	--fill-press: light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.2));
+
+	/* Liquid Glass: body tint, bright rim, soft lift. */
+	--glass: light-dark(rgba(255, 255, 255, 0.5), rgba(48, 48, 52, 0.45));
+	--glass-thick: light-dark(rgba(246, 246, 249, 0.8), rgba(38, 38, 42, 0.78));
+	--glass-menu: light-dark(rgba(248, 248, 250, 0.97), rgba(44, 44, 48, 0.97));
+	--glass-blur: blur(14px) saturate(180%);
+	--glass-rim:
+		inset 0 0 0 0.5px light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.16)),
+		inset 0 1px 0.5px light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.24)),
+		0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+	--glass-lift: 0 4px 16px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+
+	--font: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+	--radius-window: 18px;
+	--radius-card: 12px;
+	--radius-control: 8px;
+	--toolbar-h: 52px;
+	--menu-gap: 6px;
+	--spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+:root[data-tahoe-recolored] {
+	color-scheme: light dark;
+}

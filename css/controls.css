@@ -1,0 +1,409 @@
+/* AppKit-style controls. Loaded in every themed window. */
+html body,
+html body :is(div, span, a, p, button, input, textarea, select, label, h1, h2, h3, h4, li, td, th) {
+	font-family: var(--font);
+}
+
+html body {
+	-webkit-font-smoothing: antialiased;
+	accent-color: var(--mac-accent);
+}
+
+::selection {
+	background: color-mix(in srgb, var(--mac-accent) 35%, transparent);
+}
+
+/* ---- Overlay scrollbars ---- */
+html ::-webkit-scrollbar,
+html body *::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+	background: transparent;
+}
+
+html ::-webkit-scrollbar-track,
+html ::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+html ::-webkit-scrollbar-thumb,
+html body *::-webkit-scrollbar-thumb {
+	min-height: 36px;
+	border: 3px solid transparent;
+	border-radius: 6px;
+	background: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.24)) padding-box;
+	box-shadow: none;
+}
+
+html body *::-webkit-scrollbar-thumb:hover {
+	border-width: 2px;
+	background-color: light-dark(rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.45));
+}
+
+/* ---- Traffic lights ---- */
+html .title-area.OSX .title-bar-actions.window-controls {
+	left: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 9px;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 19px 0 0 20px;
+}
+
+html .title-area.OSX .windowControlButton {
+	position: static;
+	flex: none;
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	padding: 0;
+	order: 1;
+	border-radius: 50%;
+	background: var(--light-color) !important; /* Steam repaints hovered buttons */
+	box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+}
+
+/* Glyphs are drawn, not typed, so they sit on the exact centre. Steam swaps maximizeButton for restoreButton when zoomed. */
+html .title-area.OSX .closeButton {
+	--light-color: #ff5f57;
+	--glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.4 4.4l5.2 5.2M9.6 4.4L4.4 9.6' stroke='%23000' stroke-opacity='.55' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+	order: 0;
+}
+
+html .title-area.OSX .minimizeButton {
+	--light-color: #febc2e;
+	--glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.6 7h6.8' stroke='%23000' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+	order: 1;
+}
+
+html .title-area.OSX :is(.maximizeButton, .restoreButton) {
+	--light-color: #28c840;
+	--glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 8.6V4.6Q4 4 4.6 4h4zM10 5.4v4q0 .6-.6.6h-4z' transform='matrix(-1 0 0 1 14 0)' fill='%23000' fill-opacity='.55'/%3E%3C/svg%3E");
+	order: 2;
+}
+
+html .title-area.OSX .restoreButton {
+	--glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7.5 2.9v3q0 .6.6.6h3zM6.5 11.1v-3q0-.6-.6-.6h-3z' fill='%23000' fill-opacity='.55'/%3E%3C/svg%3E");
+}
+
+html .title-area.OSX .windowControlButton .title-area-icon-inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+	background: none !important; /* Steam swaps in a sprite for inactive windows */
+}
+
+html .title-area.OSX .title-area-icon-inner > * {
+	display: none;
+}
+
+html .title-area.OSX .window-controls:hover .title-area-icon-inner::after {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: var(--glyph) center / 14px no-repeat;
+}
+
+html[data-tahoe-inactive] .title-area.OSX .window-controls:not(:hover) .windowControlButton {
+	background: light-dark(#d5d5d8, #4c4c50) !important;
+}
+
+html .title-area .title-area-highlight,
+html .singleWindowFocusBar {
+	display: none;
+}
+
+html .window_resize_grip {
+	opacity: 0;
+}
+
+/* ---- Buttons ---- */
+html body .DialogButton._DialogLayout {
+	min-height: 28px;
+	padding-block: 5px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--fill);
+	color: var(--label);
+	box-shadow: none;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 18px;
+	letter-spacing: 0;
+	text-shadow: none;
+	text-transform: none;
+	transition: background-color 0.15s, transform 0.25s var(--spring);
+}
+
+/* Steam draws a square drop shadow behind hovered buttons. */
+html body .DialogButton::before { box-shadow: none !important; }
+
+html body .DialogButton._DialogLayout:hover:enabled {
+	background: var(--fill-hover);
+	color: var(--label);
+}
+
+html body .DialogButton._DialogLayout:active:enabled {
+	background: var(--fill-press);
+	transform: scale(0.97);
+}
+
+html body .DialogButton._DialogLayout.Primary {
+	background: var(--mac-accent);
+	color: #fff;
+}
+
+html body .DialogButton._DialogLayout.Primary:hover:enabled {
+	background: color-mix(in srgb, var(--mac-accent) 88%, light-dark(black, white));
+	color: #fff;
+}
+
+html body .DialogButton._DialogLayout:disabled,
+html body .DialogButton._DialogLayout.Disabled {
+	opacity: 0.4;
+}
+
+/* ---- Text fields and pop-up buttons ---- */
+html body .DialogInput.DialogTextInputBase,
+html body input.DialogInput {
+	border: 0;
+	border-radius: var(--radius-control);
+	background: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
+	color: var(--label);
+	font-size: 13px;
+}
+
+html body .DialogInput.DialogTextInputBase:focus,
+html body input.DialogInput:focus {
+	outline: 3px solid color-mix(in srgb, var(--mac-accent) 45%, transparent);
+	outline-offset: -1px;
+}
+
+html body .DialogDropDown._DialogInputContainer {
+	border: 0;
+	border-radius: 999px;
+	background: var(--fill);
+	box-shadow: none;
+	color: var(--label);
+	font-size: 13px;
+}
+
+html body .DialogDropDown._DialogInputContainer:hover {
+	background: var(--fill-hover);
+	color: var(--label);
+}
+
+/* ---- Switches (macOS 26: a wide capsule thumb) ---- */
+html body .Toggle:has(> .ToggleRail) {
+	width: 44px;
+	height: 22px;
+}
+
+html body .Toggle > .ToggleRail {
+	inset: 0;
+	width: 44px;
+	height: 22px;
+	border-radius: 11px;
+	background: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.18));
+	box-shadow: none;
+}
+
+html body .Toggle > .ToggleRail.Highlight.Off { width: 0; opacity: 0; }
+html body .Toggle > .ToggleRail.Highlight.On { width: 44px; background: var(--mac-accent); }
+
+html body .Toggle > .ToggleSwitch {
+	top: 2px;
+	left: 2px;
+	width: 26px;
+	height: 18px;
+	border-radius: 9px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+	transition: transform 0.3s var(--spring);
+}
+
+html body .Toggle > .ToggleSwitch.On { transform: translateX(14px); }
+html body .Toggle > .ToggleSwitch.Off { transform: none; }
+
+/* The Settings variant slides a second fill inside the rail and marks state on the parent. */
+html body .Toggle > .ToggleRail::before { display: none; }
+html body .Toggle.On > .ToggleRail { background: var(--mac-accent); }
+html body .Toggle.On > .ToggleSwitch { transform: translateX(14px); }
+
+/* ---- Segmented controls ---- */
+html body .Shared_Radio_Group {
+	gap: 0;
+	padding: 3px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--fill);
+	box-shadow: none;
+}
+
+html body .Shared_Radio_Group .RadioButton {
+	height: 26px;
+	margin: 0;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	box-shadow: none;
+	color: var(--label);
+	font-size: 13px;
+	line-height: 26px;
+	text-shadow: none;
+}
+
+html body .Shared_Radio_Group .RadioButton::before,
+html body .Shared_Radio_Group .RadioButton::after { display: none; }
+
+html body .Shared_Radio_Group .RadioButton.Active {
+	background: light-dark(#fff, rgba(255, 255, 255, 0.22));
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+	font-weight: 500;
+}
+
+/* ---- Menus ---- */
+html .contextMenu {
+	padding: 5px;
+	border: 0;
+	border-radius: 13px;
+	background: var(--glass-menu) !important;
+	backdrop-filter: blur(24px) saturate(1.6);
+	box-shadow: var(--glass-rim), 0 10px 32px rgba(0, 0, 0, 0.25);
+}
+
+/*
+ * Over web pages, Steam opens menus in their own macOS window. That window is opaque and macOS
+ * rounds it, so the menu has to fill it: a CSS radius would expose black corners.
+ */
+html.ContextMenuPopup { --glass-menu: light-dark(#f8f8fa, #2c2c2f); }
+
+html.ContextMenuPopup,
+html.ContextMenuPopup body { background: var(--glass-menu) !important; }
+
+html.ContextMenuPopup .contextMenu,
+html.ContextMenuPopup .DialogMenuPosition {
+	box-sizing: border-box; /* Steam feeds the measured outer width back as min-width */
+	padding: 5px;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+html .contextMenu .contextMenuContents { background: none !important; }
+
+/* Space between a menu and the button it hangs from, on whichever side it opens. */
+html:not(.ContextMenuPopup) .contextMenu { margin: var(--menu-gap) 0; }
+
+/* Submenus: clear the parent's 5px padding, and line the first item up with the parent's. */
+html:not(.ContextMenuPopup) .contextMenu ~ .contextMenu { margin: -5px calc(var(--menu-gap) + 5px); }
+
+/* In a window of its own a submenu cannot use margins, so its parent item grows instead. */
+html.ContextMenuPopup .contextMenu .contextMenuItem.SubMenu {
+	--grow: calc(var(--menu-gap) + 5px);
+	margin-inline: calc(-1 * var(--grow));
+	border-inline: var(--grow) solid transparent;
+	border-radius: calc(6px + var(--grow)) / 6px;
+	background-clip: padding-box !important;
+}
+
+html .contextMenu .ContextMenuSeparator {
+	height: 1px;
+	min-height: 1px;
+	margin: 4px 10px;
+	background: var(--separator);
+}
+
+html .contextMenu .contextMenuItem {
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent !important; /* flattens the gradient "Play" item too */
+	color: var(--label);
+	font-size: 13px;
+	letter-spacing: 0;
+	line-height: 16px;
+	text-transform: none;
+}
+
+html.ContextMenuPopup .contextMenu .contextMenuItem { border-radius: 6px; }
+
+html .contextMenu .ContextMenuSeparator.ContextMenuSeparator + .contextMenuItem { border-top: 0; }
+
+html .contextMenu .contextMenuItem:is(:hover, .active):not(.disabled) {
+	background: var(--mac-accent) !important;
+	color: #fff;
+	--color-text-secondary: rgba(255, 255, 255, 0.75);
+}
+
+html .contextMenu .contextMenuItem:is(:hover, .active):not(.disabled) * { color: inherit; }
+html .contextMenu .contextMenuItem.SubMenu:is(:hover, .active):not(.disabled) svg { fill: #fff; }
+html .contextMenu .contextMenuItem.disabled { color: var(--label-3); }
+
+/* ---- Modal sheets ---- */
+html .ModalOverlayContent.ModalOverlayBackground { background: rgba(0, 0, 0, 0.28); }
+
+html .ModalPosition_Content > .DialogContent._DialogLayout,
+html .ModalPosition_Content .ModalDialog {
+	border-radius: 20px;
+	background: var(--window-2);
+}
+
+html .ModalPosition_TopBar { display: none; }
+
+/* ---- Dropdown lists: the outer box scrolls, so it carries the material ---- */
+html .DialogMenuPosition:has(> .DialogDropDownMenu) {
+	box-sizing: border-box;
+	border-radius: 13px;
+	background: var(--glass-menu);
+	backdrop-filter: blur(24px) saturate(1.6);
+	box-shadow: var(--glass-rim), 0 10px 32px rgba(0, 0, 0, 0.25);
+}
+
+html body .DialogDropDownMenu._DialogInputContainer {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 5px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+html body .DialogDropDownMenu > button {
+	padding: 5px 10px !important;
+	border-radius: 8px !important;
+	background: none !important;
+	color: var(--label);
+	font-size: 13px;
+	line-height: 16px;
+}
+
+html body .DialogDropDownMenu > button:is(:hover, :focus) {
+	background: var(--mac-accent) !important;
+	color: #fff;
+}
+
+html body .DialogDropDownMenu:hover > button:focus:not(:hover) { background: none !important; color: var(--label); }
+html body .DialogDropDownMenu .DialogDropDownMenu_Separator { margin: 5px 10px; background: var(--separator); }
+
+/* ---- Tooltips ---- */
+html :is(.TextToolTip, .ToolTipCustom) {
+	padding: 4px 8px;
+	border: 0;
+	border-radius: 7px;
+	background: light-dark(rgba(246, 246, 248, 0.97), rgba(50, 50, 54, 0.97));
+	box-shadow: 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.16)), 0 3px 10px rgba(0, 0, 0, 0.18);
+	color: var(--label);
+	font: 400 12px/16px var(--font);
+	letter-spacing: 0;
+	text-shadow: none;
+	text-transform: none;
+}
+
+html .ToolTipCustom .ToolTipTitle { color: var(--label); font-weight: 600; }
+html .ToolTipCustom .ToolTipInsetContent { color: var(--label-2); }

@@ -1,0 +1,447 @@
+/* Library: sidebar source list, home shelves and game pages. */
+
+/* Text over artwork keeps Steam's dark palette, whatever the appearance. */
+html :is(.LibraryItemBox, .RecentGameFooter, .EventSummaryContainer, .TopCapsule, .AppPortraitBanner, .PartnerEventRowCapsule_Container) {
+	color-scheme: dark;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---- Sidebar: a floating pane of glass with a source list ---- */
+html .LeftListSizableContainer {
+	position: relative;
+	z-index: 5;
+	background: none;
+}
+
+html .LeftListSizableContainer > .Container {
+	box-sizing: border-box;
+	height: calc(100% - 16px);
+	margin: 8px 0 8px 8px;
+	padding-top: 44px;
+	overflow: hidden;
+	border-radius: var(--radius-window);
+	background: var(--glass-thick);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+	backdrop-filter: blur(36px) saturate(190%);
+}
+
+html .LibraryWindowDivider { z-index: 6; background: transparent; }
+
+html .LeftListSizableContainer .GameListHomeAndSearch {
+	height: auto;
+	padding: 0 10px;
+	background: none;
+	box-shadow: none;
+}
+
+html .HomeBox .Bar,
+html .CollectionBar .Bar {
+	height: 30px;
+	border: 0;
+	border-radius: var(--radius-control);
+	background: none;
+	box-shadow: none;
+}
+
+html .HomeBox .Bar::before,
+html .HomeBox .Bar::after,
+html .HomeBox .Bar > .Icon { display: none; }
+html .HomeBox .Bar > .Label { color: var(--label); font-size: 13px; font-weight: 500; }
+html :is(.HomeBox, .CollectionBar) .Bar:hover { background: var(--fill); }
+html .CollectionBar .Bar .CollectionIconBox { border-radius: 2.5px; background: var(--label-2) !important; }
+
+/* The current page: Steam marks it with a class that has no readable name. */
+html :is(.HomeBox, .CollectionBar) .Bar[aria-current="page"] { background: light-dark(rgba(0, 0, 0, 0.085), rgba(255, 255, 255, 0.14)); }
+html .HomeBox .Bar[aria-current="page"] > .Label { color: var(--mac-accent); }
+html .CollectionBar .Bar[aria-current="page"] .CollectionIconBox { background: var(--mac-accent) !important; }
+
+/* Search and filters */
+html .GameListHomeAndSearch + .Bar { padding: 4px 10px; background: none; box-shadow: none; }
+
+html .LeftListSizableContainer .SearchBar .MenuHeader {
+	height: 28px;
+	border-radius: 14px;
+	background: var(--fill);
+	box-shadow: none;
+}
+
+html .LeftListSizableContainer .SearchBar .MenuHeader:hover { background: var(--fill-hover); }
+html .LeftListSizableContainer .SearchBar .ViewName { color: var(--label); font-size: 13px; }
+
+html .LeftListSizableContainer .Container:has(> .SearchInput) {
+	height: 30px;
+	margin: 0 10px 10px;
+	border-radius: 15px;
+	background: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
+}
+
+html .LeftListSizableContainer .SearchInput input.DialogInput {
+	height: 30px;
+	border: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+html .LeftListSizableContainer .SearchInput input.DialogInput:focus { outline: none; }
+
+html .LeftListSizableContainer .Container:has(> .SearchInput):focus-within {
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mac-accent) 45%, transparent);
+}
+
+html .LeftListSizableContainer .AdvancedSearchButton { background: none; box-shadow: none; }
+
+/* Rows. The virtualised list fixes row height, so shape only the inside. */
+html .LeftListSizableContainer .CollapseIconParent {
+	background: none;
+	box-shadow: none;
+}
+
+html .LeftListSizableContainer .CollapseIconParent .SectionName {
+	color: var(--label-2);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .LeftListSizableContainer .SectionCount { color: var(--label-3); font-size: 11px; }
+html .LeftListSizableContainer .SectionRule { visibility: hidden; }
+
+html .LeftListSizableContainer .Container:has(> .GameListEntryContainer) {
+	box-sizing: border-box;
+	width: calc(100% - 20px);
+	margin: 0 10px;
+	border-radius: 7px;
+	background: none;
+	box-shadow: none;
+	font-size: 13px;
+}
+
+html .LeftListSizableContainer .Container:has(> .GameListEntryContainer):hover { background: var(--fill); }
+
+html .LeftListSizableContainer .Container.Selected:has(> .GameListEntryContainer) {
+	background: light-dark(rgba(0, 0, 0, 0.085), rgba(255, 255, 255, 0.14));
+}
+
+html .LeftListSizableContainer .Container.Selected > .GameListEntryContainer { color: var(--mac-accent); }
+html .LeftListSizableContainer .Container.Selected > .GameListEntryContainer span { color: inherit; font-weight: 500; }
+html .LeftListSizableContainer .GameIcon { border-radius: 4.5px; overflow: hidden; }
+
+/* ---- Main pane ---- */
+html :is(.AppDetailsTransitionGroup, .AppDetailsMain),
+html .MainPanel :is(.LibraryHome, .UpdatesContainer),
+html .AppDetailsMain > div,
+html .AppDetailsMain > div > div {
+	background: none;
+}
+
+html .AppDetailsTransitionGroup { overflow: visible; }
+html .MainPanel .UpdatesContainer {
+	box-sizing: border-box;
+	height: auto;
+	min-height: calc(300px + var(--toolbar-h));
+	padding-top: calc(var(--toolbar-h) + 14px);
+}
+
+html .MainPanel :is(.EventTime, .AddedDate) { margin-bottom: 4px; color: var(--label-2); font-size: 11px; }
+html .MainPanel .LibraryHome { padding-bottom: 56px; }
+
+/* Shelves and section titles: sentence case, semibold, no rules. */
+html :is(.HeaderPageControls .Name, .ShowcaseHeader .DialogDropDown_CurrentDisplay) {
+	color: var(--label);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+html .ShowcaseHeader .DialogDropDown._DialogInputContainer { background: none; }
+html .ShowcaseHeader .Rule { background: none; }
+
+html .MainPanel .LibraryItemBox,
+html .MainPanel .LibraryItemBox > .Container,
+html .MainPanel .LibraryItemBox img.Image,
+html .MainPanel .LibraryItemOverlayOuterArea { border-radius: 10px; }
+html .MainPanel .LibraryItemBox { overflow: hidden; }
+html .MainPanel .LibraryItemBoxShine { opacity: 0; }
+
+html .PartnerEventRowCapsule_Container,
+html .PartnerEventRowCapsule_MainImageContainer,
+html .PartnerEventRowCapsule_MainImage { border-radius: var(--radius-card); }
+
+html .GameIconAndName { border-radius: 10px; overflow: hidden; }
+
+html .AppPortraitBanner {
+	border-radius: 0 0 8px 8px;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* ---- Game page ---- */
+
+/*
+ * Background extension: the page scrolls beneath the sidebar, and the hero continues there
+ * as its own mirror image, which the glass then blurs.
+ */
+html .AppDetailsMain .ScrollContainer.Glassy {
+	box-sizing: content-box;
+	width: 100%;
+	margin-left: calc(-1 * var(--sidebar-w, 0px));
+	padding-left: var(--sidebar-w, 0px);
+	perspective: none;
+	background: none;
+}
+
+html .AppDetailsMain .TopCapsule { overflow: visible; background: none; }
+html div.HighPerfMode .TopCapsule .HeaderBackgroundImage { transform: none; -webkit-box-reflect: left; }
+html .TopCapsule .ImgSrc:is(.ImgBlur, .ImgBlurBackdrop) { display: none; }
+
+/* Steam feathers the artwork's edges with a mask image; here it should run edge to edge. */
+html .TopCapsule .ImgContainer .ImgSrc { mask: none; -webkit-mask-image: none; }
+
+html .TopCapsule .ImgContainer {
+	height: 100%;
+	overflow: hidden;
+	mask: linear-gradient(#000 86%, transparent);
+}
+
+html .Glassy :is(.Backdrop, .BackdropGlass) { background: none; backdrop-filter: none; }
+
+/* Play bar */
+html .PlayBar.Glassy { background: none; box-shadow: none; }
+
+html .AppDetailsMain > .PlayBar { z-index: 12; }
+html .StickyHeaderShadow { display: none; }
+
+html .PlayButtonContainer .PlayButton {
+	height: 38px;
+	border-radius: 19px;
+	background: var(--mac-accent);
+	box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 2px 8px color-mix(in srgb, var(--mac-accent) 30%, transparent);
+	color-scheme: dark;
+	transition: transform 0.25s var(--spring), filter 0.15s;
+}
+
+html .PlayButtonContainer.Green .PlayButton {
+	background: light-dark(#30b950, #30b950);
+	box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(48, 185, 80, 0.3);
+}
+
+html .PlayButtonContainer .PlayButton:hover { filter: brightness(1.07); }
+html .PlayButtonContainer .PlayButton:active { transform: scale(0.97); }
+
+html .PlayButtonContainer .PlayButton :is(.ButtonText, svg, path) {
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	text-shadow: none;
+}
+
+html .PlayBarLabel {
+	color: var(--label-2);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .PlayBarDetailLabel { color: var(--label); font-size: 13px; }
+
+html .AppButtonsContainer .MenuButton {
+	border-radius: 50%;
+	background: var(--fill);
+	color: var(--label-2);
+}
+
+html .AppButtonsContainer .MenuButton:hover { background: var(--fill-hover); }
+
+/* Cards */
+html .AppDetailsSection > .AppDetailsSectionContainer:is(.RightColumnSection, .LeftColumnSection) {
+	border: 0;
+	border-radius: var(--radius-card);
+	background: var(--card);
+	box-shadow: none;
+	overflow: hidden;
+}
+
+html .AppDetailsSection .SectionHeader .LabelText,
+html .AppDetailsSection .SectionHeader .Label {
+	color: var(--label);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+html .LinksSection .Link { border-radius: 999px; }
+html .LinksSection .Link .Text { color: var(--label-2); }
+html .LinksSection .Link:hover { background: var(--fill); }
+html .LinksSection .Link:hover .Text { color: var(--label); }
+
+html .AppDetailsSection .Event .PartnerEventMediumImage,
+html .AppDetailsSection .Event .PartnerEventMediumImage.PartnerEventFeatured {
+	border: 0;
+	border-radius: var(--radius-card);
+	background: var(--card);
+	box-shadow: none;
+	overflow: hidden;
+}
+
+html .PartnerEventMediumImage_Container { background: none; }
+html .PartnerEventMediumImage_Image { border-radius: var(--radius-control); }
+html .PartnerEventMediumImage_Title { font-weight: 600; text-shadow: none; }
+html .PartnerEventMediumImage_Summary { text-shadow: none; }
+
+html .PartnerEventFeatured > .PartnerEventFeaturedHeader {
+	background: none;
+	color: var(--mac-accent);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html :is(.PartnerEventType, .PartnerEventType div) { font-size: 11px; letter-spacing: 0; text-transform: none; }
+
+html .AppActivityDay > .AppActivityDate.Reset {
+	color: var(--label-2);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .PostTextEntry .PostTextEntryArea.Focusable {
+	border: 0;
+	border-radius: var(--radius-control);
+	background: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
+	color: var(--label);
+}
+
+html body .DialogButton.AppDetailsButton span { color: inherit !important; }
+html .ProgressRow :is(.Overflow, .Box) { border-radius: 999px; }
+html .GroupsSection > div { border-radius: var(--radius-control); }
+html .GroupsSection > div + div { color-scheme: dark; color: #fff; }
+html .AppDetailsSection .HighlightDiv { border-radius: 0; background: none; box-shadow: none; }
+
+html .RecentGameFooter .PlaytimeDetails.Header {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .LibraryItemActionButton { border-radius: 12px; background: var(--mac-accent); box-shadow: none; }
+html .LibraryItemActionButton :is(svg, path) { color: #fff; }
+
+/* ---- Downloads ---- */
+html .TopSection { background: none; }
+html .Section.Empty.Active { background: var(--window-2); }
+
+html :is(.DownloadGraphStats, .DetailsAndType, .SectionItemColumn) :is(.LegendText, .Stat, .AutoUpdateSettings) {
+	color: var(--label-2);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .DownloadGraphStats .Figure { color: var(--label); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+html .ItemLists .SectionTitle .Title {
+	color: var(--label);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+html .ItemLists .SectionTitle .Count { color: var(--label-3); font-size: 15px; font-weight: 500; }
+html .ItemLists .SectionTitle .Rule { background: none; }
+html .ItemLists .SectionItem { border-radius: 12px; }
+html .ItemLists .DownloadItemName { font-size: 14px; font-weight: 500; }
+
+html :is(.TopSection, .ItemLists) button.Button.DialogButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 32px !important;
+	min-width: 32px;
+	height: 32px !important;
+	min-height: 32px;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	background: var(--fill) !important;
+}
+
+html :is(.TopSection, .ItemLists) button.Button.DialogButton:hover { background: var(--fill-hover) !important; }
+html :is(.TopSection, .ItemLists) button.Button.DialogButton svg { width: 16px; height: 16px; }
+
+/* ---- Hover preview: sits over game screenshots, so it stays dark ---- */
+html .HoverPosition .AppPortraitHover {
+	color-scheme: dark;
+	border-radius: 14px;
+	background: rgb(30, 30, 32);
+	box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 12px 36px rgba(0, 0, 0, 0.38);
+	color: rgba(255, 255, 255, 0.88);
+}
+
+html .HoverPosition .PlaytimeDetails,
+html .HoverPosition .PlaytimeDetails > .Header { color: rgba(255, 255, 255, 0.88); text-transform: none; letter-spacing: 0; }
+
+/* Footers of the wide capsules: Steam blurs the artwork here, which can end up pale */
+html .RecentGameFooter { background: rgb(44, 44, 48); }
+html .RecentGameFooter > img { opacity: 0.45; }
+html .RecentGameFooter * { letter-spacing: 0; text-transform: none; }
+html .RecentGameFooter .PlaytimeDetails > :not(.Header) { color: rgba(255, 255, 255, 0.78); font-size: 11px; font-weight: 400; }
+
+html .MainPanel :is(.EventTime, .AddedDate) { font-weight: 400; letter-spacing: 0; }
+
+/* Shelf captions and the sort control */
+html .MainPanel .SortingDropDownControlButton,
+html .MainPanel .BasicHomeDropDownControlButton {
+	border-radius: 999px;
+	font-family: var(--font);
+}
+html .MainPanel .SortingDropDownLabel { font-size: 12px; letter-spacing: 0; text-transform: none; }
+html .MainPanel .SortingDropDown .DialogDropDown { padding: 0 8px; background: var(--fill); }
+html .MainPanel .SortingDropDown .DialogDropDown_CurrentDisplay { background: none; font-size: 12px; }
+html .MainPanel .PlayNextSubHead { color: var(--label-2); font-weight: 400; letter-spacing: 0; }
+
+/* ---- Collections: the list, and one collection ---- */
+html .AppDetailsMain > .Container > .ScrollContainer:not(.Glassy), /* .Glassy is the game page */
+html .AppDetailsMain > .OuterContainer > .ContainerScroll > .Container {
+	box-sizing: border-box;
+	padding-top: calc(var(--toolbar-h) + 14px);
+	padding-bottom: 56px;
+}
+
+html .AppDetailsMain :is(.ScrollContainer:not(.Glassy), .ContainerScroll > .Container) > .Header :is(.Label, .CollectionName, .SectionCount) {
+	color: var(--label);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+html .AppDetailsMain :is(.ScrollContainer:not(.Glassy), .ContainerScroll > .Container) > .Header .SectionCount { color: var(--label-2); }
+html .AppDetailsMain :is(.ScrollContainer:not(.Glassy), .ContainerScroll > .Container) > .Header .Rule { background: none; }
+html .AppDetailsMain .ShowingReadyToPlay { font-size: 12px; letter-spacing: 0; text-transform: none; }
+
+html .MainPanel .Collection { border-radius: 14px; }
+html .MainPanel .Collection .CollectionImage { overflow: hidden; border-radius: 12px; }
+html .MainPanel .Collection .CollectionLabel { font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+/* Labels sit on game artwork, so these stay dark. */
+html .MainPanel .Collection:not(.NewCollection) {
+	color-scheme: dark;
+	background: rgb(58, 58, 62);
+}
+
+html .MainPanel .Collection:not(.NewCollection) .CollectionLabel,
+html .MainPanel .Collection:not(.NewCollection) .CollectionLabel * { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }

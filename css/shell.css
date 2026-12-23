@@ -1,0 +1,321 @@
+/* Main window: one unified toolbar, a floating glass sidebar, and content running underneath. */
+
+/* ---- Markers read by js/main.js ---- */
+@keyframes tahoe-local { from { --m: 0; } }
+@keyframes tahoe-sidebar { from { --m: 0; } }
+@keyframes tahoe-lens { from { --m: 0; } }
+@keyframes tahoe-tabs { from { --m: 0; } }
+
+html[data-tahoe] :is(.LocalContentContainer, .ContentFrame > .PagedSettingsDialog) { animation: tahoe-local 1ms; }
+html[data-tahoe] :is(.LeftListSizableContainer, .ContentFrame .PagedSettingsDialog_PageListColumn) { animation: tahoe-sidebar 1ms; }
+html[data-tahoe] .SuperNavBar { animation: tahoe-tabs 1ms; }
+html[data-tahoe] :is(.SuperNav, .TitleBarControls .Button, .TitleBarControls .AccountMenu, .AddGameButton, .DownloadStatusContent, .FriendsButton) { animation: tahoe-lens 1ms; }
+
+/* ---- Window ---- */
+html .OuterFrame {
+	position: relative;
+	background: var(--window);
+}
+
+html .Wrapper.ForceOpaqueBackground { background: var(--window); }
+
+/* ---- Toolbar ---- */
+html .OuterFrame > .TopBar.OSX {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 20;
+	display: block;
+	height: var(--toolbar-h);
+	background: none;
+	box-shadow: none;
+	-webkit-app-region: drag;
+}
+
+/* Scroll edge effect: content softens as it slides under the toolbar. */
+html .OuterFrame > .TopBar.OSX::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 -10px var(--sidebar-w, 0px);
+	pointer-events: none;
+	background: linear-gradient(light-dark(rgba(255, 255, 255, 0.4), rgba(30, 30, 32, 0.35)), transparent);
+	backdrop-filter: blur(6px);
+	mask: linear-gradient(#000 25%, transparent);
+}
+
+html .TopBar.OSX > .TitleBar {
+	position: absolute;
+	inset: 0;
+	height: var(--toolbar-h);
+}
+
+html .TopBar.OSX > .SuperNavBar {
+	position: absolute;
+	top: 10px;
+	left: 50%;
+	width: max-content;
+	height: 32px;
+	min-height: 32px;
+	padding: 0;
+	transform: translateX(-50%);
+	-webkit-app-region: no-drag;
+}
+
+/* Glass is painted on ::before so that children can have glass of their own. */
+html :is(.SuperNav, .TitleBarControls .Button, .TitleBarControls .AccountMenu, .AddGameButton, .DownloadStatusContent, .FriendsButton) {
+	position: relative;
+	isolation: isolate;
+	border-radius: 16px;
+}
+
+html :is(.SuperNav, .TitleBarControls .Button, .TitleBarControls .AccountMenu, .AddGameButton, .DownloadStatusContent, .FriendsButton)::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--glass);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+	backdrop-filter: var(--lens, blur(8px)) saturate(170%);
+}
+
+html .SuperNavBar > .SuperNav {
+	flex: none;
+	gap: 2px;
+	width: auto;
+	height: 32px;
+	padding: 3px;
+	box-sizing: border-box;
+}
+
+html .SuperNav > .SuperNavMenu {
+	display: flex;
+	align-items: center;
+	height: 26px;
+	padding: 0 14px;
+	border-radius: 13px;
+	font: 500 13px/26px var(--font);
+	text-transform: none;
+	transition: background-color 0.2s;
+}
+
+html .SuperNav > .SuperNavMenu .MenuButton {
+	height: auto;
+	padding: 0;
+	border: 0;
+	color: var(--label);
+	font: inherit;
+	text-shadow: none;
+}
+
+html .SuperNav > .SuperNavMenu .MenuButton::after { content: none !important; }
+html .SuperNav > .SuperNavMenu .MenuButton span { font: inherit; }
+html .SuperNav > .SuperNavMenu:hover:not(.Selected) { background: var(--fill); }
+html .SuperNav > .SuperNavMenu.Selected { background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.17)); }
+html .SuperNav > .SuperNavMenu.Selected .MenuButton { color: var(--mac-accent); font-weight: 600; text-shadow: none; }
+
+/* Back and forward: a separate pair of round buttons left of the tabs. */
+html .SuperNavBar > .SuperNav > svg {
+	position: absolute;
+	right: calc(100% + 46px);
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 9px;
+	border-radius: 50%;
+	background: var(--glass);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+	backdrop-filter: var(--glass-blur);
+	color: var(--label);
+}
+
+html .SuperNavBar > .SuperNav > svg + svg { right: calc(100% + 10px); }
+html .SuperNavBar > .SuperNav > svg:hover { background: var(--fill-hover); }
+
+/* One chevron for both: Steam already mirrors the back button. */
+html .SuperNavBar > .SuperNav > svg > path {
+	d: path("M5.4 2.2 11.2 8 5.4 13.8");
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Centre the traffic lights on the toolbar's axis. */
+html .TopBar.OSX > .TitleBar > .WindowControls { position: absolute; top: 0; left: 0; z-index: 1; width: 99px; height: var(--toolbar-h); }
+html .TopBar.OSX .title-area.OSX { width: 99px; }
+html .TopBar.OSX .title-area.OSX .title-bar-actions.window-controls {
+	position: absolute;
+	inset: 0 auto auto 0;
+	align-items: flex-start;
+	padding: 19px 0 0 20px;
+}
+
+/* Trailing items: one round glass button each, like back and forward. */
+html .TopBar.OSX > .TitleBar > .TitleBarControls {
+	position: absolute;
+	top: 10px;
+	right: 14px;
+	align-items: center;
+	gap: 8px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	-webkit-app-region: no-drag;
+}
+
+html .TitleBar > .TitleBarControls :is(.tool-tip-source, .MenuWrapper) { margin: 0; }
+
+html .TitleBar > .TitleBarControls :is(.Button, .AccountMenu) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--label);
+}
+
+html .TitleBar > .TitleBarControls :is(.Button, .AccountMenu):hover { background: var(--fill); }
+html .TitleBar > .TitleBarControls .AnnouncementsButton.Active { color: var(--mac-accent); }
+
+/* Steam shows new notifications as a green button; macOS uses a red badge. */
+html .TitleBar > .TitleBarControls .NotificationsButton.HasNew::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #ff3b30;
+}
+
+/* Steam nudges the Big Picture icon down by 2px, and its artwork sits low in its box. */
+html .TitleBar > .TitleBarControls .GamepadUIToggle > svg { position: static; transform: translateY(-1px); }
+
+/* The account button is just the picture; the name is in its menu. */
+html .TitleBar > .TitleBarControls .AccountMenu > :not(.avatarHolder),
+html .TitleBar > .TitleBarControls .avatarStatus { display: none; }
+
+html .TitleBar > .TitleBarControls .avatarHolder,
+html .TitleBar > .TitleBarControls .avatarHolder img {
+	box-sizing: border-box;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	transform: none;
+}
+
+/*
+ * Steam hangs menus on the edges of the element that opened them. Growing that element with
+ * empty space moves the menu away, and keeps the pointer on it while crossing the gap.
+ */
+html .TitleBar > .TitleBarControls .MenuWrapper > div {
+	margin-bottom: calc(-1 * var(--menu-gap));
+	padding-bottom: var(--menu-gap);
+}
+
+html .SuperNav > .SuperNavMenu {
+	--grow: calc(var(--menu-gap) + 3px); /* tabs sit 3px inside their capsule */
+	box-sizing: content-box;
+	margin-bottom: calc(-1 * var(--grow));
+	border-bottom: var(--grow) solid transparent;
+	border-radius: 13px 13px 13px 13px / 13px 13px calc(13px + var(--grow)) calc(13px + var(--grow));
+	background-clip: padding-box !important;
+	-webkit-app-region: no-drag;
+}
+
+html[data-tahoe-inactive] .TopBar.OSX :is(.SuperNav, .TitleBarControls) { opacity: 0.75; }
+
+/* ---- Content under the toolbar ---- */
+html .OuterFrame > .ContentFrame { min-height: 0; }
+html .LocalContentContainer .URLBarReplacement { display: none; }
+
+/* Pages without a sidebar start below the toolbar; web pages are native views and cannot sit under it. */
+html .LocalContentContainer:not(:has(.LeftListSizableContainer)) { padding-top: var(--toolbar-h); box-sizing: border-box; }
+html .ContentFrame > .BrowserWrapper { margin-top: var(--toolbar-h); }
+
+/* Anything else shown as a page: the console, and pages added by plugins. */
+html .ContentFrame > :not(.LocalContentContainer, .BrowserWrapper, .PagedSettingsDialog, [style*="absolute"]) {
+	box-sizing: border-box;
+	padding-top: var(--toolbar-h);
+}
+html[data-tahoe-view="web"] .OuterFrame > .TopBar.OSX { background: var(--window-2); }
+html[data-tahoe-view="web"] .OuterFrame > .TopBar.OSX::before { display: none; }
+
+html .BrowserWrapper > .URLBar {
+	background: var(--window-2);
+	border-bottom: 0.5px solid var(--separator);
+}
+
+/* ---- Bottom bar: floating glass pills over native pages ---- */
+html .OuterFrame > .BottomBarContainer { position: relative; z-index: 15; }
+
+html .BottomBarContainer .BottomBar {
+	flex: 0 0 44px;
+	height: 44px;
+	background: var(--window-2);
+	box-shadow: inset 0 0.5px var(--separator);
+}
+
+html[data-tahoe-view="native"] .OuterFrame > .BottomBarContainer {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: var(--sidebar-w, 0px);
+	pointer-events: none;
+}
+
+html[data-tahoe-view="native"] .BottomBarContainer::before {
+	content: "";
+	position: absolute;
+	inset: -6px 0 0;
+	background: linear-gradient(transparent, light-dark(rgba(255, 255, 255, 0.75), rgba(30, 30, 32, 0.7)));
+	backdrop-filter: blur(5px);
+	mask: linear-gradient(transparent, #000 70%);
+}
+
+html[data-tahoe-view="native"] .BottomBarContainer .BottomBar {
+	background: none;
+	box-shadow: none;
+	-webkit-app-region: no-drag;
+}
+
+html[data-tahoe-view="native"] .BottomBarContainer :is(.AddGameButton, .DownloadStatusContent, .FriendsButton, .Alert) { pointer-events: auto; }
+
+html .BottomBar :is(.AddGameButton, .DownloadStatusContent, .FriendsButton) {
+	display: flex;
+	align-items: center;
+	height: 30px;
+	padding: 0 14px;
+	box-sizing: border-box;
+	border-radius: 15px;
+	color: var(--label);
+}
+
+html .BottomBar :is(.AddGameButton, .DownloadStatusContent, .FriendsButton) .Text {
+	color: var(--label);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+/* ---- Narrow windows: tabs move beside the sidebar so they never meet the trailing items ---- */
+@media (max-width: 1240px) {
+	html .TopBar.OSX > .SuperNavBar {
+		left: calc(max(var(--sidebar-w, 0px), 92px) + 90px);
+		transform: none;
+	}
+
+	html .SuperNav > .SuperNavMenu { padding: 0 9px; }
+}

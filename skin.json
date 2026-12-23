@@ -1,23 +1,69 @@
 {
-    "name": "Theme-Template",
-    "author": "Millennium",
-    "description": "An example template theme.",
-
-    "discord_support": {
-        "inviteCodeExcludingLink": "NcNMP6r2Cw"
-    },
+    "name": "Tahoe",
+    "author": "MatthusKakttus",
+    "description": "Makes Steam look like a native macOS app: Liquid Glass toolbar and sidebar, system font, system accent colour, and automatic light and dark appearance.",
+    "version": "0.1.0",
     "github": {
-        "owner": "SteamClientHomebrew",
-        "repo_name": "ThemeTemplate"
+        "owner": "MatthusKakttus",
+        "repo_name": "milleniumacOStheme"
     },
-    "header_image": "https://i.imgur.com/image_here.png",
-    "splash_image": "https://i.imgur.com/image_here.png",
-    "tags": [
-        "Example",
-        "Template"
-    ],
-    "version": "1.0.0",
+    "tags": ["macOS", "Liquid Glass", "Light", "Dark"],
 
-    "Steam-WebKit": "webkit.css",
-    "UseDefaultPatches": true
+    "Steam-WebKit": "css/webkit.css",
+
+    "Patches": [
+        {
+            "MatchRegexString": "^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)",
+            "TargetCss": ["css/tokens.css", "css/controls.css"],
+            "TargetJs": "js/main.js"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": ["css/shell.css", "css/library.css", "css/dialogs.css"]
+        },
+        {
+            "MatchRegexString": ".ModalDialogPopup",
+            "TargetCss": "css/dialogs.css"
+        },
+        {
+            "MatchRegexString": ".friendsui-container",
+            "TargetCss": "css/friends.css"
+        }
+    ],
+
+    "Conditions": {
+        "Appearance": {
+            "description": "Follow the macOS appearance, or always use one.",
+            "default": "Automatic",
+            "values": {
+                "Automatic": {},
+                "Light": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/light.css" } },
+                "Dark": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/dark.css" } }
+            }
+        },
+        "Accent colour": {
+            "description": "Use the macOS accent colour, or Steam's blue.",
+            "default": "System",
+            "values": {
+                "System": {},
+                "Steam blue": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/steam-accent.css" } }
+            }
+        },
+        "Liquid Glass refraction": {
+            "description": "Bend the content behind glass controls at their edges. Turn off to use a plain blur, which is lighter on the GPU.",
+            "default": "yes",
+            "values": {
+                "yes": {},
+                "no": { "TargetCss": { "affects": ["^Steam$"], "src": "options/no-refraction.css" } }
+            }
+        },
+        "Reduce transparency": {
+            "description": "Replace glass with solid surfaces.",
+            "default": "no",
+            "values": {
+                "yes": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/reduce-transparency.css" } },
+                "no": {}
+            }
+        }
+    }
 }

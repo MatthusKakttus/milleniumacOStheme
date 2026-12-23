@@ -190,6 +190,11 @@ export function startRecolor(doc) {
 		for (const record of records) record.addedNodes.forEach(watch);
 	}).observe(doc.head, { childList: true });
 
+	/* Millennium and its plugins mount <style> elements inside the page, along with their panels. */
+	new MutationObserver(() => {
+		for (const sheet of doc.styleSheets) process(sheet);
+	}).observe(doc.body, { childList: true, subtree: true });
+
 	/* Only now is the light appearance safe to use; see css/tokens.css. */
 	doc.documentElement.setAttribute('data-tahoe-recolored', '');
 }

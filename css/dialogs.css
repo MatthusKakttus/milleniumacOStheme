@@ -313,3 +313,18 @@ html .ContentManagement .DialogCheckbox.DialogCheckbox.DialogCheckbox.Active { b
 html .ContentManagement .DialogCheckbox.Active svg path { fill: #fff; stroke: #fff; }
 
 html .SortingDropDownItems:is(:hover, .ContextMenuAutoFocus) > * { color: #fff; }
+
+/* The panel that slides in to configure a theme or a plugin */
+html .MillenniumDesktopSidebar {
+	--sidebar-bg: light-dark(#f5f5f7, #1e1e20);
+	box-shadow: -0.5px 0 0 var(--separator), -12px 0 40px rgba(0, 0, 0, 0.18);
+}
+
+html .MillenniumDesktopSidebar_Overlay { background: light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45)); }
+
+html .MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title {
+	background: var(--sidebar-bg);
+	box-shadow: none;
+}
+
+html .MillenniumDesktopSidebar .Field { border-radius: 10px; }

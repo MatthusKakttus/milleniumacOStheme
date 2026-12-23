@@ -677,3 +677,42 @@ html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY- { width: 20
 html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY-,
 html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY-::after { background-position: center; background-repeat: no-repeat; }
 html .PartnerEventRowCapsule_Container .elUsDdX4Q6k- > .tD7OLdyQtjY-::after { width: 100%; height: 100%; }
+
+/* Back to top: Steam puts it at the very bottom, where the floating bar covers it. */
+html .ScrollToTopButton {
+	height: auto;
+	padding: 6px 0 12px;
+	overflow: visible;
+}
+
+html[data-tahoe-view="native"] .ScrollToTopButton { margin: 0 0 40px var(--sidebar-w, 0px); }
+
+html .ScrollToTopButton:hover.Visible { filter: none; }
+
+html .ScrollToTopButton div {
+	padding: 0 14px;
+	border-radius: 14px;
+	background: var(--glass-menu);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+	color: var(--label);
+	font: 500 12px/28px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .ScrollToTopButton div:hover { color: var(--mac-accent); }
+html .ScrollToTopButton:not(.Visible) div { pointer-events: none; }
+
+/* The same for the game list: an arrow beside its filters */
+html .ScrollToTop .SVGIcon_Arrow {
+	width: 24px;
+	height: 24px;
+	margin: 4px;
+	padding: 6px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--fill);
+}
+
+html .ScrollToTop:hover .SVGIcon_Arrow { background: var(--fill-hover); }
+html .ScrollToTop .SVGIcon_Arrow polyline { stroke: var(--label-2); }

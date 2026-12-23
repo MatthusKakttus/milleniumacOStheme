@@ -1,21 +1,221 @@
-/* Friends list and chat windows. */
-html.friendsui-container body { background: var(--window); }
-
-html .friendListHeaderContainer {
-	box-sizing: content-box;
-	padding-top: 34px;
-	border: 0;
-	background: var(--window-2);
-	box-shadow: inset 0 -0.5px var(--separator);
+/*
+ * Friends list, laid out like a source list, and chats, laid out like Messages.
+ * Only loaded in their windows. `html:root` is there for the weight of its pseudo-class.
+ */
+html:root {
+	--ingame: light-dark(#248a3d, #30d158);
+	--bubble: light-dark(#e9e9eb, #3b3b3e);
 }
 
-html .friendListHeaderContainer .title-area { height: 44px; }
-html .friendListHeaderContainer .currentUserContainer { background: none; }
+html:root body { background: var(--window); }
+
+/* Traffic lights on the same spot as in the main window. */
+html:root .title-area.OSX { align-items: flex-start; }
+html:root .title-area.OSX .window-controls { align-self: flex-start; align-items: flex-start; }
+
+/* Steam shades every scrolling area at its edges, and lights panes with gradients. */
+html:root .FriendsListInsetShadowCtn { display: none; }
+html :is(.chatDialogs, .chatWindow, .friendlistListContainer, .chatRoomListContainer) { background: none !important; }
+
+/* Drop targets */
+html:root .dropTargetBox { border: 2px solid var(--mac-accent); border-radius: 12px; }
+
+/* ---- Icon buttons: round, and quiet until hovered ---- */
+html :is(.TabSearchButton .searchIconButton, .friendsTabButtonsContainer .friendListButton, .chatSectionTitle .createChatRoomButton, .groupHeaderContainer .SortByRecent, .chatRoomGroupControls .chatRoomButton, .MemberListOptionsContainer .MemberListOption, .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand) {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	opacity: 1;
+	color: var(--label-2);
+	transition: background-color 0.15s;
+}
+
+html :is(.TabSearchButton .searchIconButton, .friendsTabButtonsContainer .friendListButton, .chatSectionTitle .createChatRoomButton, .groupHeaderContainer .SortByRecent, .chatRoomGroupControls .chatRoomButton, .MemberListOptionsContainer .MemberListOption, .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand):hover { background: var(--fill-hover); }
+
+html :is(.searchIconButton, .friendListButton, .createChatRoomButton, .SortByRecent, .chatRoomButton, .MemberListOption, .chatRoomGroupNavCollapseExpand) > .SVGIcon_Button.SVGIcon_Button {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	fill: var(--label-2);
+}
+
+html .TabSearchButton .SVGIcon_MagnifyingGlass .ColorSelector.ColorSelector { fill: var(--label-2); stroke: var(--label-2); }
+html .friendListButton .SVGIcon_AddFriend .plusCircle { fill: var(--label-2); }
+html .createChatRoomButton .SVGIcon_NewChatGroup line { stroke: var(--window); } /* a plus cut out of the bubble */
+
+/* ---- Your own row ---- */
+html .friendListHeaderContainer {
+	padding-top: 40px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+html .friendListHeaderContainer .title-area { height: 40px; }
+html .friendListHeaderContainer .statusHeaderGlow { display: none; }
+html .friendListHeaderContainer .currentUserContainer { padding: 0 12px 4px; border: 0; background: none; }
+html .friendListHeaderContainer .AvatarAndUser { padding: 8px 4px; }
+html .currentUserContainer .statusAndName { margin-bottom: 0; }
+html .currentUserContainer .playerName { color: var(--label); font: 600 15px/18px var(--font); }
+html .currentUserContainer .richPresenceLabel { color: var(--label-2); }
+html .currentUserContainer.ingame .richPresenceLabel { color: var(--ingame); }
+
+/* ---- Avatars: round, with a presence dot ---- */
+html:root .avatarHolder,
+html:root .avatarHolder img.avatar,
+html:root img.speakerAvatar { border-radius: 50%; }
+
+html:root .avatarHolder img.avatar { border: 0; box-shadow: none; }
+
+/* Frames are drawn for square avatars, and Steam marks presence with a bar along one side. */
+html:root :is(.avatarFrame, .avatarHolder > .avatarStatus) { display: none !important; }
+
+html :is(.friend, .currentUserContainer) .avatarHolder { position: relative; }
+
+html :is(.friend, .currentUserContainer) .avatarHolder::after {
+	--dot: 0px;
+	content: "";
+	position: absolute;
+	right: -1px;
+	bottom: -1px;
+	width: var(--dot);
+	height: var(--dot);
+	border-radius: 50%;
+	background: var(--dot-color);
+	box-shadow: 0 0 0 2px var(--dot-ring, var(--window));
+	visibility: hidden;
+}
+
+html :is(.friend, .currentUserContainer):is(.online, .ingame) .avatarHolder::after { --dot: 9px; --dot-color: #30c552; visibility: visible; }
+html :is(.friend, .currentUserContainer).awayOrSnooze .avatarHolder::after { --dot-color: #ff9f0a; }
+html .CompactFriendsList .friend:is(.online, .ingame) .avatarHolder::after { --dot: 7px; }
+html .currentUserContainer:is(.online, .ingame) .avatarHolder::after { --dot: 11px; right: 1px; bottom: 1px; }
+
+/* Steam darkens the pictures of offline friends, which reads as black in the light appearance. */
+html .friend.offline .avatarHolder img.avatar { filter: saturate(0.4); opacity: 0.55; }
+
+/* ---- Favourites ---- */
+html .quickAccessFriendsMessage {
+	margin: 4px 8px 8px;
+	border: 1px dashed var(--label-3);
+	border-radius: 10px;
+	color: var(--label-2);
+}
+
+html .quickAccessFriends.emptyQuickAccess .quickAccessFriendsMessageDismiss {
+	right: 14px;
+	bottom: 0;
+	padding: 1px 9px;
+	border-radius: 999px;
+	background: var(--mac-accent);
+	color: #fff;
+	font: 500 11px/16px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* ---- Section titles ---- */
+html .socialListTab.activeTab,
+html .friendsListSectionTitle.chatSectionTitle {
+	align-items: center;
+	height: 30px;
+	margin: 0;
+	padding: 0 10px 0 16px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+html :is(.socialListTab .tabLabel, .friendsListSectionTitle.chatSectionTitle .groupChatSectionTitle) {
+	padding: 0;
+	color: var(--label);
+	font: 600 13px/20px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .socialListTab .friendsTabButtonsContainer { align-items: center; padding: 0 0 0 8px; }
+html .friendsTabButtonsContainer .TabSearchButton:is(*, :hover) { align-items: center; height: 26px; margin: 0; border: 0; background: none; }
+
+html .FriendsListChatSection { border-top: 0.5px solid var(--separator); }
+html .friendsListSectionTitle.chatSectionTitle { padding-left: 16px; }
+html .friendsListSectionTitle .voiceRoomDragBar { align-items: center; }
+
+/* The disclosure arrow goes after the title, as in Finder's sidebar. */
+html .friendsListSectionTitle .ToggleGroupChatList { order: 1; }
+html .friendsListSectionTitle .createChatRoomButton { order: 2; }
+html .friendsListSectionTitle .createChatRoomButton { margin: 0; }
+html .ToggleGroupChatList.ToggleGroupChatList .SVGIcon_DoubleArrow polyline { stroke: var(--label-3); }
+
+/* ---- Groups and rows ---- */
+html .FriendsListContent .friendlistListContainer .friendGroup.friendGroup { border: 0; background: none; }
+
+html .FriendsListContent .friendlistListContainer .friendGroup.friendGroup .groupName,
+html .MemberListColumn .friendGroup .groupName {
+	color: var(--label-2);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+html .friendGroup .groupName .groupCount { color: var(--label-3); font-weight: 400; }
+html .friendGroup .groupHeaderContainer { padding-right: 10px; }
+
+html .friendGroup .friend.friend,
+html .ChatRoomListGroupItem .ChatRoomListGroupItem_header {
+	margin-inline: 8px;
+	padding-inline-start: 8px;
+	border-radius: var(--radius-control);
+	background: none;
+	box-shadow: none;
+}
+
+html .ChatRoomListGroupItem.ChatRoomListGroupItem { background: none; box-shadow: none; }
+
+html .friendGroup .friend.friend:is(:hover, .Friend_ContextMenuActive),
+html .ChatRoomListGroupItem .ChatRoomListGroupItem_header:hover { background: var(--fill); }
+
+html .friend .playerName,
+html .friend.online .playerName,
+html .friend.ingame .playerName { color: var(--label); font-size: 13px; }
+
+html .friend.offline .playerName { color: var(--label-2); }
+html .friend .richPresenceLabel { color: var(--label-2); font-size: 11px; }
+html .friend.offline .richPresenceLabel { color: var(--label-3); }
+html .friendlistListContainer .friend.ingame .labelHolder.twoLine { margin-top: 0; padding-block: 0; }
+html .friend.ingame .richPresenceLabel { color: var(--ingame); }
+html .friend.awayOrSnooze .labelHolder.labelHolder { opacity: 1; }
+html .friend.awayOrSnooze .playerName { color: var(--label-2); }
+html .SnoozeContainer { display: none; }
+html:root .ContextMenuButton .SVGIcon_DownArrowContextMenu :is(path, polyline, line, polygon) { stroke: none; fill: var(--label-3); }
+
+/* ---- Group pictures: a monogram, as in Contacts ---- */
+html .ChatRoomGroupAvatar:not(.HasAvatar) {
+	border-color: transparent;
+	background: linear-gradient(#a6abb8, #858a96) border-box;
+}
+
+html .ChatRoomGroupAvatar .ChatRoomGroupAvatar_initials {
+	background: none;
+	color: #fff;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-shadow: none;
+	-webkit-text-fill-color: #fff;
+}
+
+html .ChatRoomListGroupItem .ChatRoomGroupAvatar { margin-left: 0; }
+html .ChatRoomListGroupItem .chatRoomName { color: var(--label); font-size: 13px; }
+
+/* ---- Signed out ---- */
 html .friendlist .OfflineContainer { background: none; }
 html .friendlist .friendListFooter { border: 0; background: none; box-shadow: none; }
-
-html :is(.friendlist, .chatWindow) .avatarHolder,
-html :is(.friendlist, .chatWindow) .avatarHolder img.avatar { border-radius: 50%; }
 
 html .OfflineContainer .summaryText {
 	color: var(--label);
@@ -35,17 +235,567 @@ html .OfflineContainer .retryButton {
 	text-transform: none;
 }
 
-/* Friend rows and groups */
-html .friendlist .friendGroup { border: 0; background: none; }
-html .friendlist .friend { border-radius: var(--radius-control); }
-html .friendlist .friend:hover { background: var(--fill); }
-html .friendlist .friend.selected { background: color-mix(in srgb, var(--mac-accent) 18%, transparent); }
+/* ==== Chat window ==== */
 
-/* Chat */
-html .chatWindow .chatEntry textarea {
+/* ---- Tabs in the toolbar ---- */
+html .ChatTabs.ChatTabs {
+	box-sizing: border-box;
+	height: var(--toolbar-h);
+	padding: 11px 10px 0 0;
 	border: 0;
-	border-radius: 16px;
-	background: var(--fill);
-	box-shadow: inset 0 0 0 0.5px var(--separator);
+	background: none;
+	box-shadow: none;
+}
+
+html .ChatTabs .title-area.OSX { top: 0; }
+html .ChatTabs .ChatTabTransitionGroup { gap: 4px; }
+
+html .ChatTabs .ChatTab {
+	height: 30px;
+	padding: 0 8px 0 6px;
+	border-radius: 15px;
+	transition: background-color 0.15s;
+}
+
+html .ChatTabs .ChatTab::before,
+html .ChatTabs .ChatTab::after { display: none; }
+html .ChatTabs .ChatTab:hover:not(.Active) { background: var(--fill); }
+html .ChatTabs .ChatTab.Active { background: var(--fill-hover); }
+html .ChatTabs .ChatTab :is(.playerName, .ChatTabContent_ChatRoomName) { color: var(--label); font-size: 13px; }
+html .ChatTabs .ChatTab.Active :is(.playerName, .ChatTabContent_ChatRoomName) { font-weight: 500; }
+html .ChatTabs .ChatTab .avatarHolder { width: 22px; height: 22px; transform: none; }
+html .ChatTabs .ChatTab .friend { align-items: center; }
+html .ChatTabs .ChatTab .friend > div:has(> .avatarHolder) { display: flex; }
+html .ChatTabs .ChatTab .avatarHolder img.avatar { width: 22px; height: 22px; }
+html .ChatTabs .ChatTab .ChatRoomGroupAvatar { width: 22px; height: 22px; border: 0; }
+html .ChatTabs .ChatTab .ChatRoomGroupAvatar_initials { font-size: 11px; line-height: 22px; }
+
+html .ChatTabs .ChatTab .CloseButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border-radius: 50%;
+	opacity: 0;
+}
+
+html .ChatTabs .ChatTab:is(:hover, .Active) .CloseButton { opacity: 1; }
+html .ChatTabs .ChatTab .CloseButton:hover { background: var(--fill-press); }
+html .ChatTabs .ChatTab .CloseButton svg { width: 8px; height: 8px; }
+html .ChatTabs .ChatTab .CloseButton svg line { stroke: var(--label-2); }
+
+/* ---- Group header ---- */
+html .chatWindow > .chatHeader { background: none; box-shadow: inset 0 0.5px var(--separator); }
+
+html .chatHeader .chatRoomGroupHeader {
+	box-sizing: border-box;
+	align-items: center;
+	padding: 8px 12px 8px 14px;
+	border: 0;
+	box-shadow: inset 0 -0.5px var(--separator);
+}
+
+html .chatRoomGroupHeader .ChatRoomGroupAvatar { width: 36px; height: 36px; border: 0; }
+html .chatRoomGroupHeader .ChatRoomGroupAvatar_initials { font-size: 15px; line-height: 36px; }
+html .chatRoomGroupHeader .chatRoomGroupHeaderName { margin: 0 0 0 10px; color: var(--label); font: 600 15px/20px var(--font); }
+
+html .chatRoomGroupStats .statMemberStat {
+	color: var(--label-2);
+	font: 400 11px/14px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .chatRoomGroupStats .statMembersTotal .statCircle { background: var(--label-3); }
+html .chatRoomGroupStats .statMembersOnline .statCircle { background: #30c552; }
+
+/* ---- Channels ---- */
+html .chatRoomGroupNavColumn {
+	background: var(--window-2);
+	box-shadow: inset -0.5px 0 var(--separator);
+}
+
+html .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand.chatRoomGroupNavCollapseExpand { top: 6px; margin: 0; inset-inline-end: 8px; }
+html .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand .SVGIcon_Pin :is(.head, .point, .ground) { fill: var(--label-2); stroke: var(--label-2); stroke-width: 0; }
+html .chatRoomGroupNavColumn .ChannelTypeTitle .ChannelTypeLabel.ChannelTypeLabel { opacity: 1; color: var(--label-2); font-size: 12px; font-weight: 600; }
+
+html .chatRoomGroupNavColumn .chatRoomTextChannel {
+	margin-inline: 8px;
+	padding-inline-start: 4px;
+	border: 0;
+	border-radius: var(--radius-control);
+}
+
+html .chatRoomGroupNavColumn .chatRoomTextChannel:hover { background: var(--fill); }
+html .chatRoomGroupNavColumn .chatRoomTextChannel.ActiveTextChannel { background: var(--fill-hover); }
+html .chatRoomGroupNavColumn .chatRoomTextChannelName { color: var(--label); font-size: 13px; font-style: normal; font-weight: 500; }
+
+/* ---- Members ---- */
+html .MemberListColumn .chatRoomMembers { border: 0; }
+html .MemberListColumn { box-shadow: inset 0.5px 0 var(--separator); }
+html .MemberListColumn .friend .labelHolder.labelHolder { margin-top: -2px; }
+html .MemberListOption .SVGIcon_DoubleArrow polyline { stroke: var(--label-2); }
+html .MemberListColumn .friend .rankIcon .SVGIcon_Crown,
+html .chatHistory .speaker .rankIcon .SVGIcon_Crown { background: none; stroke: none; fill: #f5b301; }
+
+html:root .friendSearchInput[type="text"] {
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 999px;
+	background-color: var(--fill);
+	box-shadow: none;
+	color: var(--label);
+	font-size: 12px;
+	letter-spacing: 0;
+}
+
+html:root .socialSearchContainer,
+html:root .socialInputContainer :is(.inputContainer, .friendSearchClear) { border: 0; background: none; box-shadow: none; }
+html:root .friendSearchClear svg { width: 10px; height: 10px; }
+html:root .friendSearchClear line { stroke: var(--label-2); }
+html:root .friendSearchInput::placeholder { color: var(--label-2); font-style: normal; }
+
+/* ---- Messages ---- */
+html .chatHistoryScroll > .chatHistory { margin: 0 8px; }
+
+html .chatHistory .msg.timeDivision {
+	justify-content: center;
+	height: auto;
+	margin: 10px 0;
+	padding: 0;
+	color: var(--label-2);
+	font: 500 11px/16px var(--font);
+}
+
+html .chatHistory .msg.timeDivision :is(.preHorizDivider, .horizDivider) { display: none; }
+html .chatHistory .msg.timeDivision.new_messages { color: var(--mac-accent); }
+
+html .chatHistory .ChatMessageBlock { display: flow-root; margin-bottom: 8px; }
+
+html .chatHistory .ChatRoomSpeaker { margin-top: 0; }
+html .chatHistory .ChatRoomSpeaker .speaker { align-items: center; margin: 0; padding: 4px 0 2px; }
+html .chatHistory .speaker .speakerStatus { display: none; }
+html .chatHistory .speaker :is(.speakerAvatar, .speakerAvatar .avatarHolder, img.avatar) { flex: none; width: 22px; height: 22px; margin: 0; }
+html .chatHistory .speaker .speakerHoverArea { align-items: center; gap: 8px; }
+html .chatHistory .speaker .speakerName { margin: 0; color: var(--label-2); font: 500 12px/16px var(--font); }
+html .chatHistory .speaker .speakerTimeStamp { align-self: center; color: var(--label-3); font: 400 11px/16px var(--font); }
+
+/* Your side only needs the time. */
+html .chatHistory .ChatRoomSpeaker.isCurrentUser .speaker { justify-content: flex-end; }
+html .chatHistory .ChatRoomSpeaker.isCurrentUser .speakerHoverArea { display: none; }
+
+html .chatHistory .msg.MsgWithAddons {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: fit-content; /* so that the hover controls sit next to the bubble */
+	max-width: min(85%, 560px);
+	margin: 0;
+	padding: 1px 0 1px 30px;
+	border: 0;
+	background: none;
+}
+
+html .chatHistory .msg.MsgWithAddons.isCurrentUser { align-items: flex-end; margin-inline-start: auto; padding-inline-start: 0 !important; }
+
+html .chatHistory .msg.MsgWithAddons .msgText {
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 6px 12px;
+	border-radius: 17px;
+	background: var(--bubble);
+	color: var(--label);
+	line-height: 18px;
+	overflow-wrap: anywhere;
+}
+
+html .chatHistory .msg.MsgWithAddons.isCurrentUser .msgText { background: var(--mac-accent); color: #fff; }
+
+/* The last bubble of a run points at its sender. */
+html .chatHistory .msg.MsgWithAddons:last-child:not(.isCurrentUser) .msgText { border-bottom-left-radius: 5px; }
+html .chatHistory .msg.MsgWithAddons.isCurrentUser:last-child .msgText { border-bottom-right-radius: 5px; }
+
+html .chatHistory .msg .msgText a { border: 0; color: var(--mac-accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+html .chatHistory .msg.isCurrentUser .msgText a { color: inherit; }
+
+/* Pictures, stickers, big emoji and cards stand on their own. */
+html .chatHistory .msg.MsgWithAddons:is(.EmojiOnly, :has(.EmoticonOnly, .chatImageContainer, .chatVideoContainer, .ChatMessageOpenGraph, .SteamPublishedFile)) .msgText {
+	padding: 0;
+	border-radius: 14px;
+	background: none;
 	color: var(--label);
 }
+
+html .chatHistory .msg.EmojiOnly .msgText { line-height: 34px; }
+
+html .chatHistory .msg :is(.ChatMessageOpenGraph, .SteamPublishedFile) {
+	margin: 0;
+	border-radius: 14px;
+	background: var(--bubble);
+	box-shadow: none;
+	color: var(--label);
+}
+
+html .chatHistory .msg.serverMsg { margin: 8px 0; padding: 0; }
+html .chatHistory .msg.serverMsg .msgText { color: var(--label-2); font: 400 11px/16px var(--font); text-align: center; }
+
+html .chatHistory .ChatMessageErrorSendingAlert {
+	padding: 0 4px 2px;
+	background: none;
+	color: #ff3b30;
+	font: 500 11px/16px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Reactions, and the controls of the message under the pointer */
+html .chatHistory .MessageReaction {
+	align-items: center;
+	margin: 2px 4px 2px 0;
+	padding: 2px 7px;
+	border: 0.5px solid var(--separator) !important;
+	border-radius: 999px;
+	background: var(--fill);
+	color: var(--label-2);
+}
+
+html .chatHistory .MsgWithAddons .Addons {
+	top: -16px;
+	right: auto;
+	left: calc(100% - 14px);
+	margin: 0;
+	padding: 5px 8px;
+	border-radius: 999px;
+	background: var(--glass-menu);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+}
+
+html .chatHistory .MsgWithAddons.isCurrentUser .Addons { right: calc(100% - 14px); left: auto; }
+html .chatHistory .MsgWithAddons .Addons .Emoticon { color: var(--label-2); }
+
+/* ---- Buttons over the history ---- */
+html .chatWindow .inviteAnotherFriendButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--glass-menu);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+}
+
+html .inviteAnotherFriendButton .SVGIcon_Button { width: 18px; height: 18px; margin: 0; fill: var(--label-2); }
+html .inviteAnotherFriendButton .SVGIcon_Button line { stroke: var(--label-2); }
+html .inviteAnotherFriendButton:hover .SVGIcon_Button { fill: var(--label); }
+
+html .ScrollToBottomButton { bottom: 8px; }
+
+html .ScrollToBottomButton > span {
+	padding: 5px 14px;
+	border-radius: 999px;
+	background: var(--glass-menu);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+	color: var(--label);
+}
+
+html .ScrollToBottomButton.UnreadMessages > span { background: var(--mac-accent); color: #fff; }
+html .chatWindow .FriendChatTypingNotification { background: linear-gradient(transparent, var(--window) 60%); color: var(--label-2); font: 400 11px/16px var(--font); }
+
+/* ---- Entry bar ---- */
+html .chatWindow .chatEntry {
+	align-items: flex-end;
+	padding: 8px 14px 2px;
+	background: none;
+}
+
+html.client_chat_frame .chatWindow .chatEntry { padding-inline-end: 14px; }
+
+html .chatEntry .chatEntryControls {
+	align-items: flex-end;
+	order: 1;
+	padding: 0 3px 0 0;
+	border-radius: 17px;
+	background: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
+}
+
+html .chatEntry .chatEntryControls:focus-within { box-shadow: inset 0 0 0 0.5px var(--separator), 0 0 0 3px color-mix(in srgb, var(--mac-accent) 40%, transparent); }
+
+html .chatEntry .chatTextarea {
+	field-sizing: content;
+	box-sizing: border-box;
+	height: auto;
+	min-height: 34px;
+	max-height: 140px;
+	margin: 0;
+	padding: 8px 6px 8px 14px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--label);
+	font-family: var(--font);
+	line-height: 18px;
+}
+
+html .chatEntry :is(.chatSubmitButton, .VoiceToggle).Focusable {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 34px;
+	min-width: 34px;
+	max-width: 34px;
+	height: 34px;
+	max-height: 34px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--fill);
+}
+
+html .chatEntry :is(.chatSubmitButton, .VoiceToggle).Focusable:not(.disabled, .Disabled):hover { background: var(--fill-hover); }
+
+/* Send: a filled circle inside the field */
+html .chatEntry .chatEntryControls > .chatSubmitButton.Focusable { width: 28px; min-width: 28px; height: 28px; min-height: 28px; margin: 3px 0; background: var(--mac-accent); }
+html .chatEntry .chatEntryControls > .chatSubmitButton.Focusable:not(.disabled):hover { background: color-mix(in srgb, var(--mac-accent) 85%, #000); }
+html .chatEntry .chatEntryControls > .chatSubmitButton.Focusable.disabled { background: none; }
+
+html .chatEntry .chatSubmitButton .SVGIcon_Submit { width: 16px; height: 16px; margin: 0; }
+html .chatEntry .chatSubmitButton .SVGIcon_Submit path { fill: #fff; stroke: none; }
+html .chatEntry .chatSubmitButton.disabled .SVGIcon_Submit path { fill: var(--label-3); }
+
+html .chatEntry .chatEntryActionsContainer { gap: 8px; margin-inline-end: 8px; }
+html .chatEntry .chatEntryActionsGroup { gap: 8px; margin: 0; padding: 0; background: none; box-shadow: none; }
+html .chatEntry .chatSubmitButton:is(.EmbedButton, .EmoticonPickerButton) svg { width: 18px; height: 18px; color: var(--label-2); }
+html .chatEntry .EmoticonPickerButton :is(.tool-tip-source, svg) { display: block; }
+html .chatEntry .EmbedButton .SVGIcon_Paperclip path { stroke: var(--label-2); }
+html .chatEntry .NewEmoticonIndicator { top: 2px; right: 2px; left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--mac-accent); }
+html .chatEntry .NewEmoticonIndicator .NewEmoticonCircle { display: none; }
+
+html .chatEntry .ChatMessageEntryVoice.ChatMessageEntryVoice { margin: 0; padding: 0; border: 0; border-radius: 17px; outline: 0; background: none; box-shadow: none; }
+html .chatEntry .ChatMessageEntryVoice.ChatMessageEntryVoice.Inactive { min-width: 34px; max-width: 34px; }
+html .chatEntry .ChatMessageEntryVoice.ChatMessageEntryVoice.Active { background: color-mix(in srgb, var(--ingame) 22%, transparent); }
+html .chatEntry .ChatMessageEntryVoice .buttonsContainer { width: auto; height: auto; }
+html .chatEntry .VoiceToggleIconCtn { position: static; width: 20px; height: 20px; }
+html .chatEntry .VoiceToggleIconCtn .SVGIcon_VoiceRoom { display: block; width: 20px; height: 20px; transform: translateY(-1.5px); } /* the bubble's tail hangs low */
+html .chatEntry .VoiceToggle.Inactive .VoiceToggleIconCtn .SVGIcon_VoiceRoom.SVGIcon_VoiceRoom path { fill: var(--label-2); }
+html .chatEntry .ChatMessageEntryVoice.Disabled { opacity: 0.45; }
+
+/* ---- Emoji picker ---- */
+html:root .SectionTitle { color: var(--label-2); font: 600 11px/16px var(--font); letter-spacing: 0; text-transform: none; }
+html:root .FilterInputContainer .FilterInput { border-radius: 999px; font-family: var(--font); }
+
+/* ---- The card shown when hovering a friend ---- */
+html.HoverPopup:root body { background: var(--window-2); }
+html .miniProfileContent .miniProfileBackground { background: var(--window-2); }
+html .miniProfileContent .miniProfileBackground .miniProfileBackgroundBlur { opacity: 0.25; mix-blend-mode: normal; }
+html .miniProfileContent.miniProfileContent .miniProfileBottom,
+html .miniProfileContent.miniProfileContent .miniProfileGameContainer { background: none; }
+
+/* Over a chat, the card is part of the window instead of having one of its own. */
+html:not(.HoverPopup) .miniProfile.miniProfile { border-radius: 14px; box-shadow: 0 0 0 0.5px var(--separator), 0 10px 32px rgba(0, 0, 0, 0.25); }
+
+/* Animated backgrounds can be any colour, so they get white text on a dark veil. */
+html .miniProfileContent:has(video) { color-scheme: dark; }
+html .miniProfileContent:has(video) .miniProfileHeader.miniProfileHeader,
+html .miniProfileContent:has(video) .miniProfileBottom.miniProfileBottom,
+html .miniProfileContent:has(video) .miniProfileGameContainer.miniProfileGameContainer { background: rgba(28, 28, 30, 0.55); }
+
+html .miniProfileContent .playerAvatar { width: 72px; height: 72px; margin: 6px 0 0 2px; box-shadow: none; }
+html .miniProfileContent .playerAvatar :is(img.avatar, video) { width: 72px; height: 72px; border-radius: 50%; }
+html .miniProfileContent .playerAvatar .Frame { display: none; }
+html .miniProfileContent .miniProfilePlayer .playerContent { margin: auto 0; padding-inline-start: 14px; }
+html .miniProfileContent .playerContent .personaName { font: 600 17px/22px var(--font); letter-spacing: 0; text-shadow: none; }
+html .miniProfileContent .playerContent .personaName .personaNameLabel.personaNameLabel { color: var(--label); }
+
+html .miniProfileContent .miniProfilePlayer .playerContent .awayStatusLabel.awayStatusLabel {
+	color: var(--label-2);
+	font: 400 12px/16px var(--font);
+	letter-spacing: 0;
+	text-shadow: none;
+}
+
+html .miniProfileContent .miniProfilePlayer.in-game .playerContent .awayStatusLabel.awayStatusLabel { color: var(--ingame); }
+html .miniProfileContent :is(.miniProfileNotFriends, .miniProfileBlocked) { inset-inline-end: 12px; font: 500 11px/16px var(--font); text-transform: none; }
+html .miniProfileContent .miniProfileBottom .featuredLabels .featuredTitle { color: var(--label); font-size: 13px; }
+html .miniProfileContent .miniProfileBottom .featuredLabels .featuredSubTitle { color: var(--label-2); font-size: 11px; }
+
+/* ---- Dialogs that pick friends ---- */
+html .ModalPosition_Content :is(.insetShadow, .verticalInsetShadow) { display: none; }
+html .FriendPicker .DialogLabel { color: var(--label-2); font: 500 12px/16px var(--font); letter-spacing: 0; text-transform: none; }
+
+html .DialogListBuilderInput ._DialogInputContainer.DialogTextInputBase {
+	border-radius: var(--radius-control);
+	background: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
+}
+
+html .DialogListBuilderInput_Input::placeholder { color: var(--label-2); font-style: normal; }
+html .FriendPicker_SuggestedFriend { border-radius: var(--radius-control); font-weight: 400; }
+html .FriendPicker_SuggestedFriend:hover { background: var(--fill); }
+html .FriendPicker_SuggestedFriend .friend.friend { background: none; transform: none; }
+
+/* ---- Group settings: laid out like the Settings window (css/dialogs.css) ---- */
+html .Nav:has(> .NavTitle) {
+	box-sizing: border-box;
+	flex: none;
+	width: 200px;
+	max-width: none;
+	margin: 8px 0 8px 8px;
+	padding: 44px 8px 8px;
+	border-radius: var(--radius-window);
+	background: var(--window-2);
+	box-shadow: var(--glass-rim), var(--glass-lift);
+}
+
+html .Nav > .NavTitle.NavTitle {
+	margin: 4px 0 10px;
+	padding-inline: 10px;
+	color: var(--label-2);
+	font: 600 11px/14px var(--font);
+	text-transform: none;
+}
+
+html .Nav > .NavItems > .NavItem.NavItem,
+html .Nav > .LeaveButton.LeaveButton {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 32px;
+	margin: 0 0 1px;
+	padding: 4px 8px;
+	border-radius: 9px;
+	color: var(--label);
+	font: 400 13px/18px var(--font);
+	text-transform: none;
+}
+
+html .Nav > .NavItems > .NavItem.NavItem:hover { background: var(--fill); }
+html .Nav > .NavItems > .NavItem.NavItem.Active { background: var(--mac-accent); color: #fff; }
+
+/* Steam always lists the same six pages, in this order, for a named group. */
+html .Nav > .NavItems > .NavItem::before {
+	content: "";
+	display: none;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin-inline-end: 8px;
+	border-radius: 6px;
+	background: var(--glyph) center / 15px no-repeat, linear-gradient(rgba(255, 255, 255, 0.18), transparent) var(--tile);
+}
+
+html .Nav > .NavItems > .NavItem:nth-child(1):nth-last-child(6) { --tile: #8e8e93; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='4.6' stroke-width='2.2'/%3E%3Ccircle cx='10' cy='10' r='7' stroke-width='2.4' stroke-linecap='butt' stroke-dasharray='2.75 2.75' stroke-dashoffset='1.37'/%3E%3C/g%3E%3C/svg%3E"); }
+html .Nav > .NavItems > .NavItem:nth-child(2):nth-last-child(5) { --tile: #0a84ff; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3.5L6.5 16.5M13.5 3.5L12 16.5M3.8 7.5h13M3.2 12.5h13'/%3E%3C/g%3E%3C/svg%3E"); }
+html .Nav > .NavItems > .NavItem:nth-child(3):nth-last-child(4) { --tile: #5856d6; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2.8l6 2.2v4.6c0 3.7-2.5 6.4-6 7.7-3.5-1.3-6-4-6-7.7V5zM7.3 9.9l2 2 3.6-3.9'/%3E%3C/g%3E%3C/svg%3E"); }
+html .Nav > .NavItems > .NavItem:nth-child(4):nth-last-child(3) { --tile: #34c759; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 11.4a3.4 3.4 0 0 0 4.8 0l2.6-2.6a3.4 3.4 0 0 0-4.8-4.8l-1 1M11.4 8.6a3.4 3.4 0 0 0-4.8 0L4 11.2A3.4 3.4 0 0 0 8.8 16l1-1'/%3E%3C/g%3E%3C/svg%3E"); }
+html .Nav > .NavItems > .NavItem:nth-child(5):nth-last-child(2) { --tile: #ff9500; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.8' y='4.8' width='14.4' height='10.6' rx='2'/%3E%3Cpath d='M3.4 6l6.6 5 6.6-5'/%3E%3C/g%3E%3C/svg%3E"); }
+html .Nav > .NavItems > .NavItem:nth-child(6):nth-last-child(1) { --tile: #ff3b30; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='6.8'/%3E%3Cpath d='M5.3 5.3l9.4 9.4'/%3E%3C/g%3E%3C/svg%3E"); }
+
+html .Nav > .NavItems > .NavItem:nth-child(1):nth-last-child(6)::before,
+html .Nav > .NavItems > .NavItem:nth-child(1):nth-last-child(6) ~ .NavItem::before { display: block; }
+
+html .Nav > .LeaveButton.LeaveButton { --red: light-dark(#d70015, #ff6961); --friends-leave-button-icon-stroke: var(--red); color: var(--red); }
+html .Nav > .LeaveButton.LeaveButton:hover { background: var(--fill); }
+html .Nav > .LeaveButton.LeaveButton svg { width: 24px; height: 24px; margin: 0 6px 0 0; }
+
+/* Page */
+html .Nav:has(> .NavTitle) + * { background: none; }
+html .Nav + * > .DialogContent.DialogContent { padding: 20px 16px 0 24px; }
+
+html .Nav + * .DialogTitle.DialogTitle {
+	margin: 0 0 16px;
+	color: var(--label);
+	font: 600 20px/24px var(--font);
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+html .Nav + * .DialogLabel.DialogLabel,
+html .Nav + * .DialogSpanningTable.DialogSpanningTable th {
+	margin-bottom: 6px;
+	color: var(--label-2);
+	font: 600 12px/16px var(--font);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+html .Nav + * .DialogBodyText.DialogBodyText,
+html .Nav + * .DialogBody.DialogBody { color: var(--label-2); font-size: 13px; font-weight: 400; line-height: 18px; }
+html .Nav + * > .DialogContent > form { color: var(--label-2); font: 400 13px/18px var(--font); }
+html .Nav + * .DialogHBar { display: none; }
+
+html .General .Avatar.Avatar { background: var(--fill); box-shadow: none; }
+html .General .NoIconLabel.NoIconLabel { color: var(--label-2); font: 400 12px/16px var(--font); text-transform: none; }
+
+html .ChannelsButtons .DialogButton svg { width: 18px; height: 18px; }
+
+/* Rows: one rounded card each */
+html .Nav + * .Field.DirectMessageToggle.DirectMessageToggle,
+html .ToggleRow.ToggleRow,
+html .ChatGroupSettingsChannels_Row ._DialogRow._DialogRow._DialogRow,
+html .DialogButton.roleButton.roleButton.roleButton,
+html .inviteLinkContainer .DialogInput_Wrapper.DialogInput_Wrapper {
+	box-sizing: border-box;
+	min-height: 46px;
+	margin: 0 0 8px;
+	border-radius: var(--radius-card);
+	background: var(--card);
+	color: var(--label);
+}
+
+html .Nav + * .Field.DirectMessageToggle .FieldLabel,
+html .ToggleRow .Label.Label { color: var(--label); font: 400 13px/18px var(--font); }
+html .ToggleRow.ToggleRow { padding: 12px 16px 12px 12px; }
+
+html .ChatGroupSettingsChannels_Row ._DialogRow._DialogRow._DialogRow { align-items: center; padding: 0 12px; }
+html .ChatGroupSettingsChannels_Row :is(._DialogRowLabel, ._DialogRowSecondaryLabel) { align-items: center; color: var(--label); font: 400 13px/20px var(--font); }
+html .ChatGroupSettingsChannels_Row ._DialogRowSecondaryLabel._DialogRowSecondaryLabel { color: var(--label-2); text-align: end; }
+html ._DialogRowLabel .HomeChannel.HomeChannel { color: var(--label); font: 500 13px/20px var(--font); }
+
+html .DialogButton.roleButton.roleButton.roleButton { width: 100%; padding: 0 14px; font: 500 13px/18px var(--font); }
+html .DialogButton.roleButton.roleButton.roleButton:not(:disabled):hover { background: var(--fill-hover); }
+html .DialogButton.roleButton .roleSubtitle.roleSubtitle.roleSubtitle { color: var(--label-2); font-weight: 400; text-transform: none; }
+html .DialogButton.createNewRoleButton.createNewRoleButton.createNewRoleButton { min-width: 0; margin-inline: auto 0; }
+html .DialogButton.createNewRoleButton svg.SVGIcon_PlusCircle.SVGIcon_PlusCircle { stroke: #fff; }
+
+html .PermissionsEdit .Back.Back { color: var(--mac-accent); font: 500 13px/18px var(--font); text-transform: none; }
+html .PermissionsEdit .Back svg.SVGIcon_DoubleArrow polyline { stroke: var(--mac-accent); }
+
+/* Invite links */
+html .inviteLinkContainer .DialogInput_Wrapper.DialogInput_Wrapper { align-items: center; margin-bottom: 0; padding: 4px 8px 4px 4px; }
+html .inviteLinkContainer .expireLinkInContainer .DialogLabel.DialogLabel { margin: 0; }
+
+html .inviteLinkContainer .DialogInputLabelGroup .DialogInput.DialogInput,
+html .InviteLinksTable .DialogInput.DialogInput {
+	margin: 0 8px 0 0;
+	padding: 0 8px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--label);
+	font: 400 13px/32px var(--font);
+}
+
+html .inviteLinkContainer .DialogDropDown._DialogInputContainer._DialogInputContainer { margin-inline: 8px 0; background: var(--fill); }
+html .inviteLinkContainer .DialogDropDown._DialogInputContainer._DialogInputContainer:hover { background: var(--fill-hover); color: var(--label); }
+
+html .DialogSpanningTable:is(.InviteLinksTable, .InvitedUsersTable, .BannedUsersTable) tbody tr.hoverRow.hoverRow,
+html .InviteLinksTable.InviteLinksTable tbody tr { background: none; }
+
+html .DialogSpanningTable:is(.InviteLinksTable, .InvitedUsersTable, .BannedUsersTable) tbody td {
+	height: 46px;
+	box-sizing: border-box;
+	padding-block: 4px;
+	background: var(--card);
+	color: var(--label-2);
+	font: 400 13px/18px var(--font);
+}
+
+html .DialogSpanningTable tbody td:first-child { padding-inline-start: 4px; border-start-start-radius: var(--radius-card); border-end-start-radius: var(--radius-card); }
+html .DialogSpanningTable tbody td:last-child { border-start-end-radius: var(--radius-card); border-end-end-radius: var(--radius-card); }
+
+/* The gear is drawn off-centre. */
+html .chatRoomButton.GroupChatSettings .SVGIcon_ChatSettings.SVGIcon_ChatSettings { transform: translate(1.2px, 1.2px); }

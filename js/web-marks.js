@@ -47,14 +47,29 @@ function menus(bar) {
 	}
 }
 
-/* The box around a price and its "Add to Cart" button, and the price history that can sit above it. */
-function priceBox(button) {
-	if (button.tagName !== 'BUTTON') return;
-	const box = [button.parentElement, button.parentElement.parentElement].find((el) =>
-		el.offsetHeight <= button.offsetHeight + 12 && !/, 0\)$/.test(getComputedStyle(el).backgroundColor));
-	if (!box) return;
-	box.dataset.tahoePrice = box.childElementCount > 1 ? '' : 'free';
-	if (box.previousElementSibling?.childElementCount) box.previousElementSibling.dataset.tahoePrice = 'history';
+const solid = (el) => !/, 0\)$/.test(getComputedStyle(el).backgroundColor);
+
+/* The box around a price and its "Add to Cart" button, and what can sit next to it. */
+function priceBox(box) {
+	const kind = !box.querySelector('button') ? 'link' : box.childElementCount > 1 ? '' : 'free';
+	if (box.dataset.tahoePrice === kind) return;
+	box.dataset.tahoePrice = kind;
+	let history = false;
+	for (const el of box.parentElement.children) {
+		if (el === box || !el.childElementCount) continue;
+		const badge = el.firstElementChild.nodeName === 'svg'; /* Pre-Purchase */
+		el.dataset.tahoePrice = badge ? 'badge' : 'history';
+		if (!badge) history = true;
+	}
+	if (!history && box.previousElementSibling?.dataset.tahoePrice === 'badge') box.parentElement.dataset.tahoePrice = 'row';
+}
+
+/* The compact wishlist leaves some prices without a button, and switching views adds or removes it. */
+function prices(doc) {
+	for (const price of doc.querySelectorAll('a > [role="link"]')) {
+		const box = price.parentElement.parentElement;
+		if (box.dataset.tahoePrice !== undefined || (box.offsetHeight > 0 && box.offsetHeight < 48 && solid(box))) priceBox(box);
+	}
 }
 
 const seen = new WeakSet();
@@ -73,7 +88,8 @@ function buttons(doc) {
 		const [red, green, blue, alpha = 1] = (backgroundImage.match(/rgba?\([^()]*\)/)?.[0] ?? backgroundColor).match(/[\d.]+/g).map(Number);
 		if (alpha > 0.6 && Math.max(green, blue) - Math.min(red, green, blue) > 80 && red < 160) {
 			el.dataset.tahoeButton = 'prominent';
-			priceBox(el);
+			const box = [el.parentElement, el.parentElement.parentElement].find((parent) => parent.offsetHeight <= height + 12 && solid(parent));
+			if (box && el.tagName === 'BUTTON') priceBox(box);
 		}
 		else if (alpha > 0 || borderTopWidth !== '0px') el.dataset.tahoeButton = '';
 	}
@@ -134,6 +150,7 @@ export function markParts(doc) {
 		toolbar(doc);
 		doc.querySelectorAll('[data-tahoe-toolbar]').forEach(menus);
 		buttons(doc);
+		prices(doc);
 		cards(doc);
 	};
 	/* Pages load in bursts; one pass per burst is enough. */

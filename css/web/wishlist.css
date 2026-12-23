@@ -71,3 +71,21 @@ input.Focusable + div > button:not([aria-expanded]) > svg { display: none; }
 [popover] section > a { border-radius: 999px !important; background: none !important; }
 [popover] section > a > span { padding: 0 14px !important; border-radius: 999px !important; background: var(--fill) !important; color: var(--label) !important; font-size: 13px !important; line-height: 28px !important; }
 [popover] section > a:hover > span { background: var(--fill-hover) !important; }
+
+/* ---------- Rows ---------- */
+
+[data-rfd-draggable-id] a img[loading="lazy"] { border-radius: 6px; }
+
+/* The handle for reordering: the three lines of a macOS list, in place of Valve's picture */
+[data-rfd-drag-handle-draggable-id] { cursor: grab; }
+[data-rfd-drag-handle-draggable-id]:active { cursor: grabbing; }
+[data-rfd-drag-handle-draggable-id] > img { display: none; }
+[data-rfd-drag-handle-draggable-id]::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	background: var(--label-3);
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="black" stroke-width="1.6" stroke-linecap="round"/></svg>');
+	transition: background-color 0.15s;
+}
+[data-rfd-drag-handle-draggable-id]:hover::before { background: var(--label-2); }

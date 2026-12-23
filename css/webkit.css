@@ -233,14 +233,30 @@ button.DialogButton { border-radius: 999px !important; }
 :is(.discount_final_price, .game_purchase_price) { color: var(--label) !important; }
 
 /* A price and its button, marked by js/web-marks.js: capsules inside a capsule. */
-[data-tahoe-price=""] { border-radius: 999px !important; background: var(--fill) !important; }
-[data-tahoe-price=""] [role="link"] { background: none !important; }
-[data-tahoe-price=""] [role="link"] > :first-child:not(:last-child) { border-radius: 999px; overflow: hidden; }
-[data-tahoe-price=""] [role="link"] > :first-child:not(:last-child) > :only-child:not(svg) { padding: 0 11px; font-size: 17px; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) { border-radius: 999px !important; background: var(--fill) !important; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] { background: none !important; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] > :first-child:not(:last-child) { border-radius: 999px; overflow: hidden; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] > :first-child:not(:last-child) > :only-child:not(svg) { padding: 0 11px; font-size: 17px; }
 /* A discount on top of another one, and the tag picture */
-[data-tahoe-price=""] [role="link"] > :first-child:not(:last-child):has(> :nth-child(2)) { padding: 0 11px; }
-[data-tahoe-price=""] [role="link"] > :first-child > :nth-child(2) { font-size: 17px; }
-[data-tahoe-price=""] [role="link"] > :first-child > svg { width: 20px; height: 20px; margin: 0 8px; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] > :first-child:not(:last-child):has(> :nth-child(2)) { padding: 0 11px; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] > :first-child > :nth-child(2) { font-size: 17px; }
+:is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] > :first-child > svg { width: 20px; height: 20px; margin: 0 8px; }
+/* No button: an arrow shows that the price opens the game's page. */
+[data-tahoe-price="link"] > a { display: flex; align-items: center; }
+[data-tahoe-price="link"] > a::after {
+	content: "";
+	width: 34px;
+	height: 34px;
+	margin-inline-start: 2px;
+	border-radius: 999px;
+	background:
+		url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 16px no-repeat,
+		var(--mac-accent);
+}
+[data-tahoe-price="link"] > a:hover::after { background-color: color-mix(in srgb, var(--mac-accent) 88%, light-dark(#000, #fff)); }
+/* Pre-Purchase, beside the price instead of above it, where it ran into "remove" */
+[data-tahoe-price="row"] { flex-direction: row !important; align-items: center !important; justify-content: flex-end; gap: 8px; }
+[data-tahoe-price="badge"] { margin: 0 !important; padding: 2px 9px !important; border-radius: 999px; background: color-mix(in srgb, var(--mac-accent) 14%, transparent) !important; color: var(--web-link) !important; font-size: 11px !important; font-weight: 500; }
 [data-tahoe-price="free"] { padding: 0 !important; background: none !important; }
 [data-tahoe-price="history"] > * { margin-bottom: 4px; border-radius: 9px; overflow: hidden; }
 

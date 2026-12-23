@@ -262,7 +262,36 @@ html .MainPanel .LibraryItemBox,
 html .MainPanel .LibraryItemBox > .Container,
 html .MainPanel .LibraryItemBox img.Image,
 html .MainPanel .LibraryItemOverlayOuterArea { border-radius: 10px; }
-html .MainPanel .LibraryItemBox { overflow: hidden; }
+html .MainPanel .LibraryItemBox { border: 0; overflow: hidden; }
+
+/* The wide first card: the picture fills what the caption leaves, whatever the library's size. */
+html .MainPanel .LibraryItemBox.FeaturedCapsule.Landscape {
+	display: flex;
+	flex-direction: column;
+}
+
+html .MainPanel .LibraryItemBox.FeaturedCapsule.Landscape > .Container {
+	position: relative;
+	flex: 1;
+	box-sizing: border-box;
+	min-height: 0;
+	height: auto;
+	padding: 0;
+}
+
+html .MainPanel .LibraryItemBox.FeaturedCapsule.Landscape > .Container,
+html .MainPanel .LibraryItemBox.FeaturedCapsule.Landscape > .Container img.Image { border-radius: 0; }
+
+html .MainPanel .LibraryItemBox.FeaturedCapsule.Landscape > .RecentGameFooter {
+	position: relative;
+	flex: none;
+}
+
+html .MainPanel .LibraryItemBox.FeaturedCapsule.Landscape > .LibraryItemOverlayOuterArea {
+	position: absolute;
+	inset: 0;
+}
+
 html .MainPanel .LibraryItemBoxShine { opacity: 0; }
 
 html .PartnerEventRowCapsule_Container,
@@ -716,3 +745,32 @@ html .ScrollToTop .SVGIcon_Arrow {
 
 html .ScrollToTop:hover .SVGIcon_Arrow { background: var(--fill-hover); }
 html .ScrollToTop .SVGIcon_Arrow polyline { stroke: var(--label-2); }
+
+/*
+ * News articles and other pages that open over the library. Steam blurs everything behind them and
+ * stretches a blurred picture behind each article. With the toolbar's own blur on top, that halves
+ * the frame rate, so use a plain backdrop.
+ */
+html .AppDetailsOverlayTransitionGroup > div {
+	backdrop-filter: none !important;
+	will-change: transform; /* like the blur did, keeps the article's fixed buttons beside it */
+	background: light-dark(rgba(236, 236, 240, 0.94), rgba(20, 20, 22, 0.94)) !important;
+}
+
+html .AppPartnerEventsContainer .PartnerEvent {
+	border-radius: var(--radius-window);
+	background: light-dark(#fff, #28282a);
+	box-shadow: 0 0 0 0.5px var(--separator), 0 8px 30px rgba(0, 0, 0, 0.14);
+}
+
+html .EventBackgroundBlur { display: none; }
+
+html .ControlSectionRightSide :is(.CloseButton, .ScrollButton) {
+	border-radius: 14px;
+	background: light-dark(#fff, #3a3a3d);
+	box-shadow: 0 0 0 0.5px var(--separator), var(--glass-lift);
+}
+
+html .ControlSectionRightSide .CloseButton { border-radius: 50%; }
+html .ControlSectionRightSide .ScrollButton.GameArt { overflow: hidden; }
+html .ControlSectionRightSide .ScrollButton.GameArt img { border-radius: 13px; }

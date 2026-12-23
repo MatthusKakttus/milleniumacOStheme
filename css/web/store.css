@@ -109,8 +109,8 @@ a.linkbar:hover, a.game_area_details_specs_ctn:hover { background: var(--fill) !
 /* Hovering a large card slides its details over the lower half. */
 .hero_data { background: light-dark(#fff, #2c2c2e) !important; color: var(--label) !important; }
 
-/* Trailers fill the picture they replace, and stop at its lower edge. */
-.capsule_image_ctn { overflow: hidden; }
+/* Trailers fill the picture they replace. It zooms on hover: from its lower edge, so it stays off the price. */
+:is(.capsule_image_ctn, .sale_capsule_image_ctn) { overflow: hidden; transform-origin: bottom; }
 :is(.sale_capsule_video, .hero_video) { background: none !important; box-shadow: none !important; object-fit: cover !important; }
 
 /* Exactly two lines of 24px tags and the 6px between them. */
@@ -120,6 +120,7 @@ a.linkbar:hover, a.game_area_details_specs_ctn:hover { background: var(--fill) !
 .home_gift_card_link { border-radius: 999px !important; background: var(--mac-accent) !important; }
 .home_gift_card_link:hover { transform: none !important; box-shadow: none !important; background: color-mix(in srgb, var(--mac-accent) 88%, #000) !important; }
 .home_gift_card_text { color: #fff !important; }
+[data-tahoe-scheme="light"] .steamawards .home_seasonal_banner_title { color: #000 !important; -webkit-text-stroke: 0 !important; }
 .steamreplay .home_seasonal_banner_button { color: var(--label) !important; }
 
 /* The text of the discovery queue banner needs a plain ground, over screenshots. */

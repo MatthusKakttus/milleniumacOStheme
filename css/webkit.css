@@ -195,12 +195,25 @@ button.DialogButton { border-radius: 999px !important; }
 
 .discount_block { background: var(--web-card) !important; }
 .discount_prices { background: none !important; }
-:is(.discount_pct, .bundle_base_discount) {
+:is(.discount_pct, .bundle_base_discount, .discount_icon) {
 	border-radius: 6px;
 	background: light-dark(rgba(52, 199, 89, 0.18), rgba(48, 209, 88, 0.22)) !important;
 	color: var(--web-green) !important;
 	font-weight: 600 !important;
 }
+/* Valve's tag picture is lime: draw it in the green of the percentages. */
+.discount_icon img { visibility: hidden; }
+.discount_icon { position: relative; }
+.discount_icon::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: currentColor;
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.9 2.5H16A1.5 1.5 0 0 1 17.5 4v5.1a1.5 1.5 0 0 1-.44 1.06l-6.9 6.9a1.5 1.5 0 0 1-2.12 0l-5.1-5.1a1.5 1.5 0 0 1 0-2.12l6.9-6.9a1.5 1.5 0 0 1 1.06-.44ZM14 7.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z"/></svg>') center / 16px no-repeat;
+}
+/* Over a picture, the price is a rounded label inside the corner. */
+.discount_block_inline { border-radius: 8px !important; }
+.hero_discount { inset-inline-end: 8px !important; bottom: 8px; padding: 2px; overflow: hidden; }
 .discount_original_price { color: var(--label-2) !important; }
 :is(.discount_final_price, .game_purchase_price) { color: var(--label) !important; }
 
@@ -209,5 +222,5 @@ button.DialogButton { border-radius: 999px !important; }
 /* White images, drawn for a dark page. */
 [data-tahoe-scheme="light"] :is(
 	.platform_img, .search_platforms > span, .btn_medium .ico16, .ico16, .queue_menu_arrow img, .tab_filter_control_checkbox, .tab_filter_control_not,
-	.carousel_container .arrow, .expander, .game_area_details_specs_ctn .icon img, .ds_options div, .store_nav_icon, .btnv6_blue_hoverfade img
+	.carousel_container .arrow, .expander, .game_area_details_specs_ctn .icon img, .store_nav_icon, .btnv6_blue_hoverfade img
 ) { filter: invert(1) opacity(0.6); }

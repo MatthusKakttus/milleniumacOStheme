@@ -6,7 +6,7 @@
 	.apphub_Card, .rightbox, .panel, .es_highlighted, .badge_row, .profile_xp_block, .blotter_block, .blotter_status_entry, .friend_block_v2,
 	.games_list_tabs, #inventory_logos, .inventory_page_right, .group_block, .invite_block, .achieveRow, .workshopItem, .guide_ctn, .subSection,
 	.commentthread_comment, .forum_op, .forum_topic, .group_summary, .group_content_rightcol .content, .gameListRow, .tradeoffer, .market_content_block,
-	.workshopItemCollection, .detailBox, .workshopItemPreviewArea, .panel, .friendPlayerLevel_block, .alertbox, .responsive_tab_ctn, .curator_block
+	.workshopItemCollection, .detailBox, .guide_home_category_selection, .friendPlayerLevel_block, .alertbox, .responsive_tab_ctn, .curator_block
 ) {
 	border: 0 !important;
 	border-radius: 10px !important;
@@ -17,6 +17,7 @@
 /* ---------- Bare backgrounds ---------- */
 
 :is(
+	.workshop_item_header, .workshopItemPreviewArea, .workshopItemPreviewImageEnlargeableContainer, .guideInfo, .subtitle_ctn, .error_bg,
 	.profile_small_header_bg, .profile_small_header_texture, .friends_header_bg, .badge_row_inner, .badge_row_overlay, .badge_title_rule, .badge_progress_tasks,
 	.blotter_group_announcement_header, .blotter_comment_thread, .blotter_day_header, .blotter_status_entry .commentthread_entry, .alertbox_header,
 	.commentthread_entry, .forum_topics_container, .forum_paging, .forum_topic_overlay, .apphub_HomeHeaderContent, .apphub_HeaderTop, .bodyBG, .bg_corner, .playerAvatar, .playerAvatar img,
@@ -61,3 +62,29 @@
 [data-tahoe-scheme="light"] :is(.apphub_CardCommentCount img, .commentthread_comment_actions img, .friends_nav a.icon_item::before, #inventory_applogo img, .btn_details_arrow, .forum_topic_icon) {
 	filter: brightness(0) opacity(0.6);
 }
+
+/* ---------- Support ---------- */
+
+/* One grouped list, as in System Settings. */
+.help_wizard_button {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 6px 30px 6px 12px !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background-color: var(--web-card) !important;
+	box-shadow: 0 -0.5px 0 var(--separator) !important;
+}
+.help_wizard_button :is(img, span) { float: none !important; margin: 0 !important; padding: 0 !important; }
+.help_wizard_button img { width: 28px; height: 28px; border-radius: 6px; }
+.help_wizard_button:hover { background-color: light-dark(#ececf0, #343438) !important; }
+.help_wizard_button:is(:first-child, :not(.help_wizard_button + *)) { border-radius: 10px 10px 0 0 !important; box-shadow: none !important; }
+.help_wizard_button:is(:last-child, :not(:has(+ .help_wizard_button))) { border-radius: 0 0 10px 10px !important; }
+
+/* ---------- Guides and Workshop items ---------- */
+
+.detailBox:not(.collapsed) { padding: 14px 16px !important; box-sizing: border-box; }
+.guide_home_category_selection { overflow: hidden; }

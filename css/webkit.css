@@ -18,6 +18,8 @@
 	--web-page: light-dark(#f5f5f7, #1e1e20);
 	--web-card: light-dark(#ffffff, #2a2a2d);
 	--web-hairline: 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.09));
+	/* The accent colour as text needs more light on a dark page. */
+	--web-link: light-dark(var(--mac-accent), color-mix(in srgb, var(--mac-accent) 70%, #fff));
 	--web-green: light-dark(#1f8a3b, #30d158);
 	/* Valve's own variables on the newer pages; fields and buttons share the radius */
 	--font-family: var(--font) !important;
@@ -43,7 +45,7 @@ html, body { background: var(--web-page) !important; }
 :is(
 	.game_page_background, .game_page_background_ctn, .page_background_holder, #page_background_holder, .game_background_glow, .game_background_lighten,
 	.v6, .no_header, .page_header_ctn.search, .apphub_HeaderBottomBG, .apphub_CardBG, .apphub_CardAnnouncementBG,
-	.rightbox_list_selection_background, .discussionSearchTextContainer, .discussionSearchTextContainer::before, [style*="storepagebackground"]
+	.rightbox_list_selection_background, .discussionSearchTextContainer, .searchTextContainer, .page_header_ctn, [style*="storepagebackground"]
 ) { background-image: none !important; }
 :is(.apphub_HubDivider, .apphub_CardContentNewsFade, .responsive_header) { display: none !important; }
 
@@ -56,6 +58,13 @@ html, body { background: var(--web-page) !important; }
 	background: light-dark(rgba(0, 0, 0, 0.26), rgba(255, 255, 255, 0.26)) padding-box;
 }
 ::-webkit-scrollbar-thumb:hover { background-color: light-dark(rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.42)); }
+
+/* Hide the page until it has been recoloured, but never for long: scripts can be off, and never run at checkout. */
+@media (prefers-color-scheme: light) {
+	html:not([data-tahoe-recolored]) { background: #f5f5f7 !important; }
+}
+html:not([data-tahoe-recolored]) body { animation: tahoe-wait 0.7s step-end; }
+@keyframes tahoe-wait { from { opacity: 0; } }
 
 /* ---------- Toolbar ---------- */
 
@@ -151,9 +160,10 @@ button.DialogButton { border-radius: 999px !important; }
 :is(.gray_bevel, .searchbox, .store_nav_search) { border-radius: 7px; }
 :is(input[type="checkbox"], input[type="radio"], progress, input[type="range"]) { accent-color: var(--mac-accent); }
 
-.discussionSearchTextContainer { height: 28px !important; border-radius: 999px; background: var(--fill) !important; }
-input.discussionSearchText { top: 4px !important; color: var(--label) !important; }
-.discussionSearchTextSubmitImg { display: none; }
+:is(.discussionSearchTextContainer, .searchTextContainer) { width: auto !important; height: 28px !important; border-radius: 999px; background: var(--fill) !important; }
+.discussionSearchTextContainer::before { display: none; }
+:is(input.discussionSearchText, .searchTextContainer input) { top: 4px !important; color: var(--label) !important; }
+.discussionSearchTextSubmitImg, .searchTextContainer input[type="image"], .searchTextContainer img { display: none; }
 
 /* ---------- Grouped content ---------- */
 

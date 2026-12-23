@@ -33,7 +33,9 @@ function webBackground(rgba) {
 
 function webForeground(rgba) {
 	const c = describe(rgba);
+	const a = rgba[3] ?? 1;
 	if (isGreen(c) && c.chroma > 60) return pair('#1f8a3b', '#30d158');
+	if (isBlue(c) && c.chroma >= 90) return a >= 1 ? 'var(--web-link)' : `color-mix(in srgb, var(--web-link) ${round(Math.max(a, 0.6) * 100)}%, transparent)`;
 	return foreground(rgba);
 }
 

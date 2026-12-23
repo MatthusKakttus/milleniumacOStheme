@@ -38,8 +38,8 @@
             "default": "Automatic",
             "values": {
                 "Automatic": {},
-                "Light": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/light.css" } },
-                "Dark": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/dark.css" } }
+                "Light": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)", "^https://(?!steamloopback\\.host).*"], "src": "options/light.css" } },
+                "Dark": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)", "^https://(?!steamloopback\\.host).*"], "src": "options/dark.css" } }
             }
         },
         "Accent colour": {
@@ -47,7 +47,7 @@
             "default": "System",
             "values": {
                 "System": {},
-                "Steam blue": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/steam-accent.css" } }
+                "Steam blue": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)", "^https://(?!steamloopback\\.host).*"], "src": "options/steam-accent.css" } }
             }
         },
         "Liquid Glass refraction": {
@@ -62,7 +62,7 @@
             "description": "Replace glass with solid surfaces.",
             "default": "no",
             "values": {
-                "yes": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)"], "src": "options/reduce-transparency.css" } },
+                "yes": { "TargetCss": { "affects": ["^(?!\\w+://|Steam Big Picture Mode$|QuickAccess_|MainMenu_)", "^https://(?!steamloopback\\.host).*"], "src": "options/reduce-transparency.css" } },
                 "no": {}
             }
         }

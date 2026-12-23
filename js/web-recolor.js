@@ -45,19 +45,23 @@ async function fetchOverrides(href) {
 }
 
 export async function startWebRecolor(doc) {
-	const done = new WeakSet();
+	const started = new WeakMap();
 
-	const process = async (sheet) => {
-		const owner = sheet?.ownerNode;
-		if (!owner || done.has(sheet)) return;
+	/* The same promise for a sheet already under way, so the page only counts as recoloured once all are. */
+	const process = (sheet) => {
+		if (!sheet) return undefined;
+		if (!started.has(sheet)) started.set(sheet, recolor(sheet));
+		return started.get(sheet);
+	};
+
+	const recolor = async (sheet) => {
+		const owner = sheet.ownerNode;
+		if (!owner) return;
 		if (OWN.test(owner.id) || owner.dataset.tahoe !== undefined) return;
 		if (sheet.href && !/\.(steamstatic|steampowered|steamcommunity|akamaihd)\.(com|net)$/.test('.' + new URL(sheet.href).hostname)) return;
-		done.add(sheet);
-
-		const rules = readable(sheet);
-		if (rules) return recolorRules(rules, web);
-
 		try {
+			const rules = readable(sheet);
+			if (rules) return recolorRules(rules, web);
 			const css = await fetchOverrides(sheet.href);
 			if (!css || !owner.isConnected) return;
 			const style = doc.createElement('style');
@@ -65,7 +69,7 @@ export async function startWebRecolor(doc) {
 			style.textContent = css;
 			owner.after(style);
 		} catch (error) {
-			console.warn('Tahoe: could not recolour', sheet.href, error);
+			console.warn('Tahoe: could not recolour', sheet.href ?? owner.id, error);
 		}
 	};
 
@@ -88,7 +92,9 @@ export async function startWebRecolor(doc) {
 		root.dataset.tahoeScheme = allowed.includes(' ') ? (light.matches ? 'light' : 'dark') : allowed;
 	};
 
+	performance.mark('tahoe-start');
 	await processAll();
+	performance.measure('tahoe', 'tahoe-start');
 	root.setAttribute('data-tahoe-recolored', '');
 	syncScheme();
 	light.addEventListener('change', syncScheme);

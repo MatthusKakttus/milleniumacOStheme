@@ -1,2 +1,2 @@
 /* Options load before the main stylesheets, so they need the extra specificity. */
-:root:root[data-tahoe-recolored] { color-scheme: light; }
+:root:root:is([data-tahoe-recolored], :has(> body:is(.checkout, .checkout_microtxn))) { color-scheme: light; }

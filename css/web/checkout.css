@@ -1,0 +1,183 @@
+/*
+ * The checkout: payment method, review and purchase, receipts, and purchases made inside games.
+ * Millennium never runs a theme's scripts here, so Valve's colours cannot be rewritten: every part
+ * is named below, and light and dark come from CSS alone.
+ */
+:root:has(> body:is(.checkout, .checkout_microtxn)) { color-scheme: light dark; }
+:root:has(> body:is(.checkout, .checkout_microtxn)), body:is(.checkout, .checkout_microtxn).v6 { animation: none !important; }
+
+body:is(.checkout, .checkout_microtxn).v6 { color: var(--label); font-size: 13px; }
+
+/* Valve's greys, blues and yellows; the parts below set their own */
+:where(body:is(.checkout, .checkout_microtxn)) :is(div, span, p, b, strong, em, label, li, td, th, h1, h2, h3, h4) { color: inherit !important; text-shadow: none !important; }
+:where(body:is(.checkout, .checkout_microtxn)) .checkout_content_box a:not([class*="btn"], .dropcontainer a, .price) { color: var(--web-link) !important; text-decoration: none; }
+:where(body:is(.checkout, .checkout_microtxn)) .checkout_content_box a:not([class*="btn"], .dropcontainer a):hover { text-decoration: underline; }
+
+/* ---------- Header: the steps as a segmented control ---------- */
+
+#checkout_header .content { min-height: 92px !important; }
+:is(#checkout_pipeline, #receipt_pipeline) { display: inline-flex; align-items: center; margin-top: 28px; padding: 3px !important; border-radius: 999px; background: var(--fill); }
+:is(.cart_tab_left_on, .cart_tab_right_on, .cart_tab_left_inactive, .cart_tab_right_inactive) { display: none !important; }
+.cart_tab { font-size: 13px !important; }
+:is(.cart_tab_on, .cart_tab_off, .cart_tab_inactive) { margin: 0 !important; padding: 5px 14px !important; border-radius: 999px; background: none !important; font-weight: 500; line-height: 18px; }
+.cart_tab_on { background: light-dark(#fff, #5b5b60) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+.cart_tab_off { color: var(--label-3) !important; }
+.cart_tab_inactive { color: var(--label-2) !important; }
+.cart_tab_inactive:hover { color: var(--label) !important; }
+.cart_tab_spacer { width: 4px !important; margin: 0 !important; background: none !important; }
+#checkout_steam_logo img { filter: brightness(0.7) grayscale(1); }
+body:is(.checkout, .checkout_microtxn) .page_header_ctn { margin-bottom: 0 !important; padding-bottom: 8px !important; }
+
+/* ---------- Titles ---------- */
+
+body:is(.checkout, .checkout_microtxn).v6 .checkout_tab :is(h2, h3).tab_header,
+body:is(.checkout, .checkout_microtxn).v6 .checkout_tab :is(.purchase_confirmation_title, .purchase_receipt_title, .checkout_pending_purchase_title) {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0 !important;
+}
+body:is(.checkout, .checkout_microtxn).v6 :is(.checkout_content_box h2, .rightcol h2, .block_header, .steam_rewards_title, .cart_gift_title) { letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ---------- Cards ---------- */
+
+body:is(.checkout, .checkout_microtxn) :is(
+	.payment_info_form_area, #shipping_info_entry, .checkout_content.cart, .checkout_content.confirm, .cart_send_choice, .gift_note_form_area,
+	.purchase_summary_area, .add_free_content_success_area, .checkout_steam_direct_area, .checkout_gotsteam_area, .receipt_body,
+	.checkout_receipt_gift_detail, .checkout_content_box.method, .checkout_content_box.checkout_main.txn, .checkout_total, .block, #purchase_bottom_note_paypalgc
+) {
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+	filter: none !important;
+}
+body:is(.checkout, .checkout_microtxn) .block { overflow: hidden; }
+body:is(.checkout, .checkout_microtxn) .block .block_header { padding: 12px 14px 0 !important; background: none !important; color: var(--label) !important; font-size: 13px !important; font-weight: 600 !important; line-height: 18px !important; }
+body:is(.checkout, .checkout_microtxn) .block .block_content { padding: 8px 14px 14px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+body:is(.checkout, .checkout_microtxn) .block .block_content_inner:not(.block_content) { padding: 0 !important; background: none !important; }
+body:is(.checkout, .checkout_microtxn) :is(.rule, .checkout_rule, .cart_total_rule) { border-color: var(--separator) !important; }
+
+/* Both columns start at the same height */
+body:is(.checkout, .checkout_microtxn) div.rightcol { margin-top: 25px; }
+body:is(.checkout, .checkout_microtxn) #checkout_review_cart_area { margin-top: 41px; }
+body:is(.checkout, .checkout_microtxn) :is(.checkout_content.confirm, .checkout_content.cart_send_choice) { margin-top: 12px !important; }
+
+/* ---------- Review ---------- */
+
+body:is(.checkout, .checkout_microtxn) :is(.checkout_review_cart_item, .cart_row, .cart_item) { background: none !important; }
+body:is(.checkout, .checkout_microtxn) .checkout_review_cart_item { margin: 0 !important; padding: 0 16px !important; border-bottom: 0.5px solid var(--separator); }
+body:is(.checkout, .checkout_microtxn) :is(.checkout_review_item_img, .cart_item_img) img { border-radius: 6px; }
+body:is(.checkout, .checkout_microtxn) :is(.review_row_label, .receipt_confirmation_label, .cart_total_row, .checkout_review_item_price .quantity, .checkout_notes, .checkout_footer_notes, .original_price) { color: var(--label-2) !important; }
+body:is(.checkout, .checkout_microtxn) .cart_total_row { line-height: 20px; }
+body:is(.checkout, .checkout_microtxn) :is(.cart_total_row .price, .review_row_value, .receipt_confirmation_data) { color: var(--label) !important; font-variant-numeric: tabular-nums; }
+body:is(.checkout, .checkout_microtxn) .cart_total_rule + .cart_total_row, body:is(.checkout, .checkout_microtxn) .cart_total_rule + .cart_total_row .price { color: var(--label) !important; font-size: 15px !important; font-weight: 600 !important; }
+body:is(.checkout, .checkout_microtxn) .review_useravatar { background: none !important; }
+body:is(.checkout, .checkout_microtxn) .review_useravatar img { border-radius: 6px; }
+body:is(.checkout, .checkout_microtxn) :is(.cart_total_row.savings, .cart_total_row.savings .price, .cart_total_row_promotion, .cart_total_row_promotion .price) { color: var(--web-green) !important; }
+
+/* ---------- Notes, warnings and errors ---------- */
+
+:root { --web-orange: light-dark(#b25000, #ff9f0a); --web-red: light-dark(#d70015, #ff6961); }
+body:is(.checkout, .checkout_microtxn) :is(
+	.checkout_payment_method_specific_note, .checkout_pending_purchase_subtitle, .checkout_pending_purchase_title, .send_choice_warning, .review_notice, .review_notice b,
+	.checkout_review_item_desc_ext b, .checkout_no_refund_warning, .shipping_signature_required_label, #payment_method_delays_in_processing, .cart_item_desc_ext, .friend_ownership_info.already_owns
+) { color: var(--web-orange) !important; }
+body:is(.checkout, .checkout_microtxn) .checkout_region_warning { color: var(--web-red) !important; }
+body:is(.checkout, .checkout_microtxn) :is(.checkout_error, .cart_error_details) {
+	border: 0 !important;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--web-red) 12%, var(--web-card)) !important;
+	color: var(--label) !important;
+	font-weight: 400 !important;
+}
+body:is(.checkout, .checkout_microtxn) .payment_method_notes_bubble { padding: 8px 14px !important; border-radius: 10px !important; background: var(--fill) !important; }
+body:is(.checkout, .checkout_microtxn) .payment_method_notes_bubble::after { display: none; }
+body:is(.checkout, .checkout_microtxn) .tooltip_q_ctn { background: var(--fill-hover) !important; }
+body:is(.checkout, .checkout_microtxn) :is(.store_tooltip, .jstooltip, .tooltip) { border-radius: 8px !important; background: var(--popover-background) !important; box-shadow: var(--popover-shadow) !important; color: var(--label) !important; }
+
+/* Points earned with the purchase */
+body:is(.checkout, .checkout_microtxn) .checkout_steam_rewards_banner {
+	border: 0 !important;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--mac-accent) 12%, var(--web-card)) !important;
+	box-shadow: none !important;
+}
+body:is(.checkout, .checkout_microtxn) .checkout_steam_rewards_banner :is(.congratulations, .points div) { background: none !important; -webkit-text-fill-color: currentColor; color: var(--web-link) !important; }
+
+/* ---------- Gifts ---------- */
+
+body:is(.checkout, .checkout_microtxn) #friends_chooser { border: 0 !important; border-radius: 10px; background: var(--fill); }
+body:is(.checkout, .checkout_microtxn) #friends_chooser .friend_block { border: 0 !important; border-radius: 0; background: none !important; box-shadow: 0 0.5px 0 var(--separator); }
+body:is(.checkout, .checkout_microtxn) #friends_chooser .friend_block:not(.disabled):hover { background: var(--fill) !important; }
+body:is(.checkout, .checkout_microtxn) #friends_chooser .friend_block.active { background: color-mix(in srgb, var(--mac-accent) 20%, transparent) !important; }
+body:is(.checkout, .checkout_microtxn) #friends_chooser .friend_block_avatar img { border-radius: 6px; }
+body:is(.checkout, .checkout_microtxn) #friends_chooser_no_match { background: none !important; }
+body:is(.checkout, .checkout_microtxn) label.send_choice_txt { font-size: 15px !important; }
+body:is(.checkout, .checkout_microtxn) .shipping_info_address_display_row { border-radius: 8px; background: var(--fill) !important; }
+body:is(.checkout, .checkout_microtxn) .shipping_info_verify_radio:checked + label { border-color: var(--mac-accent) !important; border-radius: 8px; }
+
+/* ---------- Purchases made inside a game ---------- */
+
+body:is(.checkout, .checkout_microtxn) .approvetxn_lineitem_container { overflow: hidden; border-radius: 12px; background: var(--web-card); box-shadow: var(--web-hairline); }
+body:is(.checkout, .checkout_microtxn) :is(.approvetxn_lineitem_container_header, .approvetxn_lineitem_row) { border-color: var(--separator) !important; background: none !important; }
+body:is(.checkout, .checkout_microtxn) :is(.approvetxn_lineitem_container_header, .approvetxn_walletbalance, .approvetxn_lineitem_row.isinbundle .approvetxn_lineitem_description) { color: var(--label-2) !important; }
+body:is(.checkout, .checkout_microtxn) :is(.approvetxn_license_box, .checkout_install_area.mtxn) { border-radius: 12px; background: var(--fill) !important; box-shadow: none !important; }
+
+/* ---------- Fields and pop-up buttons ---------- */
+
+body:is(.checkout, .checkout_microtxn) :is(input[type="text"], input[type="password"], input[type="tel"], input[type="email"], textarea, select) {
+	border: 0 !important;
+	border-radius: 7px !important;
+	background: light-dark(#fff, rgba(255, 255, 255, 0.07)) !important;
+	box-shadow: inset 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.18)) !important;
+	color: var(--label) !important;
+	font-size: 13px !important;
+}
+body:is(.checkout, .checkout_microtxn) :is(input[type="text"], input[type="password"], input[type="tel"], input[type="email"], textarea, select):focus {
+	outline: 3px solid color-mix(in srgb, var(--mac-accent) 50%, transparent);
+	outline-offset: 0;
+}
+
+body:is(.checkout, .checkout_microtxn) .dselect_container :is(button.trigger, button.activetrigger) {
+	border: 0 !important;
+	border-radius: 999px !important;
+	padding: 4px 32px 4px 13px !important;
+	background: var(--fill) !important;
+	box-shadow: none !important;
+	outline-offset: 0;
+	color: var(--label) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 20px !important;
+}
+body:is(.checkout, .checkout_microtxn) .dselect_container button:focus-visible { outline: 3px solid color-mix(in srgb, var(--mac-accent) 50%, transparent); }
+body:is(.checkout, .checkout_microtxn) .dselect_container button.trigger:hover { background: var(--fill-hover) !important; }
+body:is(.checkout, .checkout_microtxn) .dselect_container :is(button.trigger, button.activetrigger)::after {
+	inset-inline-end: 10px !important;
+	width: 12px !important;
+	background: var(--label-2) !important;
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14"><path d="M3 5.2 6 2.2l3 3M3 8.8l3 3 3-3" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 12px 14px no-repeat;
+}
+body:is(.checkout, .checkout_microtxn) .dropcontainer ul {
+	margin-top: 5px;
+	padding: 5px !important;
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: var(--popover-background) !important;
+	box-shadow: var(--popover-shadow) !important;
+}
+body:is(.checkout, .checkout_microtxn) .dropcontainer li { background: none !important; }
+body:is(.checkout, .checkout_microtxn) .dropcontainer a {
+	padding: 5px 10px !important;
+	border: 0 !important;
+	border-radius: 7px;
+	background: none !important;
+	color: var(--label) !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+	text-decoration: none !important;
+}
+body:is(.checkout, .checkout_microtxn) .dropcontainer a:is(:hover, .highlighted_selection) { background: var(--fill-hover) !important; }
+.payment_method_new_badge { border-radius: 999px !important; background: var(--mac-accent) !important; color: #fff !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }

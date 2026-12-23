@@ -30,7 +30,7 @@ Then choose **Tahoe** in Millennium's Themes settings. JavaScript must be allowe
 - **macOS only for now.** The window layout targets Steam's Mac title bar. Windows and Linux would need their own window controls and toolbar rules, and are untested.
 - **Store and Community pages need Millennium 3.9 or later on macOS.** Version 3.8 cannot inject into web pages there ([#1050](https://github.com/SteamClientHomebrew/Millennium/pull/1050) fixed it).
 - **Artwork keeps its own colours on web pages.** Sale pages, profile backgrounds and publisher banners stay as their authors made them, with light text on top.
-- **The checkout is only partly styled.** Millennium runs no theme scripts there, so it stays dark. Pages outside Steam's own sites are not styled at all.
+- **The checkout is styled with CSS alone.** Millennium runs no theme scripts there, so a part of the page that Valve adds or renames keeps its dark colours. Pages outside Steam's own sites, such as PayPal, are not styled at all.
 - **The glass cannot show your desktop.** Steam's main window is opaque on macOS, so glass refracts Steam's own content.
 - **Big Picture is left alone.** It is a separate controller interface and would need its own stylesheet.
 

@@ -1,15 +1,22 @@
 /*
  * Store, community and other steampowered.com pages.
- * Millennium 3.8 cannot inject into web pages on macOS; this applies on Windows and Linux.
+ * On macOS this needs Millennium 3.9 or later: older versions cannot inject into web pages.
  * Pages keep Valve's dark palette and get macOS type, shapes and controls.
+ *
+ * Millennium does not expand class names here, and the newer pages (Market, cart, Workshop) only
+ * have generated ones. Style those through Valve's variables, elements and attributes instead.
  */
 :root {
 	--tahoe-accent: var(--SystemAccentColor, #0a84ff);
 	--tahoe-font: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+	/* Valve's own variables on the newer pages; fields and buttons share the radius */
+	--font-family: var(--tahoe-font) !important;
+	--control-radius: 8px !important;
 }
 
-body,
-body :is(div, span, a, p, h1, h2, h3, h4, li, td, button, input, textarea, select, label) {
+/* Specific enough to outrank the font rules on Valve's classes. Code blocks stay monospaced. */
+:root body,
+:root body :is(div, span, a, p, b, strong, h1, h2, h3, h4, li, td, button, input, textarea, select, label):not(.bb_code, :is(.bb_code, pre, code) *) {
 	font-family: var(--tahoe-font);
 }
 
@@ -28,7 +35,9 @@ body { -webkit-font-smoothing: antialiased; }
 /* Buttons */
 :is(
 	.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_grey_black,
-	.btnv6_green_white_innerfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui, .btn_darkblue_white_innerfade
+	.btnv6_green_white_innerfade, .btnv6_white_transparent, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui,
+	.btn_green_white_innerfade, .btn_blue_white_innerfade, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade,
+	.btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black, .btn_teal
 ) {
 	border-radius: 999px;
 	box-shadow: none;
@@ -36,7 +45,9 @@ body { -webkit-font-smoothing: antialiased; }
 
 :is(
 	.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_grey_black,
-	.btnv6_green_white_innerfade, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui, .btn_darkblue_white_innerfade
+	.btnv6_green_white_innerfade, .btnv6_white_transparent, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui,
+	.btn_green_white_innerfade, .btn_blue_white_innerfade, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade,
+	.btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black, .btn_teal
 ) > span {
 	border-radius: 999px;
 	text-shadow: none;
@@ -45,8 +56,20 @@ body { -webkit-font-smoothing: antialiased; }
 :is(.btn_green_steamui, .btnv6_green_white_innerfade),
 :is(.btn_green_steamui, .btnv6_green_white_innerfade) > span { background: #30b950; color: #fff; }
 
+/* The arrow half of split buttons, such as Ignore; its menu hangs from it on hover */
+.queue_btn_menu:not(:hover) > .queue_menu_arrow { border-radius: 0 999px 999px 0; }
+
+/* Newer pages: only elements that use the variable for their own corners change */
+:is(button, a) { --control-radius: 999px; }
+button.DialogButton { border-radius: 999px; }
+
 /* Fields, cards and artwork */
-:is(input[type="text"], input[type="search"], input[type="password"], textarea, select) { border-radius: 8px; }
+:is(input[type="text"], input[type="search"], input[type="password"], textarea, select, .DialogDropDown, .DialogInput) { border-radius: 8px; }
+
+/* The store header's search field and its button read as one capsule */
+form[role="search"] { border-radius: 999px; }
+form[role="search"] input[type="text"] { border-radius: 999px 0 0 999px; padding-inline-start: 14px; }
+form[role="search"] button[type="submit"] { border-radius: 0 999px 999px 0; }
 
 :is(.game_area_purchase_game, .game_area_dlc_section, .block_content_inner, .dselect_container .trigger, .popup_block_new, .newmodal_content) {
 	border-radius: 12px;

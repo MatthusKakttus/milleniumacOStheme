@@ -27,7 +27,8 @@ Then choose **Tahoe** in Millennium's Themes settings. JavaScript must be allowe
 ## Limits
 
 - **macOS only for now.** The window layout targets Steam's Mac title bar. Windows and Linux would need their own window controls and toolbar rules, and are untested.
-- **Store and Community pages are not restyled on macOS.** On Windows and Linux, Millennium attaches to Steam's whole browser. On macOS, version 3.8 attaches to a single page, so it never sees web page requests. `css/webkit.css` is ready for when it can.
+- **Store and Community pages need Millennium 3.9 or later on macOS.** Version 3.8 cannot inject into web pages there ([#1050](https://github.com/SteamClientHomebrew/Millennium/pull/1050) fixed it).
+- **Store and Community pages stay dark.** They get the system font and macOS button and field shapes, but keep Valve's colours, even in light mode or with your accent colour.
 - **The glass cannot show your desktop.** Steam's main window is opaque on macOS, so glass refracts Steam's own content.
 - **Big Picture is left alone.** It is a separate controller interface and would need its own stylesheet.
 
@@ -45,6 +46,7 @@ Then choose **Tahoe** in Millennium's Themes settings. JavaScript must be allowe
 | `css/controls.css` | Buttons, switches, menus, traffic lights |
 | `css/shell.css`, `css/library.css` | Main window |
 | `css/dialogs.css`, `css/friends.css` | Settings and dialogs, friends and chat |
+| `css/webkit.css` | Store, Community and other Steam web pages |
 
 Write selectors with Steam's readable class names (`.PlayButton`, `.LeftListSizableContainer`): Millennium expands them to the current hashed names. Text over artwork needs `color-scheme: dark` on its container to stay light.
 

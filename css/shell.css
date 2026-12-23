@@ -112,16 +112,35 @@ html .SuperNav > .SuperNavMenu .MenuButton {
 html .SuperNav > .SuperNavMenu .MenuButton::after { content: none !important; }
 html .SuperNav > .SuperNavMenu .MenuButton span { font: inherit; }
 html .SuperNav > .SuperNavMenu:hover:not(.Selected) { background: var(--fill); }
-html .SuperNav > .SuperNavMenu.Selected { background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.17)); }
+html .SuperNav > .SuperNavMenu.Selected { anchor-name: --selected-tab; }
+
+/* One selection for all tabs, attached to the selected one. js/tabs.js slides it. */
+html .SuperNavBar > .SuperNav::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	right: anchor(--selected-tab right, 50%);
+	left: anchor(--selected-tab left, 50%);
+	z-index: -1;
+	height: 26px;
+	border-radius: 13px;
+	background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.17));
+	opacity: 0;
+	transform-origin: 0;
+	transition: opacity 0.2s;
+}
+
+html .SuperNavBar > .SuperNav:has(> .SuperNavMenu.Selected)::after { opacity: 1; }
+
+html .SuperNav > .SuperNavMenu .MenuButton { transition: color 0.25s; }
 html .SuperNav > .SuperNavMenu.Selected .MenuButton { color: var(--mac-accent); font-weight: 600; text-shadow: none; }
 
 /* Back and forward: one capsule left of the tabs, split by a hairline until hovered. */
-html .SuperNavBar > .SuperNav::after {
+html .SuperNavBar::before {
 	content: "";
 	position: absolute;
 	top: 0;
 	right: calc(100% + 10px);
-	z-index: -1;
 	width: 66px;
 	height: 32px;
 	border-radius: 16px;
@@ -130,7 +149,7 @@ html .SuperNavBar > .SuperNav::after {
 	backdrop-filter: var(--glass-blur);
 }
 
-html .SuperNavBar > .SuperNav:has(> .Arrow.Enabled:hover)::after { background: var(--glass); }
+html .SuperNavBar:has(> .SuperNav > .Arrow.Enabled:hover)::before { background: var(--glass); }
 
 html .SuperNavBar > .SuperNav > svg {
 	position: absolute;
@@ -255,7 +274,7 @@ html .SuperNav > .SuperNavMenu {
 	-webkit-app-region: no-drag;
 }
 
-html[data-tahoe-inactive] .TopBar.OSX :is(.SuperNav, .TitleBarControls) { opacity: 0.75; }
+html[data-tahoe-inactive] .TopBar.OSX :is(.SuperNavBar, .TitleBarControls) { opacity: 0.75; }
 
 /* ---- Content under the toolbar ---- */
 html .OuterFrame > .ContentFrame { min-height: 0; }

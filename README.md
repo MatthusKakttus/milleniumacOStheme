@@ -39,6 +39,7 @@ Then choose **Tahoe** in Millennium's Themes settings. JavaScript must be allowe
 | `js/lens.js` | Builds an SVG displacement map per glass control for the refraction |
 | `js/menus.js` | Keeps focus in the main window while a tab menu is open, so the cursor stays a hand, and rounds notifications while Steam is active |
 | `js/selectors.js` | Rewrites the class lists Millennium generates as plain selectors, which Chromium can index, so scrolling stays smooth |
+| `js/tabs.js` | Slides the title bar selection from one tab to the next |
 | `js/main.js` | Tracks window focus, page type, sidebar width and artwork behind the sidebar |
 | `css/tokens.css` | Colours, materials and type |
 | `css/controls.css` | Buttons, switches, menus, traffic lights |

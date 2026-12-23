@@ -2,6 +2,7 @@ import { startRecolor } from './recolor.js';
 import { attachLens } from './lens.js';
 import { adjustPopups, menuHasFocus } from './menus.js';
 import { flattenStylesheets } from './selectors.js';
+import { slideSelection } from './tabs.js';
 
 const root = document.documentElement;
 
@@ -62,6 +63,7 @@ if (!root.hasAttribute('data-tahoe')) {
 		'tahoe-lens': attachLens,
 		'tahoe-tabs': (el) => {
 			adjustPopups(el);
+			slideSelection(el);
 			flattenStylesheets(); /* only the main window scrolls enough to need it */
 		},
 	};

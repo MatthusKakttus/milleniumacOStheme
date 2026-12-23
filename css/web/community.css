@@ -88,3 +88,12 @@
 
 .detailBox:not(.collapsed) { padding: 14px 16px !important; box-sizing: border-box; }
 .guide_home_category_selection { overflow: hidden; }
+
+/* ---------- Groups ---------- */
+
+:is(.group_content, .group_overview_discussions, .group_announcements, .joinchat_bg) { border: 0 !important; background: none !important; }
+.group_content.group_summary { background: var(--web-card) !important; }
+.joinchat_bg { width: auto !important; border-radius: 10px; background: var(--fill) !important; }
+/* The group's name and tabs sit on its members' pictures. */
+.grouppage_header { color-scheme: dark; color: var(--label); }
+.grouppage_header :is(.grouppage_header_name, .grouppage_header_abbrev, .grouppage_header_label) { background: none !important; color: var(--label) !important; }

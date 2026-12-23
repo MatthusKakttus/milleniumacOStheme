@@ -141,6 +141,7 @@ form[role="search"] button[type="submit"] { border-radius: 999px; background: no
 button.DialogButton { border-radius: 999px !important; }
 /* Marked by js/web-marks.js: anything that renders as a button. */
 [data-tahoe-button] { border-radius: 999px !important; box-shadow: none !important; }
+[data-tahoe-button=""], [data-tahoe-button=""] > span { color: var(--label) !important; }
 [data-tahoe-button="prominent"] { background: var(--mac-accent) !important; color: #fff !important; }
 [data-tahoe-button="prominent"]:hover { background: color-mix(in srgb, var(--mac-accent) 88%, light-dark(#000, #fff)) !important; }
 [data-tahoe-button] > span { background: none !important; box-shadow: none !important; }
@@ -182,7 +183,8 @@ button.DialogButton { border-radius: 999px !important; }
 	background: var(--web-card) !important;
 	box-shadow: var(--web-hairline) !important;
 }
-[data-tahoe-artwork] { color-scheme: dark; border-radius: 10px; overflow: hidden; color: var(--label); }
+[data-tahoe-artwork] { color-scheme: dark; color: var(--label); }
+[data-tahoe-artwork=""] { border-radius: 10px; overflow: hidden; }
 [data-tahoe-card="none"] { border-color: var(--separator) !important; background: none !important; box-shadow: none !important; }
 
 /* ---------- Prices ---------- */

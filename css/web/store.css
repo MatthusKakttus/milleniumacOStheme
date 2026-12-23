@@ -113,3 +113,17 @@ a.linkbar:hover, a.game_area_details_specs_ctn:hover { background: var(--fill) !
 .curator_header_ctn { color-scheme: dark; color: var(--label); }
 .curator_header_ctn :is(.curator_name, .curator_name a, .socialmedia_accounts, .follow_btn_stats) { color: var(--label) !important; }
 .follow_controls { border-radius: 999px !important; background: rgba(40, 40, 42, 0.8) !important; }
+
+/* ---------- Account ---------- */
+
+:is(.account_setting_block, .account_setting_block_short) {
+	border: 0 !important;
+	border-radius: 0 0 10px 10px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+}
+.account_setting_block_short { border-radius: 10px !important; }
+.account_header_line { border-radius: 10px 10px 0 0; background: var(--web-card) !important; }
+.payment_method_box { border: 0 !important; border-radius: 7px; background: var(--fill) !important; }
+.nav_item { border: 0 !important; border-radius: 7px; }
+.nav_item.active { background: var(--fill-hover) !important; }

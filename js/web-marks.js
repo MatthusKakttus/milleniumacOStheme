@@ -66,6 +66,13 @@ function cards(doc) {
 		if (!width || !height) continue;
 		checked.add(el);
 		if (width < 160 || height < 44) continue;
+		/* A sale's own dark page keeps the dark palette. */
+		const [red, green, blue, alpha = 1] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number);
+		const tinted = Math.max(red, green, blue) - Math.min(red, green, blue) > 12; /* in dark mode every page is dark grey */
+		if (width >= doc.documentElement.clientWidth * 0.95 && height > 600 && alpha > 0.9 && Math.max(red, green, blue) < 110 && (tinted || doc.documentElement.dataset.tahoeScheme === 'light')) {
+			el.dataset.tahoeArtwork = 'page';
+			continue;
+		}
 		if (/^url\(/.test(getComputedStyle(el).backgroundImage)) {
 			const clip = doc.documentElement.clientWidth;
 			if (width >= clip * 0.95 && height > 600) el.dataset.tahoeCard = 'none'; /* the page's own artwork */

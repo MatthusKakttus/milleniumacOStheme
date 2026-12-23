@@ -7,6 +7,9 @@
 .glance_ctn :is(.game_description_snippet, .glance_mid_ctn) { box-sizing: border-box; padding-inline: 14px !important; }
 .glance_ctn .game_description_snippet { line-height: 1.4; }
 .highlight_ctn, .highlight_player_area { border-radius: 10px; overflow: hidden; }
+/* The player, for videos and pictures alike */
+.gamehighlight_desktopcarousel > div > div > :first-child > div > div:nth-child(2):not(:fullscreen, :fullscreen *) { border-radius: 10px; }
+
 /* The player's controls are light on dark, over any video. */
 .gamehighlight_desktopcarousel video ~ div { color-scheme: dark; color: var(--label); }
 .gamehighlight_desktopcarousel > div > div > :first-child div > svg:only-child { color: #fff; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5)); }

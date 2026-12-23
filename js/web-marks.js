@@ -47,6 +47,16 @@ function menus(bar) {
 	}
 }
 
+/* The box around a price and its "Add to Cart" button, and the price history that can sit above it. */
+function priceBox(button) {
+	if (button.tagName !== 'BUTTON') return;
+	const box = [button.parentElement, button.parentElement.parentElement].find((el) =>
+		el.offsetHeight <= button.offsetHeight + 12 && !/, 0\)$/.test(getComputedStyle(el).backgroundColor));
+	if (!box) return;
+	box.dataset.tahoePrice = box.childElementCount > 1 ? '' : 'free';
+	if (box.previousElementSibling?.childElementCount) box.previousElementSibling.dataset.tahoePrice = 'history';
+}
+
 const seen = new WeakSet();
 
 function buttons(doc) {
@@ -61,7 +71,10 @@ function buttons(doc) {
 		const painted = label && label.offsetWidth > width * 0.85 && !/, 0\)$/.test(getComputedStyle(label).backgroundColor + getComputedStyle(label).backgroundImage.replace('none', ', 0)')) ? label : el;
 		const { backgroundColor, backgroundImage, borderTopWidth } = getComputedStyle(painted);
 		const [red, green, blue, alpha = 1] = (backgroundImage.match(/rgba?\([^()]*\)/)?.[0] ?? backgroundColor).match(/[\d.]+/g).map(Number);
-		if (alpha > 0.6 && Math.max(green, blue) - Math.min(red, green, blue) > 80 && red < 160) el.dataset.tahoeButton = 'prominent';
+		if (alpha > 0.6 && Math.max(green, blue) - Math.min(red, green, blue) > 80 && red < 160) {
+			el.dataset.tahoeButton = 'prominent';
+			priceBox(el);
+		}
 		else if (alpha > 0 || borderTopWidth !== '0px') el.dataset.tahoeButton = '';
 	}
 }

@@ -95,7 +95,15 @@ export async function startWebRecolor(doc) {
 	performance.mark('tahoe-start');
 	await processAll();
 	performance.measure('tahoe', 'tahoe-start');
-	root.setAttribute('data-tahoe-recolored', '');
-	syncScheme();
+	const markRoot = () => {
+		root.setAttribute('data-tahoe', '');
+		root.setAttribute('data-tahoe-recolored', '');
+		syncScheme();
+	};
+	markRoot();
+	/* React can rebuild the root element after the page has loaded, which drops these attributes. */
+	new MutationObserver(() => {
+		if (!root.hasAttribute('data-tahoe-recolored')) markRoot();
+	}).observe(root, { attributeFilter: ['data-tahoe-recolored'] });
 	light.addEventListener('change', syncScheme);
 }

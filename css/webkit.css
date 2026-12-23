@@ -12,6 +12,7 @@
 @import url("tokens.css");
 @import url("web/store.css");
 @import url("web/store-menus.css");
+@import url("web/wishlist.css");
 @import url("web/community.css");
 
 :root {
@@ -25,6 +26,8 @@
 	/* Valve's own variables on the newer pages; fields and buttons share the radius */
 	--font-family: var(--font) !important;
 	--control-radius: 8px !important;
+	--popover-background: light-dark(#f8f8fa, #2c2c30) !important;
+	--popover-shadow: var(--web-hairline), 0 10px 30px light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)) !important;
 }
 
 /* ---------- Type ---------- */
@@ -180,6 +183,18 @@ button.DialogButton { border-radius: 999px !important; }
 }
 .newmodal_content_border, .newmodal_header { background: none !important; }
 
+/* Menus and panels that hang from a button on the newer pages. */
+[popover] { border-radius: 12px; color: var(--label); }
+[popover]:has(> button) { padding: 5px !important; }
+[popover][style*="bottom: unset"]:has(> button) { margin-top: 5px !important; }
+[popover] > button {
+	padding: 6px 12px !important;
+	border-radius: 7px;
+	color: var(--label) !important;
+	font-size: 13px !important;
+}
+[popover] > button:hover { background: var(--fill-hover) !important; }
+
 /* Marked by js/web-marks.js on pages with generated class names. */
 [data-tahoe-card=""] {
 	border: 0 !important;
@@ -216,6 +231,18 @@ button.DialogButton { border-radius: 999px !important; }
 .hero_discount { inset-inline-end: 8px !important; bottom: 8px; padding: 2px; overflow: hidden; }
 .discount_original_price { color: var(--label-2) !important; }
 :is(.discount_final_price, .game_purchase_price) { color: var(--label) !important; }
+
+/* A price and its button, marked by js/web-marks.js: capsules inside a capsule. */
+[data-tahoe-price=""] { border-radius: 999px !important; background: var(--fill) !important; }
+[data-tahoe-price=""] [role="link"] { background: none !important; }
+[data-tahoe-price=""] [role="link"] > :first-child:not(:last-child) { border-radius: 999px; overflow: hidden; }
+[data-tahoe-price=""] [role="link"] > :first-child:not(:last-child) > :only-child:not(svg) { padding: 0 11px; font-size: 17px; }
+/* A discount on top of another one, and the tag picture */
+[data-tahoe-price=""] [role="link"] > :first-child:not(:last-child):has(> :nth-child(2)) { padding: 0 11px; }
+[data-tahoe-price=""] [role="link"] > :first-child > :nth-child(2) { font-size: 17px; }
+[data-tahoe-price=""] [role="link"] > :first-child > svg { width: 20px; height: 20px; margin: 0 8px; }
+[data-tahoe-price="free"] { padding: 0 !important; background: none !important; }
+[data-tahoe-price="history"] > * { margin-bottom: 4px; border-radius: 9px; overflow: hidden; }
 
 /* ---------- Icons ---------- */
 

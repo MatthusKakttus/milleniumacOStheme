@@ -73,6 +73,8 @@ function scaleStep(property, value) {
 	return null;
 }
 
+const CROSS = `url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="black" stroke-width="1.4" stroke-linecap="round"/></svg>')`;
+
 const isGreen = ({ hue }) => hue >= 65 && hue <= 150;
 const colours = (text) => (text.match(COLOR) ?? []).map(parse).filter(Boolean);
 
@@ -167,6 +169,13 @@ export const web = {
 			'border-start-start-radius', 'border-start-end-radius', 'border-end-start-radius', 'border-end-end-radius']) {
 			const size = get(corner);
 			if (/^[1-5](\.\d+)?px$/.test(size)) set(corner, 'var(--web-radius)');
+		}
+		/* Valve's font has this cross, macOS does not. */
+		if (get('content').includes('🞭')) {
+			set('content', '""');
+			set('background', 'var(--label-2)');
+			set('border-radius', '0');
+			set('mask', CROSS);
 		}
 		if (get('text-transform') === 'uppercase') set('text-transform', 'none');
 		if (/^(0?\.[2-9]|[1-9])/.test(get('letter-spacing'))) set('letter-spacing', 'normal');

@@ -10,6 +10,7 @@
     "tags": ["macOS", "Liquid Glass", "Light", "Dark"],
 
     "Steam-WebKit": "css/webkit.css",
+    "webkitJS": "js/web.js",
 
     "Patches": [
         {

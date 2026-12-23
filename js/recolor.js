@@ -4,11 +4,11 @@
  * sheet: no specificity fights, nothing to regenerate when Steam updates, and any subtree
  * can opt back into the dark palette (text on artwork) with `color-scheme: dark`.
  */
-const COLOR = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi;
+export const COLOR = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi;
 const OWN_STYLES = new Set(['SystemAccentColorInject', 'RootColors', 'GlobalColors', 'MillenniumQuickCss']);
 const cache = new Map();
 
-function parse(text) {
+export function parse(text) {
 	if (text[0] === '#') {
 		let h = text.slice(1);
 		if (h.length < 6) h = [...h].map((c) => c + c).join('');
@@ -22,12 +22,12 @@ function parse(text) {
 	return [v[0], v[1], v[2], v[3] ?? 1];
 }
 
-const round = (n) => Math.round(n * 1000) / 1000;
-const grey = (level, a) => `rgba(${level}, ${level}, ${level}, ${round(a)})`;
-const ink = (a) => `rgba(0, 0, 0, ${round(a)})`;
-const pair = (light, dark) => `light-dark(${light}, ${dark})`;
+export const round = (n) => Math.round(n * 1000) / 1000;
+export const grey = (level, a) => `rgba(${level}, ${level}, ${level}, ${round(a)})`;
+export const ink = (a) => `rgba(0, 0, 0, ${round(a)})`;
+export const pair = (light, dark) => `light-dark(${light}, ${dark})`;
 
-function describe([r, g, b]) {
+export function describe([r, g, b]) {
 	const max = Math.max(r, g, b);
 	const min = Math.min(r, g, b);
 	const chroma = max - min;
@@ -41,13 +41,13 @@ function describe([r, g, b]) {
 	return { chroma, hue, level: Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b) };
 }
 
-const isBlue = ({ hue }) => hue >= 192 && hue <= 235;
+export const isBlue = ({ hue }) => hue >= 192 && hue <= 235;
 
-function accent(a) {
+export function accent(a) {
 	return a >= 1 ? 'var(--mac-accent)' : `color-mix(in srgb, var(--mac-accent) ${round(a * 100)}%, transparent)`;
 }
 
-function background(rgba) {
+export function background(rgba) {
 	const [r, g, b, a] = rgba;
 	const c = describe(rgba);
 	const original = `rgba(${r}, ${g}, ${b}, ${round(a)})`;
@@ -72,7 +72,7 @@ function background(rgba) {
 	return pair('#d1d1d6', dark);
 }
 
-function foreground(rgba) {
+export function foreground(rgba) {
 	const [r, g, b, a] = rgba;
 	const c = describe(rgba);
 	if (isBlue(c) && c.chroma >= 90) return accent(a);
@@ -142,23 +142,47 @@ function hasTintedBackground(style) {
 	});
 }
 
-function recolorRules(rules) {
+/* Calls back with each colour declaration that changes. Web pages pass their own additions; see web-shape.js. */
+function eachChange(style, change, web) {
+	let tinted;
+	for (const property of [...style]) {
+		const role = web?.roleOf(property, roleOf) ?? roleOf(property);
+		if (!role) continue;
+		const value = web ? web.normalise(property, style.getPropertyValue(property)) : style.getPropertyValue(property);
+		if (value.includes('url(') || !(value.includes('#') || value.includes('rgb'))) continue;
+		if (role.name.endsWith('oreground') && (tinted ??= hasTintedBackground(style))) continue;
+		const next = convert(role, value);
+		if (next !== value) change(property, next, style.getPropertyPriority(property));
+	}
+	web?.reshape(style, change);
+}
+
+export function recolorRules(rules, web) {
 	for (const rule of rules) {
 		const { style } = rule;
-		if (style) {
-			let tinted;
-			for (const property of [...style]) {
-				const role = roleOf(property);
-				if (!role) continue;
-				const value = style.getPropertyValue(property);
-				if (value.includes('url(') || !(value.includes('#') || value.includes('rgb'))) continue;
-				if (role === foreground && (tinted ??= hasTintedBackground(style))) continue;
-				const next = convert(role, value);
-				if (next !== value) style.setProperty(property, next, style.getPropertyPriority(property));
-			}
-		}
-		if (rule.cssRules?.length) recolorRules(rule.cssRules);
+		if (style) eachChange(style, (...declaration) => style.setProperty(...declaration), web);
+		if (rule.cssRules?.length) recolorRules(rule.cssRules, web);
 	}
+}
+
+/* The same changes as text, for stylesheets that cannot be edited in place. */
+export function overrides(rules, web) {
+	let css = '';
+	for (const rule of rules) {
+		if (rule instanceof CSSKeyframesRule) {
+			/* Keyframes do not cascade by declaration, so they are repeated whole. */
+			const before = rule.cssText;
+			if (before.includes('url(')) continue;
+			recolorRules(rule.cssRules, web);
+			if (rule.cssText !== before) css += rule.cssText + '\n';
+			continue;
+		}
+		let body = '';
+		if (rule.style) eachChange(rule.style, (property, value, priority) => { body += `${property}:${value}${priority && ' !important'};`; }, web);
+		if (rule.cssRules?.length) body += overrides(rule.cssRules, web);
+		if (body) css += `${rule.selectorText ?? rule.cssText.slice(0, rule.cssText.indexOf('{'))}{${body}}\n`;
+	}
+	return css;
 }
 
 export function startRecolor(doc) {

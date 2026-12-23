@@ -3,7 +3,8 @@
 	/* Until js/recolor.js has converted Steam's palette, only the dark appearance is legible. */
 	color-scheme: dark;
 
-	--mac-accent: var(--SystemAccentColor, #0a84ff);
+	/* Millennium uses the second name on web pages. */
+	--mac-accent: var(--SystemAccentColor, var(--SystemAccentColorAccent, #0a84ff));
 
 	--label: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.88));
 	--label-2: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.58));

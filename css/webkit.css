@@ -1,81 +1,182 @@
 /*
  * Store, community and other steampowered.com pages.
  * On macOS this needs Millennium 3.9 or later: older versions cannot inject into web pages.
- * Pages keep Valve's dark palette and get macOS type, shapes and controls.
+ *
+ * js/web-recolor.js rewrites Valve's own rules first: colours, small radii, gradients and capitals.
+ * This file adds what that cannot: window structure, controls and spacing.
  *
  * Millennium does not expand class names here, and the newer pages (Market, cart, Workshop) only
- * have generated ones. Style those through Valve's variables, elements and attributes instead.
+ * have generated ones. Style those through Valve's variables, elements, attributes, or the
+ * data-tahoe-* marks from js/web-marks.js.
  */
+@import url("tokens.css");
+
 :root {
-	--tahoe-accent: var(--SystemAccentColor, #0a84ff);
-	--tahoe-font: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+	--web-radius: 6px;
+	--web-page: light-dark(#f5f5f7, #1e1e20);
+	--web-card: light-dark(#ffffff, #2a2a2d);
+	--web-hairline: 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.09));
+	--web-green: light-dark(#1f8a3b, #30d158);
 	/* Valve's own variables on the newer pages; fields and buttons share the radius */
-	--font-family: var(--tahoe-font) !important;
+	--font-family: var(--font) !important;
 	--control-radius: 8px !important;
 }
 
-/* Specific enough to outrank the font rules on Valve's classes. Code blocks stay monospaced. */
+/* ---------- Type ---------- */
+
+/* Code blocks stay monospaced. */
 :root body,
-:root body :is(div, span, a, p, b, strong, h1, h2, h3, h4, li, td, button, input, textarea, select, label):not(.bb_code, :is(.bb_code, pre, code) *) {
-	font-family: var(--tahoe-font);
+:root body :is(div, span, a, p, b, strong, h1, h2, h3, h4, h5, li, td, th, button, input, textarea, select, label):not(.bb_code, :is(.bb_code, pre, code) *) {
+	font-family: var(--font) !important;
 }
 
 body { -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in srgb, var(--mac-accent) 30%, transparent); }
+
+/* ---------- Window ---------- */
+
+html, body { background: var(--web-page) !important; }
+
+/* A native window has no page artwork. */
+:is(
+	.game_page_background, .game_page_background_ctn, .page_background_holder, #page_background_holder, .game_background_glow, .game_background_lighten,
+	.v6, .no_header, .page_header_ctn.search, .apphub_HeaderBottomBG, .apphub_CardBG, .apphub_CardAnnouncementBG,
+	.rightbox_list_selection_background, .discussionSearchTextContainer, .discussionSearchTextContainer::before, [style*="storepagebackground"]
+) { background-image: none !important; }
+:is(.apphub_HubDivider, .apphub_CardContentNewsFade, .responsive_header) { display: none !important; }
 
 ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
-
 ::-webkit-scrollbar-thumb {
 	min-height: 36px;
 	border: 3px solid transparent;
 	border-radius: 6px;
-	background: rgba(255, 255, 255, 0.26) padding-box;
+	background: light-dark(rgba(0, 0, 0, 0.26), rgba(255, 255, 255, 0.26)) padding-box;
 }
+::-webkit-scrollbar-thumb:hover { background-color: light-dark(rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.42)); }
 
-/* Buttons */
+/* ---------- Toolbar ---------- */
+
+[data-tahoe-toolbar] {
+	background: var(--web-page) !important;
+	box-shadow: 0 0.5px 0 var(--separator) !important;
+}
+[data-tahoe-toolbar] a { border-radius: 999px; }
+
+form[role="search"] { border-radius: 999px !important; background: var(--fill) !important; box-shadow: none !important; }
+form[role="search"] input[type="text"] {
+	border: 0 !important;
+	border-radius: 999px 0 0 999px;
+	padding-inline-start: 14px;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--label) !important;
+}
+form[role="search"] input::placeholder { color: var(--label-2) !important; font-style: normal !important; }
+form[role="search"]:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mac-accent) 45%, transparent) !important; }
+form[role="search"] button[type="submit"] { border-radius: 999px; background: none !important; box-shadow: none !important; color: var(--label-2) !important; }
+
+/* ---------- Buttons ---------- */
+
+/* Bordered: a grey capsule with the label colour. */
 :is(
-	.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_grey_black,
-	.btnv6_green_white_innerfade, .btnv6_white_transparent, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui,
-	.btn_green_white_innerfade, .btn_blue_white_innerfade, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade,
-	.btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black, .btn_teal
+	.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent, .btn_grey_steamui, .btn_grey_white_innerfade,
+	.btn_grey_black, .btn_grey_grey, .btn_black, .btn_teal, .btn_darkblue_white_innerfade, .btn_blue_white_innerfade, .queue_menu_arrow
 ) {
-	border-radius: 999px;
-	box-shadow: none;
+	--web-button: var(--fill);
+	--web-button-hover: var(--fill-hover);
+	--web-button-label: var(--label);
 }
 
+/* Prominent: the accent colour. */
 :is(
-	.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_grey_black,
-	.btnv6_green_white_innerfade, .btnv6_white_transparent, .btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui,
-	.btn_green_white_innerfade, .btn_blue_white_innerfade, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade,
-	.btn_grey_white_innerfade, .btn_grey_black, .btn_grey_grey, .btn_black, .btn_teal
-) > span {
-	border-radius: 999px;
-	text-shadow: none;
+	.btnv6_lightblue_blue, .btnv6_blue_blue_innerfade, .btnv6_green_white_innerfade, .btn_green_steamui, .btn_blue_steamui,
+	.btn_green_white_innerfade
+) {
+	--web-button: var(--mac-accent);
+	--web-button-hover: color-mix(in srgb, var(--mac-accent) 88%, light-dark(#000, #fff));
+	--web-button-label: #fff;
 }
+.btn_darkred_white_innerfade { --web-button: #ff3b30; --web-button-hover: #e0342a; --web-button-label: #fff; }
 
-:is(.btn_green_steamui, .btnv6_green_white_innerfade),
-:is(.btn_green_steamui, .btnv6_green_white_innerfade) > span { background: #30b950; color: #fff; }
+[class*="btnv6_"]:not(.btnv6_border_2px:not([class*="_blue"], [class*="_black"])), [class*="btn_green_"], [class*="btn_grey_"], [class*="btn_blue_"],
+.btn_black, .btn_teal, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade {
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--web-button) !important;
+	box-shadow: none !important;
+	color: var(--web-button-label) !important;
+	transition: background-color 0.15s;
+}
+:is([class*="btnv6_"], [class*="btn_green_"], [class*="btn_grey_"], [class*="btn_blue_"], .btn_black, .btn_teal, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade) > span {
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	color: inherit !important;
+	text-shadow: none !important;
+}
+:is([class*="btnv6_"], [class*="btn_green_"], [class*="btn_grey_"], [class*="btn_blue_"], .btn_black, .btn_teal, .btn_darkblue_white_innerfade, .btn_darkred_white_innerfade):not(.btn_disabled, [disabled]):hover {
+	background: var(--web-button-hover) !important;
+}
+:is(.btn_disabled, .btn_disabled:hover) { opacity: 0.45; }
 
-/* The arrow half of split buttons, such as Ignore; its menu hangs from it on hover */
+/* Split buttons, such as Ignore; the menu hangs from the arrow on hover */
+.queue_btn_menu > .queue_menu_arrow { background: var(--fill) !important; color: var(--label) !important; }
 .queue_btn_menu:not(:hover) > .queue_menu_arrow { border-radius: 0 999px 999px 0; }
+.queue_btn_ignore > .btnv6_blue_hoverfade { border-radius: 999px 0 0 999px !important; }
 
 /* Newer pages: only elements that use the variable for their own corners change */
 :is(button, a) { --control-radius: 999px; }
-button.DialogButton { border-radius: 999px; }
+button.DialogButton { border-radius: 999px !important; }
+[data-accent-color] { --color-accent-contrast: #fff; }
+[data-accent-color="dull"] { --color-accent-contrast: var(--label); }
 
-/* Fields, cards and artwork */
-:is(input[type="text"], input[type="search"], input[type="password"], textarea, select, .DialogDropDown, .DialogInput) { border-radius: 8px; }
+/* ---------- Fields ---------- */
 
-/* The store header's search field and its button read as one capsule */
-form[role="search"] { border-radius: 999px; }
-form[role="search"] input[type="text"] { border-radius: 999px 0 0 999px; padding-inline-start: 14px; }
-form[role="search"] button[type="submit"] { border-radius: 0 999px 999px 0; }
+:is(input[type="text"], input[type="search"], input[type="password"], input[type="number"], input[type="email"], textarea, select, .DialogDropDown, .DialogInput):not(form[role="search"] *) {
+	border-radius: 7px;
+}
+:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="image"], [type="range"]), textarea, select) {
+	caret-color: var(--mac-accent);
+}
+:is(.gray_bevel, .searchbox, .store_nav_search) { border-radius: 7px; }
+:is(input[type="checkbox"], input[type="radio"], progress, input[type="range"]) { accent-color: var(--mac-accent); }
 
-:is(.game_area_purchase_game, .game_area_dlc_section, .block_content_inner, .dselect_container .trigger, .popup_block_new, .newmodal_content) {
-	border-radius: 12px;
+.discussionSearchTextContainer { height: 28px !important; border-radius: 999px; background: var(--fill) !important; }
+input.discussionSearchText { top: 4px !important; color: var(--label) !important; }
+.discussionSearchTextSubmitImg { display: none; }
+
+/* ---------- Grouped content ---------- */
+
+:is(
+	.game_area_purchase_game, .game_area_already_owned, .review_box, .block_content_inner, .block.responsive_apppage_details_right,
+	.game_area_details_specs_ctn, .glance_ctn, .rightbox, .apphub_Card, .search_result_row, .tab_item, .commentthread_comment, .panel,
+	.newmodal_content, .popup_block_new, .user_reviews_filter_bar, .es_highlighted
+) {
+	border: 0 !important;
+	border-radius: 10px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
 }
 
-:is(.store_capsule, .small_cap, .sale_capsule, .home_marketing_message, .highlight_player_item, .carousel_container .capsule) {
-	border-radius: 10px;
+:is(.store_capsule, .small_cap, .sale_capsule, .hero_capsule, .home_marketing_message, .highlight_player_item, .carousel_container .capsule, .home_seasonal_banner, .game_header_image_full) {
+	border-radius: 10px !important;
 	overflow: hidden;
 }
+
+/* ---------- Prices ---------- */
+
+.discount_prices { background: none !important; }
+:is(.discount_pct, .bundle_base_discount) {
+	border-radius: 6px;
+	background: light-dark(rgba(52, 199, 89, 0.18), rgba(48, 209, 88, 0.22)) !important;
+	color: var(--web-green) !important;
+	font-weight: 600 !important;
+}
+.discount_original_price { color: var(--label-2) !important; }
+:is(.discount_final_price, .game_purchase_price) { color: var(--label) !important; }
+
+/* ---------- Icons ---------- */
+
+/* White images, drawn for a dark page. */
+[data-tahoe-scheme="light"] :is(.platform_img, .search_platforms > span, .btn_medium .ico16, .ico16, .queue_menu_arrow img) { filter: invert(1) opacity(0.6); }

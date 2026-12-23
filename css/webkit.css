@@ -195,6 +195,67 @@ button.DialogButton { border-radius: 999px !important; }
 }
 [popover] > button:hover { background: var(--fill-hover) !important; }
 
+/* Pop-up buttons and their menus: two chevrons, and a tick beside the current choice. */
+div[role="combobox"][aria-haspopup="listbox"] {
+	--bg-color: var(--fill);
+	--bg-color-hover: var(--fill-hover);
+	--bg-color-focus: var(--fill-hover);
+	--bg-color-active: var(--fill-press);
+	--text-color: var(--label);
+	height: 28px !important;
+	padding: 0 9px 0 13px !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	transition: background-color 0.15s;
+}
+div[role="combobox"][aria-haspopup="listbox"] span { font-size: 13px !important; font-weight: 500; }
+div[role="combobox"][aria-haspopup="listbox"] > :last-child:has(> svg) {
+	background: var(--label-2);
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14"><path d="M3 5.2 6 2.2l3 3M3 8.8l3 3 3-3" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') right center / 12px 14px no-repeat;
+}
+div[role="combobox"][aria-haspopup="listbox"] > :last-child > svg { visibility: hidden; }
+
+[popover][role="listbox"] {
+	--background: var(--popover-background) !important;
+	width: max-content !important;
+	max-width: 320px;
+	margin-top: 5px !important;
+	padding: 5px !important;
+	border-radius: 12px !important;
+	box-shadow: var(--popover-shadow) !important;
+	filter: none !important;
+}
+[popover] > [role="option"] {
+	position: relative;
+	padding: 6px 14px 6px 28px !important;
+	border-radius: 7px;
+	background: none !important;
+	color: var(--label) !important;
+	font-size: 13px !important;
+	line-height: 16px;
+	white-space: nowrap;
+}
+[popover] > [role="option"]:is(:hover, [data-focused="true"], :focus-visible):not([aria-disabled="true"]) { background: var(--fill-hover) !important; }
+[popover] > [role="option"][aria-disabled="true"] { opacity: 0.45; }
+[popover] > [role="option"][data-selected="true"]::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 9px;
+	width: 12px;
+	background: currentColor;
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="m2 6.6 2.7 2.9L10 2.8" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 12px no-repeat;
+}
+
+/* The card that opens over a game under the pointer */
+[data-key="hover div"] > [popover] [data-tahoe-card=""] { border-radius: 12px !important; box-shadow: var(--popover-shadow) !important; overflow: hidden; }
+[data-key="hover div"] > [popover] :has(> .WishlistButtonText) { border-radius: 999px !important; background: rgba(0, 0, 0, 0.45) !important; box-shadow: none !important; color: #fff !important; }
+
+/* Text in the one grey that is lighter than the page: "Remove all items" in the cart */
+[style*="--text-color: var(--color-dull-10)"] { --text-color: var(--label-2) !important; }
+[style*="--text-color: var(--color-dull-10)"][role="button"]:hover { --text-color: var(--label) !important; }
+
 /* Marked by js/web-marks.js on pages with generated class names. */
 [data-tahoe-card=""] {
 	border: 0 !important;

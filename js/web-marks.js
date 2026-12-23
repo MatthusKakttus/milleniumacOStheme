@@ -110,7 +110,9 @@ function isPanel({ backgroundColor, backgroundImage }) {
 
 /* Text over artwork keeps the dark palette. Layers of artwork sit behind their siblings. */
 function artwork(el) {
-	const owner = getComputedStyle(el).position === 'absolute' && !el.textContent.trim() ? el.parentElement : el;
+	const { position, opacity } = getComputedStyle(el);
+	const owner = position === 'absolute' && !el.textContent.trim() ? el.parentElement : el;
+	if (owner !== el && opacity < 0.5) return; /* a faint tint, such as a creator's blurred avatar */
 	const { width, height } = owner.getBoundingClientRect();
 	if (width < 1400 && height < 600 && owner.textContent.trim()) owner.dataset.tahoeArtwork = '';
 }

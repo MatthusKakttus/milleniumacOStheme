@@ -8,12 +8,11 @@ function toolbar(doc) {
 	const search = doc.querySelector('form[role="search"]:not([data-tahoe-search])');
 	if (!search) return;
 	search.dataset.tahoeSearch = '';
-	/* The store's toolbar: the widest ancestor that is still a bar. Its parent also holds the shade under an open menu. */
+	/* The Store's toolbar: the outermost panel in the part that stays in place. Not judged by its height, as a menu may already be open. */
 	let bar = search;
 	for (let el = search; el && el !== doc.body; el = el.parentElement) {
-		const { width, height } = el.getBoundingClientRect();
-		if (height > 90) break;
-		if (height > 0 && width > bar.getBoundingClientRect().width) bar = el;
+		if (/sticky|fixed/.test(getComputedStyle(el).position)) break;
+		if (el.matches('.Panel')) bar = el;
 	}
 	bar.dataset.tahoeToolbar = '';
 }

@@ -1,0 +1,152 @@
+/* New Releases, Upcoming Releases and Charts. Imported by webkit.css, which defines the --web-* variables. */
+
+/* ---------- Headings of a row: a title, then a note ---------- */
+
+:is(.bucket, .home_specials_ctn, #browse_all_coming_soon) > h2, .discovery_queue_h2 {
+	padding-bottom: 10px !important;
+	color: var(--label) !important;
+	font-size: 17px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 22px !important;
+	text-transform: none !important;
+}
+:is(.bucket, .home_specials_ctn) > h2 a:not([class]), .discovery_queue_h2 a { color: inherit !important; font-size: inherit !important; }
+.header_inline { margin-inline-start: 6px; color: var(--label-2) !important; font-size: 13px !important; font-weight: 400 !important; letter-spacing: 0; }
+.discovery_queue_h2 .home_actions_icon { display: none; }
+
+/* ---------- The two large games ---------- */
+
+:is(.newonsteam_headercap, .comingsoon_headercap) { overflow: hidden; border-radius: 12px; background: var(--web-card) !important; box-shadow: var(--web-hairline) !important; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .info { box-sizing: border-box; padding: 12px 16px 14px !important; color: var(--label) !important; font-size: 15px !important; font-weight: 600; line-height: 20px; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .discount_block { height: 22px !important; margin-top: 4px; background: none !important; line-height: 22px !important; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .discount_block.empty { display: none !important; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .discount_pct { height: 20px !important; padding: 0 6px !important; font-size: 13px !important; line-height: 20px !important; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .discount_prices, :is(.newonsteam_headercap, .comingsoon_headercap) .discount_final_price:first-child { padding-inline-start: 0 !important; font-weight: 400; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .discount_pct + .discount_prices { padding-inline-start: 8px !important; }
+:is(.newonsteam_headercap, .comingsoon_headercap) .discount_final_price { font-size: 13px !important; }
+
+/* ---------- Discovery queue: a stack of covers with one button ---------- */
+
+.discovery_queue_static .dq_item { overflow: hidden; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18) !important; }
+.discovery_queue_static .discovery_queue_overlay_position { height: 92px; display: flex; align-items: center; justify-content: center; }
+.discovery_queue_static .discovery_queue_overlay_bg { position: static !important; height: auto !important; margin: 0 !important; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+.discovery_queue_static .discovery_queue_overlay_bg::before { display: none; }
+.discovery_queue_static .discovery_queue_overlay_message { height: auto !important; padding: 10px 22px !important; font-size: 15px !important; font-weight: 500; line-height: 20px !important; }
+.discovery_queue_static .discovery_queue_overlay:hover .discovery_queue_overlay_bg { background: color-mix(in srgb, var(--mac-accent) 88%, #000) !important; }
+
+/* ---------- Rows of games that scroll ---------- */
+
+.store_capsule > .discount_block.empty { display: none !important; }
+/* Without any price in the row, the covers need no room for one. */
+.store_horizontal_autoslider[data-tahoe-priceless] .store_capsule { height: auto !important; }
+
+/* Thin scrollers. The borders keep Steam's sizes, which its script measures. */
+.slider_ctn.store_autoslider { margin-top: 4px; background: none !important; }
+.store_autoslider :is(.slider, .handle) { box-sizing: border-box; border: 5px solid transparent !important; border-inline-width: 0 !important; border-radius: 999px !important; background: var(--fill) padding-box !important; box-shadow: none !important; }
+.store_autoslider .slider { background: none !important; }
+.store_autoslider .handle { top: -5px !important; background: var(--label-3) padding-box !important; }
+.store_autoslider .handle:hover { background: var(--label-2) padding-box !important; }
+.store_autoslider :is(.slider_left, .slider_right) { border-radius: 999px !important; background: none !important; }
+.store_autoslider :is(.slider_left, .slider_right):hover { background: var(--fill) !important; }
+.store_autoslider :is(.slider_left, .slider_right) span { filter: grayscale(1); }
+
+/* ---------- Lists with tabs ---------- */
+
+.home_tab_bg { display: none !important; }
+.home_tabs_row { display: inline-flex !important; width: auto !important; height: 32px !important; box-sizing: border-box; padding: 2px !important; border-radius: 999px; background: var(--fill); }
+.home_tabs_row .home_tab { height: 28px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: none !important; box-shadow: none !important; }
+.home_tabs_row .home_tab.active { background: light-dark(#fff, #636366) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16) !important; }
+.home_tabs_row .home_tab .tab_content { height: 28px !important; padding: 0 16px !important; border-radius: 999px !important; background: none !important; box-shadow: none !important; color: var(--label) !important; font-size: 13px !important; font-weight: 500; line-height: 28px !important; }
+.home_tabs_row .home_tab:not(.active):hover { background: var(--fill) !important; }
+/* Steam's script sets the height of this one. */
+.home_tabs_row_ctn .store_horizontal_minislider_ctn { height: 32px !important; }
+.home_tabs_row_ctn :is(.slider_left, .slider_right) { display: none !important; }
+.home_tabs_content { margin-top: 14px !important; }
+
+.tab_item_cap_img { border-radius: 10px 0 0 10px; }
+.tab_item .discount_block { background: none !important; }
+.tab_item .release_date { color: var(--label-2) !important; }
+/* Steam widens the selected row, and moves its date to match. */
+.tab_item.focus .release_date { inset-inline-end: 16px !important; }
+.tab_item.focus { margin-inline-end: 0 !important; padding-inline-end: 0 !important; background: light-dark(#e6e6eb, #3a3a3e) !important; }
+:is(.tab_see_more, .home_block_footer) { box-sizing: border-box; height: auto !important; padding: 10px 0 !important; background: none !important; color: var(--label-2) !important; }
+
+/* ---------- Beside the list: games by price, or the game under the pointer ---------- */
+
+.home_rightcol { background: none !important; }
+.home_specials_ctn { padding-top: 0 !important; }
+.home_specials_grid { box-sizing: border-box; padding: 6px 0; border-radius: 10px; background: var(--web-card); box-shadow: var(--web-hairline); }
+.home_specials_grid .special { box-sizing: border-box; height: auto !important; padding: 10px 16px !important; border-radius: 10px; background: none !important; }
+.home_specials_grid .special:hover { background: var(--fill) !important; }
+.home_specials_grid .special > img { border-radius: 6px; }
+.home_specials_grid .special_discount { position: static !important; display: flex; justify-content: flex-end; margin: 4px 0 0 !important; }
+.home_specials_grid .discount_block { background: none !important; }
+
+#tab_preview_container { background: none !important; }
+#tab_preview_container .tab_preview.focus { top: 0 !important; box-sizing: border-box; inset-inline: 0 !important; width: auto !important; padding: 14px 16px 16px !important; border-radius: 10px; background: var(--web-card) !important; box-shadow: var(--web-hairline); }
+#tab_preview_container .tab_title { display: block; margin-bottom: 8px; color: var(--label) !important; font-size: 17px !important; font-weight: 700; line-height: 22px !important; }
+#tab_preview_container .tab_review_summary { width: auto !important; margin: 0 0 8px !important; padding: 8px 10px !important; border-radius: 8px; background: var(--fill) !important; }
+#tab_preview_container .screenshot { width: 100% !important; margin: 8px 0 0 !important; border-radius: 6px; background-size: cover !important; }
+/* A fourth picture hangs below the list. */
+#tab_preview_container .screenshot ~ .screenshot ~ .screenshot ~ .screenshot { display: none; }
+
+/* ---------- Charts, marked by js/web-marks.js ---------- */
+
+/* Steam writes these in capitals. */
+[data-tahoe-caps] { text-transform: lowercase !important; }
+[data-tahoe-caps]::first-letter { text-transform: uppercase; }
+:is(span, b)[data-tahoe-caps] { display: inline-block; }
+
+.SteamChartsShell h1 { color: var(--label) !important; font-size: 30px !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
+.SteamChartsShell h1[data-tahoe-caps] { width: auto; }
+[data-tahoe-charts="heading"] { margin-bottom: 8px !important; color: var(--label-2) !important; font-size: 17px !important; font-weight: 400 !important; line-height: 22px !important; }
+[data-tahoe-charts="heading"][data-tahoe-caps], [data-tahoe-charts="heading"] b { color: var(--label) !important; font-size: 17px !important; font-weight: 700 !important; letter-spacing: -0.01em; }
+
+/* A sidebar, as in a Mac app */
+[data-tahoe-charts="sidebar"].Panel { box-sizing: border-box; padding: 18px 10px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+[data-tahoe-charts="sidebar"] > .Panel { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+[data-tahoe-charts="sidebar"] > .Panel > div:not(.Panel) { padding: 4px 10px !important; border: 0 !important; color: var(--label-2) !important; font-size: 11px !important; font-weight: 600 !important; }
+[data-tahoe-charts="sidebar"] a { box-sizing: border-box; align-items: center; width: 100% !important; height: 30px !important; margin: 0 !important; padding: 0 8px !important; border: 0 !important; border-radius: 7px !important; background: none !important; color: var(--label) !important; font-size: 13px !important; }
+[data-tahoe-charts="sidebar"] a:hover { background: var(--fill) !important; }
+[data-tahoe-charts="sidebar"] a[data-tahoe-charts="current"] { background: var(--mac-accent) !important; color: #fff !important; }
+[data-tahoe-charts="sidebar"] a > span:first-child { display: flex; align-items: center; width: 26px !important; height: 18px !important; }
+[data-tahoe-charts="sidebar"] a svg { width: 17px !important; height: 17px !important; margin: 0 !important; color: var(--mac-accent) !important; }
+[data-tahoe-charts="sidebar"] a :is(path, polygon, circle):not([fill="none"]) { fill: currentColor !important; }
+[data-tahoe-charts="sidebar"] a[data-tahoe-charts="current"] svg { color: #fff !important; }
+
+.SteamChartsShell [data-tahoe-card=""] { overflow: hidden; }
+.SteamChartsShell .recharts-text tspan { fill: var(--label-2); font-size: 11px; }
+.SteamChartsShell .recharts-reference-line-line { stroke: var(--web-green) !important; }
+.SteamChartsShell .recharts-reference-line tspan { fill: var(--web-green); }
+
+[data-tahoe-charts="top"] { padding: 0 0 6px !important; }
+[data-tahoe-charts="top"] a.Focusable:not([href*="/charts/"]) { box-sizing: border-box; }
+[data-tahoe-charts="top"] > a { width: auto !important; margin: 0 6px !important; padding-inline: 10px !important; border: 0 !important; border-radius: 7px !important; }
+[data-tahoe-charts="top"] > a + a { box-shadow: 0 -0.5px 0 var(--separator); }
+[data-tahoe-charts="top"] > a:hover { background: var(--fill) !important; }
+[data-tahoe-charts="top"] > :first-child { border-color: var(--separator) !important; }
+[data-tahoe-charts="top"] > a:last-child { margin-top: 4px !important; padding-block: 8px !important; background: none !important; box-shadow: none; color: var(--web-link) !important; font-size: 13px !important; font-weight: 500; }
+
+/* Text over a collage of covers */
+[data-tahoe-charts="banner"] { overflow: hidden !important; border-radius: 12px !important; color-scheme: dark; color: #fff !important; }
+[data-tahoe-charts="banner"] :is(a, div) { color: #fff !important; }
+[data-tahoe-charts="banner"] :is(a, div):not(:empty) { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+/* Only a block has a first letter. */
+[data-tahoe-charts="banner"] > a[data-tahoe-caps] { display: block !important; align-content: center; text-align: center; }
+
+[data-tahoe-charts="link"] { box-sizing: border-box; width: 100% !important; margin: 0 !important; padding: 12px 16px !important; border-radius: 0 !important; background: var(--web-card) !important; color: var(--label) !important; font-size: 13px !important; }
+[data-tahoe-charts="link"] + [data-tahoe-charts="link"] { box-shadow: 0 -0.5px 0 var(--separator); }
+[data-tahoe-charts="link"]:first-of-type { border-radius: 10px 10px 0 0 !important; }
+[data-tahoe-charts="link"]:last-of-type { border-radius: 0 0 10px 10px !important; }
+[data-tahoe-charts="link"]:hover { background: light-dark(#ececf0, #343438) !important; }
+
+/* The rankings themselves */
+.SteamChartsShell table { border-spacing: 0 4px !important; }
+.SteamChartsShell th { color: var(--label-2) !important; font-weight: 500; }
+.SteamChartsShell tr > td:first-child { font-size: 15px !important; font-variant-numeric: tabular-nums; }
+.SteamChartsShell td { font-size: 14px !important; font-variant-numeric: tabular-nums; }
+.SteamChartsShell td a > img { border-radius: 6px; }
+.SteamChartsShell td > div { background: none !important; }
+.SteamChartsShell td .Focusable > span[class]:only-child { color: #fff !important; }
+.SteamChartsShell tr[data-tahoe-card]:hover { background: light-dark(#ececf0, #343438) !important; }

@@ -155,6 +155,52 @@ function glows(doc) {
 	}
 }
 
+/* Rows of covers where no game has a price yet. */
+function priceless(doc) {
+	let changed = false;
+	for (const row of doc.querySelectorAll('.store_horizontal_autoslider')) {
+		const had = row.hasAttribute('data-tahoe-priceless');
+		const has = row.toggleAttribute('data-tahoe-priceless', !!row.querySelector('.store_capsule > .discount_block.empty') && !row.querySelector('.discount_block:not(.empty)'));
+		changed ||= had !== has;
+	}
+	/* Steam's script then measures the rows again. */
+	if (changed) doc.defaultView.dispatchEvent(new Event('resize'));
+}
+
+/* Charts: a sidebar, headings in capitals, lists of games and banners of covers. */
+function charts(doc) {
+	const shell = doc.querySelector('.SteamChartsShell');
+	if (!shell) return;
+	/* The links name a country, which the page's address may not share. */
+	const place = (path) => path.replace(/\/(topselling|topsellers)\/[^/]+/, '/$1').replace(/\/+$/, '');
+	const sidebar = shell.previousElementSibling?.querySelector('.Panel');
+	if (sidebar) {
+		sidebar.dataset.tahoeCharts = 'sidebar';
+		for (const link of sidebar.querySelectorAll('a')) {
+			if (place(link.pathname) === place(doc.location.pathname)) link.dataset.tahoeCharts = 'current';
+			else delete link.dataset.tahoeCharts;
+		}
+	}
+	for (const card of shell.querySelectorAll('[data-tahoe-card=""]')) {
+		if (card.matches('.Panel') && card.previousElementSibling && card.querySelector('a + a')) card.dataset.tahoeCharts = 'top';
+	}
+	for (const link of shell.querySelectorAll('a')) {
+		if (link.dataset.tahoeCharts || link.closest('table, [popover]')) continue;
+		const { width, height } = link.getBoundingClientRect();
+		const style = getComputedStyle(link);
+		if (width > 400 && height > 120 && height < 300 && link.textContent.trim()) (style.position === 'absolute' ? link.parentElement : link).dataset.tahoeCharts = 'banner';
+		else if (height > 30 && height < 60 && style.backgroundImage.startsWith('linear-gradient')) link.dataset.tahoeCharts = 'link';
+	}
+	for (const el of shell.querySelectorAll('h1, .Panel > div:first-child:not(.Panel), .Panel > div > div:first-child:not(.Panel), .Panel b, .Panel a, .Panel span, .Panel a > div > div')) {
+		if (el.closest('table, svg, [popover]')) continue;
+		const own = [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.data).join('').trim();
+		const bold = el.firstElementChild?.tagName === 'B';
+		if (el.tagName === 'DIV' && (own || bold) && el.nextElementSibling && !el.closest('a')) el.dataset.tahoeCharts ??= 'heading';
+		if (el.matches('a > div > div:first-child')) continue; /* a game's own name */
+		if (doc.documentElement.lang === 'en' && /[A-Z]{3}/.test(own) && !/[a-z]/.test(own)) el.dataset.tahoeCaps = '';
+	}
+}
+
 const checked = new WeakSet();
 
 /* Grey or translucent, which is what every panel becomes after recolouring. */
@@ -226,6 +272,8 @@ export function markParts(doc) {
 		glows(doc);
 		clearArt(doc);
 		cards(doc);
+		charts(doc);
+		priceless(doc);
 	};
 	/* Pages load in bursts; one pass per burst is enough. */
 	let timer = 0;

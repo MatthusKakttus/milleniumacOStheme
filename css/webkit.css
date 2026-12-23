@@ -11,6 +11,7 @@
  */
 @import url("tokens.css");
 @import url("web/store.css");
+@import url("web/store-menus.css");
 @import url("web/community.css");
 
 :root {
@@ -76,7 +77,6 @@ html:not([data-tahoe-recolored]) body { animation: tahoe-wait 0.7s step-end; }
 	background: var(--web-page) !important;
 	box-shadow: 0 0.5px 0 var(--separator) !important;
 }
-[data-tahoe-toolbar] a { border-radius: 999px; }
 
 form[role="search"] { border-radius: 999px !important; background: var(--fill) !important; box-shadow: none !important; }
 form[role="search"] input[type="text"] {

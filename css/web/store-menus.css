@@ -1,0 +1,163 @@
+/*
+ * The Store's toolbar: its buttons, the menus under them and the search suggestions.
+ * Valve's class names are generated here, so js/web-marks.js names each kind of item in data-tahoe-menu.
+ */
+
+/* ---------- Toolbar buttons ---------- */
+
+/* The buttons stay as tall as the bar, so the pointer never leaves them on its way to the menu. */
+[data-tahoe-toolbar] [role="navigation"] :is(button[aria-expanded], a:not([data-tahoe-button], [data-tahoe-menu])) { position: relative; isolation: isolate; }
+[data-tahoe-toolbar] [role="navigation"] :is(button[aria-expanded], a:not([data-tahoe-button], [data-tahoe-menu]))::before {
+	content: "";
+	position: absolute;
+	inset: 8px 1px;
+	z-index: -1;
+	border-radius: 999px;
+	transition: background-color 0.15s;
+}
+[data-tahoe-toolbar] [role="navigation"] :is(button, a):hover::before { background: var(--fill); }
+[data-tahoe-toolbar] [role="navigation"] button[aria-expanded="true"]::before { background: var(--fill-hover); }
+[data-tahoe-toolbar] [role="navigation"] button[aria-expanded] svg { transform: none !important; }
+/* Valve's underline */
+[data-tahoe-toolbar] [role="navigation"] button[aria-expanded] > div > div { display: none; }
+
+/* The shade over the page while a menu is open */
+[data-tahoe-toolbar] + [role="presentation"] { background: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.4)) !important; }
+
+/* ---------- Lists ---------- */
+
+[data-tahoe-toolbar] .Panel:not(a, button) { background: none !important; }
+[data-tahoe-toolbar] [role="heading"] { color: var(--label-2) !important; }
+
+/* Each item is a row with a rounded highlight, which reaches out so the text stays aligned. */
+[data-tahoe-menu="list"] { gap: 1px !important; margin-inline: -8px -4px; }
+[data-tahoe-menu="list"] [data-tahoe-menu="list"] { margin-inline: 0; }
+[data-tahoe-menu="list"] [role="heading"] { padding-inline-start: 8px; }
+[data-tahoe-menu="list"] > hr { margin: 5px 8px !important; background: var(--separator) !important; opacity: 1 !important; }
+[data-tahoe-menu="row"] {
+	flex-shrink: 0;
+	padding: 4px;
+	padding-inline-start: 8px;
+	border-radius: 6px;
+	color: var(--label) !important;
+}
+/* Rows with a second line of text */
+[data-tahoe-menu="row"] > div[class] { padding: 4px 0 !important; border: 0 !important; background: none !important; color: inherit !important; }
+:is([data-tahoe-menu="row"], [data-tahoe-menu="tab"]):hover { background: var(--fill) !important; }
+:is([data-tahoe-menu="row"], [data-tahoe-menu="tab"]):active { background: var(--fill-press) !important; }
+
+[data-tahoe-menu="tab"] { margin-bottom: 1px !important; border-radius: 7px !important; color: var(--label) !important; }
+
+[data-tahoe-menu="tag"] {
+	border-radius: 999px !important;
+	color: var(--label) !important;
+}
+/* Not in the suggestions, where Valve marks the item chosen with the keyboard. */
+[data-tahoe-menu="tag"]:not([id^="searchSuggestions"] > *) { background: var(--fill) !important; }
+[data-tahoe-toolbar] [data-tahoe-menu="tag"]:hover:hover { background: var(--fill-hover) !important; }
+
+[data-tahoe-menu="link"] { color: var(--label) !important; text-decoration: none !important; }
+[data-tahoe-menu="link"]:hover { color: var(--web-link) !important; }
+
+[data-tahoe-menu="action"] { color: var(--web-link) !important; font-weight: 500 !important; }
+[data-tahoe-menu="action"]:hover { opacity: 0.7; }
+
+/* ---------- Games ---------- */
+
+[data-tahoe-menu="game"] { border-radius: 8px !important; overflow: hidden; }
+[data-tahoe-menu="game"] div::before { box-shadow: none !important; }
+/* The discount, and the tag picture that stands in for it */
+[data-tahoe-menu="game"] [role="link"] > :first-child:not(:last-child) { align-self: center; height: 17px; border-radius: 5px; overflow: hidden; }
+[data-tahoe-menu="game"] [role="link"] > :first-child > :last-child { border-radius: 5px; }
+[data-tahoe-menu="game"] [role="link"] > :first-child > svg { width: 17px; height: 17px; margin: 0 2px; }
+
+/* In library */
+[data-tahoe-menu="game"] > div:nth-child(3):has(> svg) { border-radius: 0 999px 999px 0; box-shadow: none !important; color: #fff !important; }
+
+/* ---------- Tiles ---------- */
+
+:is([data-tahoe-menu="picture"], [data-tahoe-menu="product"], [data-tahoe-menu="symbol"], [data-tahoe-menu="banner"]) {
+	position: relative;
+	border-radius: 10px !important;
+	overflow: hidden;
+	box-shadow: none !important;
+}
+/* One quiet highlight, instead of labels and pictures that move */
+:is([data-tahoe-menu="picture"], [data-tahoe-menu="product"], [data-tahoe-menu="symbol"], [data-tahoe-menu="banner"])::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
+	pointer-events: none;
+	transition: background-color 0.15s;
+}
+:is([data-tahoe-menu="product"], [data-tahoe-menu="symbol"]):hover::after { background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)); }
+:is([data-tahoe-menu="picture"], [data-tahoe-menu="banner"]):hover::after { background: rgba(255, 255, 255, 0.09); }
+:is([data-tahoe-menu="picture"], [data-tahoe-menu="product"], [data-tahoe-menu="symbol"]) > * { transition: none !important; }
+
+/* Game artwork: the name in white over a shade at the lower edge */
+[data-tahoe-menu="picture"] { background: #1c1c1e !important; }
+[data-tahoe-menu="picture"] > :not(:last-child) { opacity: 0.9 !important; filter: none !important; }
+[data-tahoe-menu="picture"] img { filter: none !important; opacity: 1 !important; }
+[data-tahoe-menu="picture"] > img { transform: none !important; }
+[data-tahoe-menu="picture"] img + div:empty { display: none; }
+[data-tahoe-menu="picture"] > :last-child {
+	position: absolute !important;
+	inset: auto 0 0 !important;
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: none;
+	margin: 0 !important;
+	padding: 26px 12px 9px !important;
+	transform: none !important;
+	border-radius: 0 !important;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)) !important;
+	box-shadow: none !important;
+	color: #fff !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	text-align: start !important;
+}
+[data-tahoe-menu="picture"] > :last-child > div {
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: inherit !important;
+	font: inherit !important;
+}
+
+/* Hardware: dark products, so the ground stays light enough in the dark appearance */
+[data-tahoe-menu="product"] { background: linear-gradient(light-dark(#f0f0f3, #8e8e93), light-dark(#dedee3, #636368)) !important; }
+[data-tahoe-menu="product"] > div { bottom: 14px !important; transform: none !important; }
+[data-tahoe-menu="product"] > div > div {
+	padding: 0 !important;
+	background: none !important;
+	color: light-dark(rgba(0, 0, 0, 0.85), #fff) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+}
+
+div:has(> [data-tahoe-menu="symbol"]), div:has(> div > [data-tahoe-menu="symbol"]) { gap: 8px !important; }
+[data-tahoe-menu="symbol"] { background: var(--fill) !important; color: var(--label) !important; }
+[data-tahoe-menu="symbol"] > span { transform: none !important; font-size: 13px !important; font-weight: 600 !important; }
+[data-tahoe-menu="symbol"] > :first-child { box-sizing: border-box; padding: 6px; color: var(--mac-accent); }
+
+/* Your Personal Calendar: text over dark artwork */
+[data-tahoe-menu="banner"] { color-scheme: dark; color: var(--label) !important; }
+[data-tahoe-menu="banner"] > :first-child > :last-child { background: linear-gradient(90deg, rgba(28, 28, 30, 0.94) 20%, rgba(28, 28, 30, 0.5)) !important; }
+[data-tahoe-menu="banner"] div:has(> span + svg) { padding: 7px 16px !important; border-radius: 999px !important; background: var(--mac-accent) !important; }
+[data-tahoe-menu="banner"] div:has(> span + svg) :is(span, svg) { color: #fff !important; fill: #fff !important; font-size: 13px !important; transform: none !important; }
+/* NEW */
+[data-tahoe-menu="banner"] > div:nth-child(2):not(:last-child) { padding: 2px 7px !important; border-radius: 999px; background: var(--mac-accent) !important; color: #fff !important; font-weight: 600 !important; }
+
+/* ---------- Search suggestions ---------- */
+
+[id^="searchSuggestions"] {
+	margin-top: 5px;
+	padding: 10px !important;
+	border-radius: 14px !important;
+	background: light-dark(#f8f8fa, #2c2c30) !important;
+	box-shadow: var(--web-hairline), 0 10px 30px light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)) !important;
+}

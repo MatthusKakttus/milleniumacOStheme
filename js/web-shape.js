@@ -26,6 +26,8 @@ function webBackground(rgba) {
 	if (isBlue(c) && c.chroma > 48 && (c.chroma < 110 || a < 0.35)) return pair(`rgba(120, 120, 128, ${round(a * 0.12)})`, `rgba(120, 120, 128, ${round(a * 0.24)})`);
 	/* Discounts and "in library" notices: a green tint, with the green text from webForeground. */
 	if (isGreen(c) && c.chroma > 48) return pair(`rgba(52, 199, 89, ${round(a * 0.18)})`, `rgba(48, 209, 88, ${round(a * 0.22)})`);
+	/* The same light tint, only stronger, marks the item under the pointer. */
+	if (c.chroma <= 48 && a >= 0.6 && a < 0.95 && c.level > 170) return pair(ink(0.12), grey(255, 0.2));
 	if (c.chroma <= 48 && a < 0.6 && c.level > 170) return pair(ink(Math.min(0.07, a * 0.3)), grey(255, Math.min(0.12, a * 0.5)));
 	if (c.chroma <= 48 && a < 0.95 && c.level >= 14) return pair(`rgba(120, 120, 128, ${round(a * 0.16)})`, grey(c.level, a * 0.7));
 	return background(rgba);
@@ -93,6 +95,12 @@ function withoutGlows(value) {
 	return layers(value).filter((layer) => layer.includes('url(') || !/(radial|conic)-gradient\(/.test(layer)).join(', ') || 'none';
 }
 
+/* The selected item of a list fades from a variable into blue. */
+function withoutFade(value) {
+	const fill = pair(ink(0.09), grey(255, 0.14));
+	return /^linear-gradient\(90deg, var\(--gpBackground-/.test(value) ? `linear-gradient(${fill}, ${fill})` : value;
+}
+
 /* A gradient between solid colours is a bevel: use its strongest colour. One that fades out is a scrim or a mask. */
 function flatten(value) {
 	if (!/^(repeating-)?linear-gradient\(/.test(value) || layers(value).length > 1) return null;
@@ -148,7 +156,7 @@ export const web = {
 		/* A shorthand that uses variables has no longhands to read yet. */
 		for (const property of ['background', 'background-image', ...[...style].filter((name) => name.startsWith('--'))]) {
 			const value = get(property);
-			const plain = withoutGlows(value);
+			const plain = withoutFade(withoutGlows(value));
 			if (plain !== value) set(property, plain);
 		}
 

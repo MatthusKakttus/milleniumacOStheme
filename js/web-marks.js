@@ -8,21 +8,50 @@ function toolbar(doc) {
 	const search = doc.querySelector('form[role="search"]:not([data-tahoe-search])');
 	if (!search) return;
 	search.dataset.tahoeSearch = '';
-	/* The store's toolbar: the widest ancestor that is still a bar. */
+	/* The store's toolbar: the widest ancestor that is still a bar. Its parent also holds the shade under an open menu. */
 	let bar = search;
 	for (let el = search; el && el !== doc.body; el = el.parentElement) {
 		const { width, height } = el.getBoundingClientRect();
 		if (height > 90) break;
-		if (height > 0 && width >= bar.getBoundingClientRect().width) bar = el;
+		if (height > 0 && width > bar.getBoundingClientRect().width) bar = el;
 	}
 	bar.dataset.tahoeToolbar = '';
+}
+
+/* What each link in the toolbar's menus and search suggestions is, for css/web/store-menus.css. */
+function menuItem(el) {
+	const { width, height } = el.getBoundingClientRect();
+	if (!width || !height || !el.textContent.trim()) return null; /* hidden or still loading */
+	const image = el.querySelector('img');
+	const icon = el.querySelector('svg');
+	if (height > 60) {
+		if (image) return image.parentElement === el && image.alt ? 'product' : 'picture';
+		if (el.querySelector('[style*="url("]')) return 'banner';
+		return icon ? 'symbol' : null; /* its pictures are still loading */
+	}
+	if (el.parentElement.childElementCount > 1 && el.parentElement.querySelector(':scope > button')) return 'tab';
+	const { backgroundColor, backgroundImage, display } = getComputedStyle(el);
+	if (display === 'inline') return 'link';
+	if (image || backgroundImage !== 'none') return 'game';
+	if (icon) return 'action';
+	return backgroundColor.endsWith(', 0)') ? 'row' : 'tag';
+}
+
+function menus(bar) {
+	for (const el of bar.querySelectorAll('a:not([data-tahoe-menu]), button:not([data-tahoe-menu])')) {
+		if (el.closest('form') || (el.closest('[role="navigation"]') && !el.closest('[id^="searchSuggestions"]'))) continue;
+		const kind = menuItem(el);
+		if (!kind) continue;
+		el.dataset.tahoeMenu = kind;
+		if (kind === 'row') el.parentElement.dataset.tahoeMenu = 'list';
+	}
 }
 
 const seen = new WeakSet();
 
 function buttons(doc) {
 	for (const el of doc.querySelectorAll('button, a[class], [role="button"], input[type="submit"]')) {
-		if (seen.has(el) || LEGACY.test(el.className) || el.closest('form[role="search"]')) continue;
+		if (seen.has(el) || el.dataset.tahoeMenu || LEGACY.test(el.className) || el.closest('form[role="search"]')) continue;
 		const { width, height } = el.getBoundingClientRect();
 		if (!width) continue; /* hidden for now */
 		seen.add(el);
@@ -90,12 +119,17 @@ function cards(doc) {
 export function markParts(doc) {
 	const mark = () => {
 		toolbar(doc);
+		doc.querySelectorAll('[data-tahoe-toolbar]').forEach(menus);
 		buttons(doc);
 		cards(doc);
 	};
 	/* Pages load in bursts; one pass per burst is enough. */
 	let timer = 0;
 	const queue = () => { timer ||= setTimeout(() => { timer = 0; mark(); }, 120); };
-	new MutationObserver(queue).observe(doc.body, { childList: true, subtree: true });
+	new MutationObserver((records) => {
+		/* Menus are built as they open: mark them before they are first drawn. */
+		new Set(records.map(({ target }) => target.closest?.('[data-tahoe-toolbar]'))).forEach((bar) => bar && menus(bar));
+		queue();
+	}).observe(doc.body, { childList: true, subtree: true });
 	queue();
 }

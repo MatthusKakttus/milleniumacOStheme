@@ -44,6 +44,7 @@ function menus(bar) {
 		if (!kind) continue;
 		el.dataset.tahoeMenu = kind;
 		if (kind === 'row') el.parentElement.dataset.tahoeMenu = 'list';
+		if (kind === 'symbol') for (const box of [el.parentElement, el.parentElement.parentElement]) box.dataset.tahoeTiles = '';
 	}
 }
 

@@ -13,7 +13,7 @@ input.Focusable:has(+ div > button[aria-expanded]) {
 	font-size: 13px;
 	font-style: normal !important;
 }
-input.Focusable:has(+ div > button[aria-expanded])::placeholder { color: var(--label-2); font-style: normal; }
+input.Focusable::placeholder { color: var(--label-2); font-style: normal; }
 input.Focusable:has(+ div > button[aria-expanded]):focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mac-accent) 45%, transparent); }
 
 input.Focusable + div:has(> button[aria-expanded]) { gap: 8px !important; }

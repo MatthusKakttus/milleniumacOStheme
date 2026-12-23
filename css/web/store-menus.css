@@ -139,7 +139,8 @@
 	font-weight: 600 !important;
 }
 
-div:has(> [data-tahoe-menu="symbol"]), div:has(> div > [data-tahoe-menu="symbol"]) { gap: 8px !important; }
+/* Around them; as div:has(…) this took seconds each time a menu opened */
+[data-tahoe-tiles] { gap: 8px !important; }
 [data-tahoe-menu="symbol"] { background: var(--fill) !important; color: var(--label) !important; }
 [data-tahoe-menu="symbol"] > span { transform: none !important; font-size: 13px !important; font-weight: 600 !important; }
 [data-tahoe-menu="symbol"] > :first-child { box-sizing: border-box; padding: 6px; color: var(--mac-accent); }

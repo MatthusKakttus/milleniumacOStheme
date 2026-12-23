@@ -181,6 +181,8 @@ html body input.DialogInput {
 
 html body .DialogInput.DialogTextInputBase:focus,
 html body input.DialogInput:focus {
+	background-color: var(--fill);
+	box-shadow: inset 0 0 0 0.5px var(--separator);
 	outline: 3px solid color-mix(in srgb, var(--mac-accent) 45%, transparent);
 	outline-offset: -1px;
 }
@@ -379,9 +381,16 @@ html .ModalPosition_Content .ModalDialog {
 	background: var(--window-2);
 }
 
+/* This box draws the shadow, so it needs the same corners. */
+html .ModalPosition_Content.ModalPosition_Content { border-radius: 20px; }
+html .ModalPosition_Dismiss .closeButton { border-radius: 50%; }
+html .ModalPosition_Dismiss .closeButton:hover { background: var(--fill-hover); }
+html .DialogInput_ClearAction line { stroke: var(--label-2); }
+
 html .ModalPosition_TopBar { display: none; }
 
 /* A dialog in its own window: macOS rounds the corners, and the content starts below the traffic lights. */
+html.ModalDialogPopup .PopupFullWindow > .ModalPosition > .ModalPosition_Content.ModalPosition_Content.ModalPosition_Content,
 html.ModalDialogPopup .PopupFullWindow > .ModalPosition > .ModalPosition_Content > .DialogContent { border-radius: 0; }
 html.ModalDialogPopup .PopupFullWindow > .title-area.OSX ~ .ModalPosition > .ModalPosition_Content > .DialogContent { padding-top: var(--toolbar-h); }
 html.ModalDialogPopup .title-area.OSX { align-items: flex-start; }

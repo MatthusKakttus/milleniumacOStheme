@@ -252,15 +252,30 @@ div[role="combobox"][aria-haspopup="listbox"] > :last-child > svg { visibility: 
 }
 
 /* Tooltips, and the card that opens over a game under the pointer: always solid, as they cover text. */
-:is(.store_tooltip, .jstooltip, .community_tooltip, .tooltip), [popover="manual"]:not([role]) > div:only-child > div:only-child {
+/* Steam also gives the class "tooltip" to things that only have one, so it isn't here. */
+:is(.store_tooltip, .jstooltip, .community_tooltip), [popover="manual"]:not([role]) > div:only-child > div:only-child {
 	border: 0 !important;
 	border-radius: 8px !important;
 	background: var(--popover-background) !important;
 	box-shadow: var(--popover-shadow) !important;
 	color: var(--label) !important;
 }
-:is(.store_tooltip, .jstooltip, .community_tooltip, .tooltip) { padding: 6px 10px !important; }
+:is(.store_tooltip, .jstooltip, .community_tooltip) { padding: 6px 10px !important; }
 [data-key="hover div"] > [popover="manual"] > div:only-child > div:only-child { border-radius: 12px !important; }
+/* Steam's blur fills the rounded corners, and nothing shows through a solid card. */
+[data-key="hover div"] > [popover="manual"] > div > div > div > div { backdrop-filter: none !important; }
+
+/* A person's card, over an avatar or a name: their own dark artwork, so always light on dark */
+.miniprofile_hover { border: 0 !important; border-radius: 12px !important; overflow: hidden; background: #242427 !important; box-shadow: var(--popover-shadow) !important; }
+.miniprofile_hover :is(.miniprofile_hover_inner, .shadow_content) { margin: 0 !important; background: none !important; box-shadow: none !important; }
+/* Isolated, so that its animated artwork stays above this background */
+.miniprofile_container { isolation: isolate; color-scheme: dark; border-radius: 12px; overflow: hidden; background: #242427; color: #fff !important; }
+.miniprofile_container :is(.persona, .friend_status_online, .friend_status_offline, .name, .xp, .description, .playtimecontent, .timeplayed, .friendPlayerLevelNum, .game_state, .rich_presence, .miniprofile_game_name) { color: #fff !important; }
+.miniprofile_container :is(.friend_status_offline, .friend_status_online, .xp) { opacity: 0.8; }
+.miniprofile_container .player_content { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.miniprofile_container .miniprofile_detailssection { background: rgba(20, 20, 22, 0.62) !important; }
+.miniprofile_container .miniprofile_playtimesection { background: rgba(20, 20, 22, 0.8) !important; }
+.miniprofile_container .gamelogo { border-radius: 6px; }
 [data-key="hover div"] > [popover] [data-tahoe-card=""] { border-radius: 12px !important; box-shadow: var(--popover-shadow) !important; overflow: hidden; }
 [data-key="hover div"] > [popover] :has(> .WishlistButtonText) { border-radius: 999px !important; background: rgba(0, 0, 0, 0.45) !important; box-shadow: none !important; color: #fff !important; }
 

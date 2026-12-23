@@ -113,6 +113,8 @@ function reviews(doc) {
 	if (title) title.dataset.tahoeReview = 'title';
 	const filters = root.querySelector('button.DialogButton')?.parentElement.parentElement;
 	if (filters?.offsetHeight < 60) filters.dataset.tahoeReview = 'filters';
+	const graph = filters?.previousElementSibling;
+	if (graph?.querySelector('polygon')) graph.dataset.tahoeReview = 'graph';
 	/* The verdict, and the totals beside it */
 	const verdict = title?.nextElementSibling?.children;
 	if (verdict?.length === 4) for (const el of [verdict[1], ...verdict[2].children]) el.dataset.tahoeReview = 'total';

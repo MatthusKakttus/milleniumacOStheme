@@ -95,6 +95,7 @@ body:is(.checkout, .checkout_microtxn) :is(.checkout_error, .cart_error_details)
 body:is(.checkout, .checkout_microtxn) .payment_method_notes_bubble { padding: 8px 14px !important; border-radius: 10px !important; background: var(--fill) !important; }
 body:is(.checkout, .checkout_microtxn) .payment_method_notes_bubble::after { display: none; }
 body:is(.checkout, .checkout_microtxn) .tooltip_q_ctn { background: var(--fill-hover) !important; }
+body:is(.checkout, .checkout_microtxn) .tooltip { border-radius: 8px !important; background: var(--popover-background) !important; box-shadow: var(--popover-shadow) !important; color: var(--label) !important; }
 
 /* Points earned with the purchase */
 body:is(.checkout, .checkout_microtxn) .checkout_steam_rewards_banner {

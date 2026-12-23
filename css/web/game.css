@@ -269,14 +269,25 @@
 }
 [data-tahoe-review="wide"] { padding: 14px 16px !important; }
 [data-tahoe-review="narrow"] { padding: 10px 12px 12px !important; }
-[data-tahoe-review] [data-tahoe-card="none"] { padding: 8px 10px !important; background: var(--fill) !important; box-shadow: none !important; border-radius: 8px !important; }
+:is([data-tahoe-review="wide"], [data-tahoe-review="narrow"]) [data-tahoe-card="none"] { padding: 8px 10px !important; background: var(--fill) !important; box-shadow: none !important; border-radius: 8px !important; }
 [data-tahoe-review="head"] > div { border-radius: 8px; overflow: hidden; }
 [data-tahoe-review="avatar"] > div { border-radius: 8px; overflow: hidden; }
 [data-tahoe-review="filters"] { border-radius: 10px; }
 [data-tahoe-review="filters"] > .Panel { padding: 0 !important; background: none !important; }
-[data-tahoe-review="filters"] > .Panel > button:not(.DialogButton) { padding: 10px 12px !important; border-radius: 10px; }
-[data-tahoe-review="filters"] > .Panel:hover > button:not(.DialogButton) { background: var(--fill-hover) !important; color: var(--label) !important; }
+[data-tahoe-review="filters"] > .Panel > button:not(.DialogButton) { padding: 10px 12px !important; border-radius: 10px; color: var(--label) !important; }
+[data-tahoe-review="filters"] > .Panel:hover > button:not(.DialogButton), [data-tahoe-review="filters"] > .Panel > button[aria-expanded="true"] { background: var(--fill-hover) !important; }
 [data-tahoe-review="filters"] > .Panel > .Panel { --popover-background: light-dark(#f8f8fa, #2c2c30) !important; color: var(--label-2) !important; border-radius: 12px !important; background: var(--popover-background) !important; box-shadow: var(--popover-shadow) !important; }
+[data-tahoe-review="filters"] > .Panel > .Panel div { border-color: var(--separator) !important; }
+[data-tahoe-review="filters"] > .Panel > .Panel :is(a, button).Focusable { padding: 3px 12px !important; border: 0 !important; border-radius: 999px !important; background: var(--fill) !important; color: var(--label) !important; font-weight: 500; }
+[data-tahoe-review="filters"] > .Panel > .Panel :is(a, button).Focusable:hover { background: var(--fill-hover) !important; }
+
+/* The wedge that joins the graph of all reviews to the recent ones */
+[data-tahoe-review="graph"] polygon { fill: light-dark(#ececef, #38383b) !important; }
+
+/* "Was this review helpful?" */
+[data-tahoe-review] hr ~ .Panel .DialogButton { height: 26px !important; padding: 0 10px 0 7px !important; background: none !important; box-shadow: none !important; }
+[data-tahoe-review] hr ~ .Panel .DialogButton:hover { background: var(--fill-hover) !important; }
+
 #app_reviews_hash [data-tahoe-review="total"] { border-radius: 10px !important; background: var(--web-card) !important; box-shadow: var(--web-hairline) !important; }
 .review_ctn, [data-tahoe-review="title"], [data-tahoe-review="filters"] ~ div { border-color: var(--separator) !important; }
 [data-tahoe-review="title"] h2 { color: var(--label) !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.015em; }

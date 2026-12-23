@@ -1,1 +1,63 @@
 /* Community pages. Imported by webkit.css, which defines the --web-* variables. */
+
+/* ---------- Cards ---------- */
+
+:is(
+	.apphub_Card, .rightbox, .panel, .es_highlighted, .badge_row, .profile_xp_block, .blotter_block, .blotter_status_entry, .friend_block_v2,
+	.games_list_tabs, #inventory_logos, .inventory_page_right, .group_block, .invite_block, .achieveRow, .workshopItem, .guide_ctn, .subSection,
+	.commentthread_comment, .forum_op, .forum_topic, .group_summary, .group_content_rightcol .content, .gameListRow, .tradeoffer, .market_content_block,
+	.workshopItemCollection, .detailBox, .workshopItemPreviewArea, .panel, .friendPlayerLevel_block, .alertbox, .responsive_tab_ctn, .curator_block
+) {
+	border: 0 !important;
+	border-radius: 10px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+}
+
+/* ---------- Bare backgrounds ---------- */
+
+:is(
+	.profile_small_header_bg, .profile_small_header_texture, .friends_header_bg, .badge_row_inner, .badge_row_overlay, .badge_title_rule, .badge_progress_tasks,
+	.blotter_group_announcement_header, .blotter_comment_thread, .blotter_day_header, .blotter_status_entry .commentthread_entry, .alertbox_header,
+	.commentthread_entry, .forum_topics_container, .forum_paging, .forum_topic_overlay, .apphub_HomeHeaderContent, .apphub_HeaderTop, .bodyBG, .bg_corner, .playerAvatar, .playerAvatar img,
+	.apphub_Card .gradient, .UserReviewCardContent_Footer .gradient, .rightbox .top, .rightbox_footer, .sharedFilesNav, .breadcrumbs, .workshopBrowseItems, .group_header_bg, .groupheader
+) { background: none !important; }
+:is(.blotter_block, .blotter_status_entry) { overflow: hidden; }
+:is(.blotter_day, .badges_sheet) { background: none !important; border: 0 !important; }
+
+/* Artwork a player chose for their profile stays, with the dark palette over it. */
+:is(.profile_page:has(> .has_profile_background), .has_profile_background, .profile_animated_background) { color-scheme: dark; color: var(--label); }
+.profile_content.has_profile_background { background-color: transparent !important; }
+
+/* ---------- Lists ---------- */
+
+.friend_block_v2:hover, .forum_topic:hover, .apphub_Card:hover { background: light-dark(#ececf0, #343438) !important; }
+.forum_topic { margin-bottom: 4px; }
+
+/* A selected row is filled with the accent colour, as in a sidebar. */
+:is(.games_list_tab, .rightbox_list_option) { border: 0 !important; border-radius: 7px; background: none !important; }
+:is(.games_list_tab, .rightbox_list_option, .friends_nav a.icon_item):hover { background: var(--fill) !important; }
+:is(.games_list_tab.active, .rightbox_list_option.selected) { background: var(--mac-accent) !important; }
+:is(.games_list_tab.active, .rightbox_list_option.selected) :is(span, a, div) { color: #fff !important; }
+.friends_nav a.icon_item { border-radius: 7px; }
+.friends_nav a.icon_item.active { background: var(--fill-hover) !important; }
+.games_list_tab_separator { display: none; }
+.games_list_tabs { padding: 6px !important; }
+
+/* ---------- Tabs ---------- */
+
+.apphub_sectionTab { border-radius: 7px; padding: 5px 10px !important; }
+.apphub_sectionTab span { border: 0 !important; }
+.apphub_sectionTab:hover { background: var(--fill) !important; }
+.apphub_sectionTab.active { background: var(--fill-hover) !important; }
+.apphub_sectionTab.active :is(span, div) { border: 0 !important; color: var(--label) !important; background: none !important; }
+
+/* ---------- Details ---------- */
+
+.xp_progress, .achieveBar, .progress_bar_background { border: 0 !important; border-radius: 999px !important; background: var(--fill-hover) !important; overflow: hidden; }
+:is(.xp_progress_bar, .badge_progress_bar, .achieveBarProgress, .progress_bar) { border-radius: 999px; background: var(--mac-accent) !important; }
+.alertbox_header { color: var(--label) !important; }
+[data-tahoe-scheme="light"] :is(.friends_nav a.icon_item, .badge_empty_circle) { --web-icon: brightness(0) opacity(0.55); }
+[data-tahoe-scheme="light"] :is(.apphub_CardCommentCount img, .commentthread_comment_actions img, .friends_nav a.icon_item::before, #inventory_applogo img, .btn_details_arrow, .forum_topic_icon) {
+	filter: brightness(0) opacity(0.6);
+}

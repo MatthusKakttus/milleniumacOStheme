@@ -27,7 +27,10 @@ function buttons(doc) {
 		if (!width) continue; /* hidden for now */
 		seen.add(el);
 		if (height < 18 || height > 48 || width > 420 || !el.textContent.trim() || el.querySelector('img')) continue;
-		const { backgroundColor, backgroundImage, borderTopWidth } = getComputedStyle(el);
+		/* Some buttons paint a label that fills them instead. */
+		const label = el.firstElementChild;
+		const painted = label && label.offsetWidth > width * 0.85 && !/, 0\)$/.test(getComputedStyle(label).backgroundColor + getComputedStyle(label).backgroundImage.replace('none', ', 0)')) ? label : el;
+		const { backgroundColor, backgroundImage, borderTopWidth } = getComputedStyle(painted);
 		const [red, green, blue, alpha = 1] = (backgroundImage.match(/rgba?\([^()]*\)/)?.[0] ?? backgroundColor).match(/[\d.]+/g).map(Number);
 		if (alpha > 0.6 && Math.max(green, blue) - Math.min(red, green, blue) > 80 && red < 160) el.dataset.tahoeButton = 'prominent';
 		else if (alpha > 0 || borderTopWidth !== '0px') el.dataset.tahoeButton = '';

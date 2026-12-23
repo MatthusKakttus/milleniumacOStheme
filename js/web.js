@@ -5,6 +5,5 @@ const root = document.documentElement;
 
 if (!root.hasAttribute('data-tahoe')) {
 	root.setAttribute('data-tahoe', '');
-	startWebRecolor(document);
-	markParts(document);
+	startWebRecolor(document).then(() => markParts(document));
 }

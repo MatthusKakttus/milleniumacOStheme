@@ -1,23 +1,91 @@
-/* Marks parts of the newer pages, which only have generated class names, for css/webkit.css. */
+/*
+ * Marks parts of the newer pages, which only have generated class names, for css/webkit.css.
+ * Everything is judged by how it renders, so nothing here depends on Valve's names.
+ */
+const LEGACY = /\bbtn(v6)?_/;
+
+function toolbar(doc) {
+	const search = doc.querySelector('form[role="search"]:not([data-tahoe-search])');
+	if (!search) return;
+	search.dataset.tahoeSearch = '';
+	/* The store's toolbar: the widest ancestor that is still a bar. */
+	let bar = search;
+	for (let el = search; el && el !== doc.body; el = el.parentElement) {
+		const { width, height } = el.getBoundingClientRect();
+		if (height > 90) break;
+		if (height > 0 && width >= bar.getBoundingClientRect().width) bar = el;
+	}
+	bar.dataset.tahoeToolbar = '';
+}
+
+const seen = new WeakSet();
+
+function buttons(doc) {
+	for (const el of doc.querySelectorAll('button, a[class], [role="button"], input[type="submit"]')) {
+		if (seen.has(el) || LEGACY.test(el.className) || el.closest('form[role="search"]')) continue;
+		const { width, height } = el.getBoundingClientRect();
+		if (!width) continue; /* hidden for now */
+		seen.add(el);
+		if (height < 18 || height > 48 || width > 420 || !el.textContent.trim() || el.querySelector('img')) continue;
+		const { backgroundColor, backgroundImage, borderTopWidth } = getComputedStyle(el);
+		const [red, green, blue, alpha = 1] = (backgroundImage.match(/rgba?\([^()]*\)/)?.[0] ?? backgroundColor).match(/[\d.]+/g).map(Number);
+		if (alpha > 0.6 && Math.max(green, blue) - Math.min(red, green, blue) > 80 && red < 160) el.dataset.tahoeButton = 'prominent';
+		else if (alpha > 0 || borderTopWidth !== '0px') el.dataset.tahoeButton = '';
+	}
+}
+
+const checked = new WeakSet();
+
+/* Grey or translucent, which is what every panel becomes after recolouring. */
+function isPanel({ backgroundColor, backgroundImage }) {
+	if (backgroundImage !== 'none' && !/^linear-gradient\([^;]*\)$/.test(backgroundImage)) return false;
+	const source = backgroundImage === 'none' ? backgroundColor : backgroundImage;
+	const colours = source.match(/rgba?\([^()]*\)/g) ?? [];
+	return colours.length > 0 && colours.every((colour) => {
+		const [r, g, b, a = 1] = colour.match(/[\d.]+/g).map(Number);
+		return Math.max(r, g, b) - Math.min(r, g, b) < 14 && (a === 1 || a < 0.7);
+	}) && colours.some((colour) => !/, 0\)$/.test(colour));
+}
+
+/* Text over artwork keeps the dark palette. Layers of artwork sit behind their siblings. */
+function artwork(el) {
+	const owner = getComputedStyle(el).position === 'absolute' && !el.textContent.trim() ? el.parentElement : el;
+	const { width, height } = owner.getBoundingClientRect();
+	if (width < 1400 && height < 600 && owner.textContent.trim()) owner.dataset.tahoeArtwork = '';
+}
+
+/* The outermost panel becomes a card, the ones inside it and full-width bands lose their background. */
+function cards(doc) {
+	/* Generated class names end in a dash. */
+	for (const el of doc.body.querySelectorAll('[class$="-"], [class*="- "]')) {
+		if (checked.has(el) || el.dataset.tahoeButton !== undefined) continue;
+		const { width, height } = el.getBoundingClientRect();
+		if (!width || !height) continue;
+		checked.add(el);
+		if (width < 160 || height < 44) continue;
+		if (/^url\(/.test(getComputedStyle(el).backgroundImage)) {
+			const clip = doc.documentElement.clientWidth;
+			if (width >= clip * 0.95 && height > 600) el.dataset.tahoeCard = 'none'; /* the page's own artwork */
+			else artwork(el);
+			continue;
+		}
+		if (el.closest('[data-tahoe-toolbar], button, [role="dialog"], [role="menu"]')) continue;
+		const style = getComputedStyle(el);
+		if (style.position === 'fixed' || style.position === 'absolute' || !isPanel(style)) continue;
+		if (width > 1400 || width >= doc.documentElement.clientWidth * 0.95) el.dataset.tahoeCard = 'none';
+		else el.dataset.tahoeCard = el.parentElement.closest('[data-tahoe-card=""]') ? 'none' : '';
+	}
+}
+
 export function markParts(doc) {
 	const mark = () => {
-		const search = doc.querySelector('form[role="search"]:not([data-tahoe-search])');
-		if (!search) return;
-		search.dataset.tahoeSearch = '';
-		/* The store's toolbar: the widest ancestor that is still a bar. */
-		let bar = search;
-		for (let el = search; el && el !== doc.body; el = el.parentElement) {
-			const { width, height } = el.getBoundingClientRect();
-			if (height > 90) break;
-			if (height > 0 && width >= bar.getBoundingClientRect().width) bar = el;
-		}
-		bar.dataset.tahoeToolbar = '';
+		toolbar(doc);
+		buttons(doc);
+		cards(doc);
 	};
-	let queued = false;
-	new MutationObserver(() => {
-		if (queued) return;
-		queued = true;
-		requestAnimationFrame(() => { queued = false; mark(); });
-	}).observe(doc.body, { childList: true, subtree: true });
-	mark();
+	/* Pages load in bursts; one pass per burst is enough. */
+	let timer = 0;
+	const queue = () => { timer ||= setTimeout(() => { timer = 0; mark(); }, 120); };
+	new MutationObserver(queue).observe(doc.body, { childList: true, subtree: true });
+	queue();
 }

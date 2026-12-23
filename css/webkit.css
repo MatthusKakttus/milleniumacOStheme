@@ -10,6 +10,8 @@
  * data-tahoe-* marks from js/web-marks.js.
  */
 @import url("tokens.css");
+@import url("web/store.css");
+@import url("web/community.css");
 
 :root {
 	--web-radius: 6px;
@@ -128,6 +130,12 @@ form[role="search"] button[type="submit"] { border-radius: 999px; background: no
 /* Newer pages: only elements that use the variable for their own corners change */
 :is(button, a) { --control-radius: 999px; }
 button.DialogButton { border-radius: 999px !important; }
+/* Marked by js/web-marks.js: anything that renders as a button. */
+[data-tahoe-button] { border-radius: 999px !important; box-shadow: none !important; }
+[data-tahoe-button="prominent"] { background: var(--mac-accent) !important; color: #fff !important; }
+[data-tahoe-button="prominent"]:hover { background: color-mix(in srgb, var(--mac-accent) 88%, light-dark(#000, #fff)) !important; }
+[data-tahoe-button="prominent"] :is(span, div) { color: inherit !important; }
+
 [data-accent-color] { --color-accent-contrast: #fff; }
 [data-accent-color="dull"] { --color-accent-contrast: var(--label); }
 
@@ -148,24 +156,27 @@ input.discussionSearchText { top: 4px !important; color: var(--label) !important
 
 /* ---------- Grouped content ---------- */
 
-:is(
-	.game_area_purchase_game, .game_area_already_owned, .review_box, .block_content_inner, .block.responsive_apppage_details_right,
-	.game_area_details_specs_ctn, .glance_ctn, .rightbox, .apphub_Card, .search_result_row, .tab_item, .commentthread_comment, .panel,
-	.newmodal_content, .popup_block_new, .user_reviews_filter_bar, .es_highlighted
-) {
+:is(.newmodal_content, .popup_block_new, .popup_menu, .newmodal) {
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: var(--glass-menu) !important;
+	box-shadow: var(--web-hairline), 0 12px 40px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5)) !important;
+}
+.newmodal_content_border, .newmodal_header { background: none !important; }
+
+/* Marked by js/web-marks.js on pages with generated class names. */
+[data-tahoe-card=""] {
 	border: 0 !important;
 	border-radius: 10px !important;
 	background: var(--web-card) !important;
 	box-shadow: var(--web-hairline) !important;
 }
-
-:is(.store_capsule, .small_cap, .sale_capsule, .hero_capsule, .home_marketing_message, .highlight_player_item, .carousel_container .capsule, .home_seasonal_banner, .game_header_image_full) {
-	border-radius: 10px !important;
-	overflow: hidden;
-}
+[data-tahoe-artwork] { color-scheme: dark; border-radius: 10px; overflow: hidden; color: var(--label); }
+[data-tahoe-card="none"] { border-color: var(--separator) !important; background: none !important; box-shadow: none !important; }
 
 /* ---------- Prices ---------- */
 
+.discount_block { background: var(--web-card) !important; }
 .discount_prices { background: none !important; }
 :is(.discount_pct, .bundle_base_discount) {
 	border-radius: 6px;
@@ -179,4 +190,7 @@ input.discussionSearchText { top: 4px !important; color: var(--label) !important
 /* ---------- Icons ---------- */
 
 /* White images, drawn for a dark page. */
-[data-tahoe-scheme="light"] :is(.platform_img, .search_platforms > span, .btn_medium .ico16, .ico16, .queue_menu_arrow img) { filter: invert(1) opacity(0.6); }
+[data-tahoe-scheme="light"] :is(
+	.platform_img, .search_platforms > span, .btn_medium .ico16, .ico16, .queue_menu_arrow img, .tab_filter_control_checkbox, .tab_filter_control_not,
+	.carousel_container .arrow, .expander, .game_area_details_specs_ctn .icon img, .ds_options div, .store_nav_icon, .btnv6_blue_hoverfade img
+) { filter: invert(1) opacity(0.6); }

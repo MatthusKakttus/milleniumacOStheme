@@ -1,0 +1,97 @@
+/* Store pages. Imported by webkit.css, which defines the --web-* variables. */
+
+/* ---------- Cards ---------- */
+
+:is(
+	.game_area_purchase_game, .game_area_already_owned, .game_area_play_stats, .review_box, .block_content_inner, .block.responsive_apppage_details_right,
+	.game_area_details_specs_ctn, .glance_ctn, .search_result_row, .tab_item, .store_capsule, .small_cap, .sale_capsule, .hero_capsule,
+	.user_reviews_filter_menu, .user_reviews_summary_bar .summary_section, .recommendation_highlight, .deck_verified_ctn, .bundle_contents_preview_item,
+	.home_specials_ctn .specials_target, .details_block_container, .responsive_block_dlc, .game_area_dlc_row, .responsive_apppage_reviewblock
+) {
+	border: 0 !important;
+	border-radius: 10px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+}
+
+/* A card inside a card is only spacing. */
+:is(.responsive_apppage_details_right, .block_content_inner, .game_area_play_stats, .game_area_purchase_game) :is(
+	.block_content_inner, .game_area_details_specs_ctn, .details_block, .responsive_apppage_details_right, .glance_ctn, .review_box
+) { background: none !important; box-shadow: none !important; }
+
+:is(.store_capsule, .small_cap, .sale_capsule, .hero_capsule, .home_marketing_message, .highlight_player_item, .carousel_container .capsule, .home_seasonal_banner, .game_header_image_full, .search_result_row, .tab_item) {
+	border-radius: 10px !important;
+	overflow: hidden;
+}
+
+/* ---------- Bare backgrounds ---------- */
+
+:is(
+	#game_highlights, .queue_ctn, .queue_and_playtime, .vote_header, .review_box .header, .leftcol .hours, .user_reviews_header, #footer, .footer,
+	.game_purchase_action_bg, .game_area_purchase_platform, .searchbar, .search_pagination, .block .underlined_links, .title_bar, .rightcol .block_header,
+	.block_title, .tab_filter_control_row, .tab_filter_control_row.checked, .tab_filter_control_row.checked .tab_filter_control, .search_results_filtered_warning,
+	.reviewer_specs, .game_background_lighten, .hero_data, .deep_dive_key_tags, .avatar_block .avatar
+) { background: none !important; }
+.game_page_background_ctn { display: none !important; }
+
+/* ---------- Headings ---------- */
+
+.apphub_AppName { font-size: 28px !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+:is(.game_area_description h2, .block > h2, .home_page_content h2, .block_header, .review_ctn h2, .user_reviews_header, .sys_req h2, .steam_curators_block h2, .game_page_autocollapse h2) {
+	border: 0 !important;
+	background: none !important;
+	color: var(--label) !important;
+	font-size: 17px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+}
+:is(.gradient, .game_area_description h2, .block_title)::after { background: none !important; }
+
+/* ---------- Game page ---------- */
+
+/* The feature and link lists are rows, not a column of tinted buttons. */
+a.game_area_details_specs_ctn { border-radius: 0 !important; }
+.game_area_details_specs_ctn :is(.icon, .label) { background: none !important; color: var(--label) !important; }
+.game_area_details_specs_ctn + .game_area_details_specs_ctn, a.linkbar + a.linkbar { box-shadow: 0 -0.5px 0 var(--separator) !important; }
+a.linkbar { background: none !important; color: var(--mac-accent) !important; }
+a.linkbar:hover, a.game_area_details_specs_ctn:hover { background: var(--fill) !important; }
+
+.game_area_purchase_game { padding: 16px !important; }
+.game_area_already_owned { padding: 8px 14px !important; }
+.game_area_already_owned :is(.already_in_library, .ds_owned_flag) { color: var(--web-green) !important; }
+:is(.ds_flag, .package_contents_bg, .game_area_bundle_discount_banner, .complete_your_collection) { border-radius: 6px; }
+
+.sysreq_tab { border-radius: 7px; }
+.sysreq_tab.active { background: var(--mac-accent) !important; color: #fff !important; }
+.sysreq_tab:not(.active) { background: var(--fill) !important; color: var(--label) !important; }
+
+.highlight_ctn, .highlight_player_area { border-radius: 10px; overflow: hidden; }
+.review_box { margin-bottom: 12px; padding: 6px; }
+
+/* ---------- Search ---------- */
+
+.search_result_row { margin-bottom: 6px !important; }
+.search_result_row:hover, .tab_item:hover { background: light-dark(#ececf0, #343438) !important; }
+.searchbar { box-shadow: none !important; }
+#termsnr, #term { background: var(--fill) !important; }
+.tab_filter_control_row:hover { border-radius: 6px; background: var(--fill) !important; }
+.search_results_filtered_warning { color: var(--label-2) !important; }
+
+/* ---------- Home ---------- */
+
+:is(
+	.ctn_background, .home_discount_games_ctn, .home_tab_bg_ctn, .home_tabs_content, .home_deck_section, .tab_preview_container, .tab_preview_details,
+	.sale_capsule_carousel, .home_cluster_ctn, .home_rightcol, .home_topsellers_games, .marketingmessage_area, .home_btn_bg, .creator_capsule_ctn
+) { background: none !important; }
+.tab_row_item {
+	margin-bottom: 6px !important;
+	border-radius: 10px !important;
+	overflow: hidden;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+}
+.tab_row_item.focus { background: light-dark(#e6e6eb, #3a3a3e) !important; }
+.tab_preview.focus { border-radius: 10px; background: var(--web-card) !important; box-shadow: var(--web-hairline); }
+
+.home_page_body_ctn .arrow { background: none !important; }
+:is(.hero_tag, .deep_dive_tag, .app_tag) { border-radius: 999px !important; background: var(--fill) !important; color: var(--label) !important; box-shadow: none !important; }

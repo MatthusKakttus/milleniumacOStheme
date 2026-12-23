@@ -6,13 +6,24 @@
 import { COLOR, accent, background, describe, foreground, grey, ink, isBlue, pair, parse, round } from './recolor.js';
 
 const NAMED = { white: 'rgb(255, 255, 255)', black: 'rgb(0, 0, 0)' };
+const KEYWORDS = /^(inherit|initial|unset|revert|none|auto|transparent|currentcolor)$/i;
+const ruler = document.createElement('canvas').getContext('2d');
+
+/* Any other colour name, when it is the whole value. */
+function named(value) {
+	if (!/^[a-z]+$/i.test(value) || KEYWORDS.test(value) || !CSS.supports('color', value)) return value;
+	ruler.fillStyle = value;
+	return ruler.fillStyle;
+}
+
 
 function webBackground(rgba) {
 	const [r, g, b, a] = rgba;
 	const c = describe(rgba);
 	/* Panels are often translucent black. White keeps them legible over the page and over artwork. */
 	if (c.level < 14 && a >= 0.3) return pair(`rgba(255, 255, 255, ${round(Math.min(1, a * 1.1))})`, a < 0.95 ? ink(a * 0.5) : '#1a1a1c');
-	if (isBlue(c) && c.chroma > 48 && c.chroma < 110) return pair(accent(a * 0.12), accent(a * 0.2));
+	/* Valve's lighter navy fills whole bands of a page; the accent colour is for controls. */
+	if (isBlue(c) && c.chroma > 48 && (c.chroma < 110 || a < 0.35)) return pair(`rgba(120, 120, 128, ${round(a * 0.12)})`, `rgba(120, 120, 128, ${round(a * 0.24)})`);
 	/* Discounts and "in library" notices: a green tint, with the green text from webForeground. */
 	if (isGreen(c) && c.chroma > 48) return pair(`rgba(52, 199, 89, ${round(a * 0.18)})`, `rgba(48, 209, 88, ${round(a * 0.22)})`);
 	if (c.chroma <= 48 && a < 0.6 && c.level > 170) return pair(ink(Math.min(0.07, a * 0.3)), grey(255, Math.min(0.12, a * 0.5)));
@@ -24,6 +35,17 @@ function webForeground(rgba) {
 	const c = describe(rgba);
 	if (isGreen(c) && c.chroma > 60) return pair('#1f8a3b', '#30d158');
 	return foreground(rgba);
+}
+
+/* A variable's name usually says what it paints. Otherwise light means text, as in Valve's palette. */
+function webVariable(property) {
+	if (/background|bg|panel|gradient|surface|fill/i.test(property)) return webBackground;
+	if (/text|title|label|link/i.test(property)) return webForeground;
+	return webUnknown;
+}
+
+function webUnknown(rgba) {
+	return describe(rgba).level > 100 ? webForeground(rgba) : webBackground(rgba);
 }
 
 /*
@@ -50,11 +72,28 @@ function scaleStep(property, value) {
 const isGreen = ({ hue }) => hue >= 65 && hue <= 150;
 const colours = (text) => (text.match(COLOR) ?? []).map(parse).filter(Boolean);
 
+/* Splits a list at its top-level commas. */
+function layers(value) {
+	const parts = [''];
+	let depth = 0;
+	for (const char of value) {
+		if (char === '(') depth++;
+		if (char === ')') depth--;
+		if (char === ',' && !depth) parts.push('');
+		else parts[parts.length - 1] += char;
+	}
+	return parts.map((part) => part.trim());
+}
+
+/* Glows and grids behind the content are drawn with radial and conic gradients. */
+function withoutGlows(value) {
+	if (!/(radial|conic)-gradient\(/.test(value)) return value;
+	return layers(value).filter((layer) => layer.includes('url(') || !/(radial|conic)-gradient\(/.test(layer)).join(', ') || 'none';
+}
+
 /* A gradient between solid colours is a bevel: use its strongest colour. One that fades out is a scrim or a mask. */
 function flatten(value) {
-	/* Glows behind the content. */
-	if (/^radial-gradient\(/.test(value) && !value.includes('url(')) return 'none';
-	if (!/^(repeating-)?(linear|radial)-gradient\([^;]*\)$/.test(value) || /url\(|\),\s*(linear|radial)/.test(value)) return null;
+	if (!/^(repeating-)?linear-gradient\(/.test(value) || layers(value).length > 1) return null;
 	const stops = colours(value);
 	if (stops.length < 2 || value.includes('transparent') || stops.some((stop) => stop[3] < 0.15)) return null;
 	const [r, g, b, a] = stops.reduce((best, stop) => (describe(stop).chroma > describe(best).chroma ? stop : best));
@@ -65,6 +104,7 @@ function flatten(value) {
 export const web = {
 	roleOf(property, roleOf) {
 		if (property.startsWith('background')) return webBackground;
+		if (property.startsWith('--')) return webVariable(property);
 		if (roleOf(property) === foreground) return webForeground;
 	},
 
@@ -72,7 +112,7 @@ export const web = {
 		if (scaleStep(property, value)) return '';
 		if (property.startsWith('--') || value.includes('url(')) return value;
 		if (property === 'background-image' && flatten(value)) return '';
-		return value.replace(/\b(white|black)\b/g, (name) => NAMED[name]);
+		return named(value.replace(/\b(white|black)\b/g, (name) => NAMED[name]));
 	},
 
 	reshape(style, change) {
@@ -92,6 +132,20 @@ export const web = {
 			const mixed = value.replace(/rgb\(from (var\(--[\w-]+\)) r g b ?\/ ?([\d.]+)(%?)\)/g, (_, colour, alpha, percent) =>
 				`color-mix(in srgb, ${colour} ${percent ? alpha : alpha * 100}%, transparent)`);
 			if (mixed !== value) set(property, mixed);
+		}
+
+		/* Gradient lettering. */
+		if (get('background-clip') === 'text' || get('-webkit-background-clip') === 'text') {
+			set('background-image', 'none');
+			set('color', 'var(--label)');
+			set('-webkit-text-fill-color', 'var(--label)');
+		}
+
+		/* A shorthand that uses variables has no longhands to read yet. */
+		for (const property of ['background', 'background-image', ...[...style].filter((name) => name.startsWith('--'))]) {
+			const value = get(property);
+			const plain = withoutGlows(value);
+			if (plain !== value) set(property, plain);
 		}
 
 		const flat = flatten(get('background-image').replace(/\b(white|black)\b/g, (name) => NAMED[name]));

@@ -140,7 +140,7 @@ body:is(.checkout, .checkout_microtxn) :is(input[type="text"], input[type="passw
 	outline-offset: 0;
 }
 
-body:is(.checkout, .checkout_microtxn) .dselect_container :is(button.trigger, button.activetrigger) {
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dselect_container :is(button.trigger, button.activetrigger) {
 	border: 0 !important;
 	border-radius: 999px !important;
 	padding: 4px 32px 4px 13px !important;
@@ -152,15 +152,15 @@ body:is(.checkout, .checkout_microtxn) .dselect_container :is(button.trigger, bu
 	font-weight: 500 !important;
 	line-height: 20px !important;
 }
-body:is(.checkout, .checkout_microtxn) .dselect_container button:focus-visible { outline: 3px solid color-mix(in srgb, var(--mac-accent) 50%, transparent); }
-body:is(.checkout, .checkout_microtxn) .dselect_container button.trigger:hover { background: var(--fill-hover) !important; }
-body:is(.checkout, .checkout_microtxn) .dselect_container :is(button.trigger, button.activetrigger)::after {
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dselect_container button:focus-visible { outline: 3px solid color-mix(in srgb, var(--mac-accent) 50%, transparent); }
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dselect_container button.trigger:hover { background: var(--fill-hover) !important; }
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dselect_container :is(button.trigger, button.activetrigger)::after {
 	inset-inline-end: 10px !important;
 	width: 12px !important;
 	background: var(--label-2) !important;
 	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14"><path d="M3 5.2 6 2.2l3 3M3 8.8l3 3 3-3" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 12px 14px no-repeat;
 }
-body:is(.checkout, .checkout_microtxn) .dropcontainer ul {
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dropcontainer ul {
 	margin-top: 5px;
 	padding: 5px !important;
 	border: 0 !important;
@@ -168,8 +168,8 @@ body:is(.checkout, .checkout_microtxn) .dropcontainer ul {
 	background: var(--popover-background) !important;
 	box-shadow: var(--popover-shadow) !important;
 }
-body:is(.checkout, .checkout_microtxn) .dropcontainer li { background: none !important; }
-body:is(.checkout, .checkout_microtxn) .dropcontainer a {
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dropcontainer li { background: none !important; }
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dropcontainer a {
 	padding: 5px 10px !important;
 	border: 0 !important;
 	border-radius: 7px;
@@ -179,5 +179,5 @@ body:is(.checkout, .checkout_microtxn) .dropcontainer a {
 	line-height: 18px !important;
 	text-decoration: none !important;
 }
-body:is(.checkout, .checkout_microtxn) .dropcontainer a:is(:hover, .highlighted_selection) { background: var(--fill-hover) !important; }
+:is(body:is(.checkout, .checkout_microtxn), .game_area_play_stats) .dropcontainer a:is(:hover, .highlighted_selection) { background: var(--fill-hover) !important; }
 .payment_method_new_badge { border-radius: 999px !important; background: var(--mac-accent) !important; color: #fff !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }

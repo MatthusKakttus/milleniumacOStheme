@@ -11,6 +11,7 @@
  */
 @import url("tokens.css");
 @import url("web/store.css");
+@import url("web/game.css");
 @import url("web/store-menus.css");
 @import url("web/wishlist.css");
 @import url("web/community.css");
@@ -295,6 +296,9 @@ div[role="combobox"][aria-haspopup="listbox"] > :last-child > svg { visibility: 
 .discount_original_price { color: var(--label-2) !important; }
 :is(.discount_final_price, .game_purchase_price) { color: var(--label) !important; }
 
+/* On the newer cards, the discount is a label beside the price. */
+.StoreSalePriceWidgetContainer.Discounted > :first-child:not(:last-child) { height: 26px !important; margin-inline-end: 2px; border-radius: 6px; line-height: 26px !important; font-size: 17px !important; font-weight: 600; }
+
 /* A price and its button, marked by js/web-marks.js: capsules inside a capsule. */
 :is([data-tahoe-price=""], [data-tahoe-price="link"]) { border-radius: 999px !important; background: var(--fill) !important; }
 :is([data-tahoe-price=""], [data-tahoe-price="link"]) [role="link"] { background: none !important; }
@@ -329,4 +333,5 @@ div[role="combobox"][aria-haspopup="listbox"] > :last-child > svg { visibility: 
 [data-tahoe-scheme="light"] :is(
 	.platform_img, .search_platforms > span, .btn_medium .ico16, .ico16, .queue_menu_arrow img, .tab_filter_control_checkbox, .tab_filter_control_not,
 	.carousel_container .arrow, .expander, .game_area_details_specs_ctn .icon img, .store_nav_icon, .btnv6_blue_hoverfade img
-) { filter: invert(1) opacity(0.6); }
+) { filter: grayscale(1) invert(1) opacity(0.6); }
+[data-tahoe-scheme="dark"] :is(.queue_menu_arrow img, .btnv6_blue_hoverfade img, .btn_medium .ico16) { filter: grayscale(1) brightness(1.4); }

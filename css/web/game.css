@@ -1,0 +1,250 @@
+/* A game's own Store page. Imported by webkit.css, which defines the --web-* variables. */
+
+/* ---------- Header ---------- */
+
+.glance_ctn { overflow: hidden; }
+.glance_ctn .game_header_image_full { border-radius: 0 !important; }
+.glance_ctn :is(.game_description_snippet, .glance_mid_ctn) { box-sizing: border-box; padding-inline: 14px !important; }
+.glance_ctn .game_description_snippet { line-height: 1.4; }
+.highlight_ctn, .highlight_player_area { border-radius: 10px; overflow: hidden; }
+/* The strip of screenshots under the player, and its scroller */
+.gamehighlight_desktopcarousel > div > div > :last-child > :first-child > div { flex-shrink: 0; border-radius: 8px; overflow: hidden; background: none !important; }
+.gamehighlight_desktopcarousel > div > div > :last-child > :first-child > div::after { border-color: var(--mac-accent) !important; border-radius: 8px; }
+.gamehighlight_desktopcarousel > div > div > :last-child > :last-child :is(div, div > div) { border-radius: 999px !important; }
+.apphub_AppIcon img { border-radius: 7px !important; }
+
+/* ---------- Main column ---------- */
+
+.game_description_column :is(.game_area_description, .sys_req, .game_area_dlc_section) > h2 {
+	background: none !important;
+	color: var(--label) !important;
+	font-size: 20px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.015em !important;
+}
+
+/* The series: its artwork, with the name in white over a shade */
+.franchise_notice { border-radius: 10px !important; overflow: hidden; box-shadow: none !important; }
+.franchise_notice .background_image { opacity: 1 !important; }
+.franchise_notice .franchise_name { background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.1)); color: #fff !important; font-weight: 600; text-shadow: none !important; }
+.franchise_notice .franchise_highlight { box-shadow: none !important; }
+
+/* SteamDB's extension draws its own dark boxes. */
+.steamdb_prices { border: 0 !important; border-radius: 10px !important; background: var(--web-card) !important; box-shadow: var(--web-hairline) !important; color: var(--label) !important; }
+.steamdb_prices :is(a, span, div, b, i) { color: inherit !important; }
+.steamdb_prices .steamdb_prices_bottom { color: var(--label-2) !important; font-style: normal !important; }
+[data-tahoe-scheme="light"] .steamdb_prices img { filter: invert(1); }
+
+.steamdb_link, .steamdb_link span { color: var(--label-2) !important; }
+.steamdb_rating.steamdb_rating_good { color: var(--web-green) !important; }
+.steamdb_rating.steamdb_rating_average { color: var(--web-orange) !important; }
+.steamdb_rating.steamdb_rating_poor { color: var(--web-red) !important; }
+.steamdb_stats .steamdb_stats_number { color: var(--label) !important; font-weight: 600; }
+
+/* ---------- Purchase ---------- */
+
+.game_area_purchase_game { min-height: 0 !important; margin-bottom: 12px !important; padding: 16px !important; }
+.game_area_purchase_game :is(h1, h2.title) { padding: 0 !important; font-size: 17px !important; font-weight: 600 !important; line-height: 22px; }
+.game_area_purchase_game_wrapper { margin-bottom: 12px !important; }
+.game_purchase_discount_countdown { color: var(--web-green) !important; text-transform: none !important; }
+
+/* The price and button sit inside the card, not across its lower edge. */
+.game_area_purchase_game .game_purchase_action { position: static !important; display: flex; align-items: center; justify-content: flex-end; margin: 10px 0 0 !important; }
+.game_area_purchase_game .game_area_purchase_game_dropdown_right_panel { position: static !important; display: flex; justify-content: flex-end; margin-top: 12px; }
+.game_area_purchase_game .steamdb_link { position: static !important; margin-inline-end: auto !important; }
+
+.game_area_purchase_game_dropdown_subscription .steamdb_link { float: inline-start; margin-top: 21px !important; }
+.game_area_purchase_game_dropdown_description { padding-bottom: 0 !important; }
+
+/* As in the cart and wishlist: a price and its button in one capsule */
+.game_purchase_action_bg { box-sizing: border-box; height: auto !important; border-radius: 999px !important; background: var(--fill) !important; }
+.game_purchase_action_bg { display: flex !important; align-items: center; padding: 3px !important; }
+.game_purchase_action_bg > * { margin: 0 !important; }
+.game_purchase_action_bg .discount_block { background: none !important; }
+.game_purchase_action_bg :is(.discount_pct, .bundle_base_discount, .discount_icon) { border-radius: 999px !important; }
+/* A bundle's own discount, struck through above the total one */
+.game_purchase_action_bg .bundle_base_discount { font-size: 10px !important; line-height: 11px !important; }
+.game_purchase_action_bg .bundle_base_discount + .discount_pct { font-size: 15px !important; line-height: 17px !important; }
+.game_purchase_action_bg > :is(.game_purchase_price, .price) { padding: 0 12px !important; background: none !important; }
+
+.game_purchase_price_history { overflow: hidden; border-radius: 8px !important; background: var(--fill); border-spacing: 0 !important; border-collapse: collapse; }
+.game_purchase_price_history td { padding: 1px 14px !important; background: none !important; }
+.game_purchase_price_history td + td { box-shadow: -0.5px 0 0 var(--separator); }
+.game_purchase_price_history thead td { padding-top: 5px !important; color: var(--label-2) !important; font-size: 11px !important; }
+.game_purchase_price_history tbody td { padding-bottom: 5px !important; }
+
+/* Pop-up button for a subscription or edition */
+.game_area_purchase_game_dropdown_selection { border: 0 !important; border-radius: 999px !important; background: none !important; box-shadow: none !important; }
+.game_area_purchase_game_dropdown_selection:hover { background: var(--fill) !important; }
+[data-tahoe-scheme="light"] .game_area_purchase_game_dropdown_selection img { filter: grayscale(1) brightness(0.4); }
+.game_area_purchase_game_dropdown_menu_container { border: 0 !important; border-radius: 12px !important; overflow: hidden; background: var(--popover-background) !important; box-shadow: var(--popover-shadow) !important; }
+
+.game_area_already_owned { padding: 8px 14px !important; }
+.game_area_already_owned :is(.already_in_library, .ds_owned_flag) { color: var(--web-green) !important; }
+/* A game you own: a card with its state, then one with your hours and review */
+.game_area_already_owned.page_content { box-sizing: border-box; height: 40px; margin-bottom: 12px !important; padding-block: 0 !important; font-size: 15px !important; }
+.game_area_already_owned .ds_owned_flag { left: 0 !important; }
+.game_area_already_owned .ds_owned_flag { margin-inline-end: 10px !important; }
+.game_area_play_stats :is(#review_container h2, #review_container h2 a) { color: var(--label) !important; font-size: 17px !important; font-weight: 600 !important; }
+/* Its pop-up buttons share the checkout's style, in checkout.css. */
+.game_area_play_stats .dropcontainer { border: 0 !important; }
+.game_area_play_stats .review_controls { border-radius: 8px; background: var(--fill) !important; }
+.game_area_play_stats .content img { border-radius: 8px; }
+.package_in_library_flag { position: static !important; width: fit-content; margin-bottom: 8px; border-radius: 6px !important; box-shadow: none !important; }
+
+/* What a package or bundle holds */
+.package_contents_capsules_ctn { margin: 0 !important; padding: 4px 0 8px !important; background: none !important; }
+.package_contents_capsule a { display: block; overflow: hidden; border-radius: 6px; background: none !important; }
+.game_purchase_action_bg:has(> .btn_packageinfo) { margin-inline-end: 8px; padding: 3px 0 !important; background: none !important; }
+.btn_packageinfo .btn_medium, .btn_packageinfo .btn_medium > span { background: var(--fill) !important; color: var(--label) !important; box-shadow: none !important; }
+.btn_packageinfo .btn_medium > span { background: none !important; }
+.btn_packageinfo .btn_medium:hover { background: var(--fill-hover) !important; }
+
+:is(.ds_flag, .package_contents_bg, .game_area_bundle_discount_banner, .complete_your_collection) { border-radius: 6px; }
+
+/* ---------- Downloadable content: one card with rows ---------- */
+
+.game_area_dlc_section { margin-top: 36px !important; }
+.game_area_dlc_section > h2 { margin-bottom: 10px !important; }
+.game_area_dlc_section .note { border: 0 !important; border-radius: 999px !important; padding: 5px 14px !important; background: var(--fill) !important; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+.game_area_dlc_section .note:hover { background: var(--fill-hover) !important; }
+.game_area_dlc_section .note a { color: var(--label) !important; }
+.gameDlcBlocks { border-radius: 10px; background: var(--web-card); box-shadow: var(--web-hairline); }
+.game_area_dlc_row { margin: 0 !important; padding: 8px 10px !important; border-radius: 0 !important; background: none !important; }
+.game_area_dlc_row + .game_area_dlc_row { box-shadow: 0 -0.5px 0 var(--separator); }
+.game_area_dlc_row:first-child { border-radius: 10px 10px 0 0 !important; }
+.game_area_dlc_row:hover { background: var(--fill) !important; }
+.game_area_dlc_row .game_area_dlc_name { color: var(--label) !important; font-size: 13px; }
+.game_area_dlc_row .discount_block { background: none !important; }
+
+#dlc_purchase_action { margin-top: 10px !important; }
+
+/* ---------- Curators, text and requirements ---------- */
+
+.steam_curators_block { box-sizing: border-box; margin: 32px 0 !important; padding: 14px 16px !important; }
+.steam_curator_icon img { border-radius: 8px; }
+.review_box { margin-bottom: 12px; padding: 6px; }
+
+/* Art made for Steam's dark page, found by js/web-marks.js */
+[data-tahoe-scheme="light"] [data-tahoe-art="light"] { border-radius: 10px; background: #2a2a2d; }
+
+.game_area_description img { border-radius: 8px; }
+
+/* News: the text is on the card, not on a blurred copy of its picture. */
+.early_access_announcements h2 { margin-bottom: 12px !important; background: none !important; color: var(--label) !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.015em !important; }
+.OtherEvents_EventCtn > div:nth-child(2) { display: none !important; }
+
+/* The end of a long text fades into the page. */
+.game_page_autocollapse_fade { background: linear-gradient(transparent, var(--web-page) 70%) !important; }
+.game_page_autocollapse_readmore { background: none !important; color: var(--web-link) !important; font-size: 13px !important; font-weight: 500; text-transform: lowercase; }
+.game_page_autocollapse_readmore::first-letter { text-transform: uppercase; }
+.steam_curator_followed_text { color: var(--label-2) !important; }
+
+.sysreq_contents { box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: var(--web-card); box-shadow: var(--web-hairline); }
+.sysreq_contents :is(strong, .bb_ul > strong) { color: var(--label-2) !important; font-weight: 500 !important; }
+.sysreq_tab { border-radius: 999px; }
+.sysreq_tab.active { background: var(--mac-accent) !important; color: #fff !important; }
+.sysreq_tab:not(.active) { background: var(--fill) !important; color: var(--label) !important; }
+#game_area_legal { color: var(--label-3) !important; font-size: 11px; }
+
+/* ---------- Side column: every block is a card ---------- */
+
+.game_meta_data .block {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	padding: 14px 16px !important;
+	border-radius: 10px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+}
+.game_meta_data .block :is(.block_content, .block_content_inner) { padding: 0 !important; background: none !important; box-shadow: none !important; }
+.game_meta_data :is(.block_title, #LanguagesHeader, .block h2) { margin-bottom: 8px !important; color: var(--label) !important; font-size: 13px !important; font-weight: 600 !important; text-transform: none !important; }
+
+/* The newer blocks: Steam Deck, and achievements */
+.game_meta_data > div:not([class]) [id^="_r_"], .game_meta_data .noOpinionatedGlobalStyles a > div > span:first-child { color: var(--label) !important; font-size: 13px !important; font-weight: 600 !important; }
+.game_meta_data .noOpinionatedGlobalStyles a > div > div > div { border-radius: 8px; overflow: hidden; }
+
+/* "Is this game relevant to you?" is the title of the block after it. */
+.game_meta_data .block.heading { margin: 0 !important; padding-bottom: 0 !important; border-radius: 10px 10px 0 0 !important; clip-path: inset(-1px -1px 0); font-size: 13px !important; font-weight: 600; }
+.game_meta_data .block.heading + .block { padding-top: 10px !important; padding-inline-start: 34px !important; border-radius: 0 0 10px 10px !important; clip-path: inset(0 -1px -1px); }
+.game_meta_data .similarapp img { box-sizing: border-box; border-radius: 6px; border-inline-end: 0; }
+.game_meta_data .similar_recent_apps_container { display: flex; gap: 8px; margin-top: 6px !important; }
+.game_meta_data hr { background: var(--separator) !important; }
+
+/* Features, controllers and links are rows. */
+.game_meta_data :is(.game_area_details_specs_ctn, a.linkbar), #category_block > div:not([class]) > div > :not(:first-child) {
+	box-sizing: border-box;
+	margin: 0 -8px !important;
+	padding: 2px 8px !important;
+	border-radius: 7px !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.game_meta_data a:is(.game_area_details_specs_ctn, .linkbar):hover, #category_block > div:not([class]) > div > a:hover { background: var(--fill) !important; }
+.game_area_details_specs_ctn :is(.icon, .label), #category_block > div:not([class]) > div > :not(:first-child) :is(div, span) { background: none !important; color: var(--label) !important; }
+.game_meta_data a.linkbar { padding: 5px 8px !important; color: var(--web-link) !important; }
+#category_block summary { margin: 0 -8px; padding-inline: 8px; border-radius: 7px; }
+#category_block summary:hover { background: var(--fill); }
+#category_block summary > :is(div, span) { background: none !important; }
+#category_block > div:not([class]) > div > :first-child { color: var(--label-2) !important; }
+
+.anticheat_section { padding: 0 !important; background: none !important; }
+
+/* Third-party accounts, launchers and agreements */
+.game_meta_data .DRM_notice {
+	margin-top: 8px !important;
+	padding: 8px 12px !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	background: light-dark(rgba(255, 149, 0, 0.13), rgba(255, 159, 10, 0.16)) !important;
+	color: var(--label) !important;
+	font-size: 12px;
+	line-height: 1.35;
+}
+.game_meta_data .DRM_notice a { color: var(--web-link) !important; }
+
+.game_language_options tr { border-color: var(--separator) !important; }
+.game_language_options th { color: var(--label-2) !important; font-weight: 400 !important; }
+.game_language_options td { padding: 5px 0 !important; }
+
+.game_meta_data .communitylink_points_shop_item { border-radius: 8px !important; overflow: hidden; background: var(--fill) !important; }
+.game_meta_data a > div > div > div > img, .game_meta_data [class] > a > img { border-radius: 6px; }
+.game_details .details_block b { color: var(--label-2) !important; font-weight: 400 !important; }
+#game_area_metascore .score { border-radius: 8px; }
+
+.discovery_queue_overlay_bg {
+	width: auto !important;
+	border-radius: 999px;
+	background: var(--mac-accent) !important;
+}
+.discovery_queue_overlay_message { color: #fff !important; }
+
+/* ---------- More games ---------- */
+
+/* A blurred logo behind the row, found by js/web-marks.js */
+[data-tahoe-glow], [data-tahoe-glow] + div:not([data-tahoe-glow]) > div > img { display: none !important; }
+.game_description_column .FollowButton { background: var(--fill) !important; }
+.game_description_column .FollowButton:hover { background: var(--fill-hover) !important; }
+.game_description_column .SaleSectionHeader { font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.015em !important; }
+[data-tahoe-scheme="light"] :is(.CarouselBtnLeft, .CarouselBtnRight) svg { fill: var(--label-3) !important; }
+
+/* ---------- Customer reviews, marked by js/web-marks.js ---------- */
+
+[data-tahoe-review="wide"], [data-tahoe-review="narrow"] {
+	border-radius: 10px !important;
+	background: var(--web-card) !important;
+	box-shadow: var(--web-hairline) !important;
+}
+[data-tahoe-review="wide"] { padding: 14px 16px !important; }
+[data-tahoe-review="narrow"] { padding: 10px 12px 12px !important; }
+[data-tahoe-review] [data-tahoe-card] { padding: 8px 10px !important; background: var(--fill) !important; box-shadow: none !important; border-radius: 8px !important; }
+[data-tahoe-review="head"] > div { border-radius: 8px; overflow: hidden; }
+[data-tahoe-review="avatar"] > div { border-radius: 8px; overflow: hidden; }
+[data-tahoe-review="filters"] { border-radius: 10px; }
+[data-tahoe-review="filters"] > div > button { border-radius: 7px; }
+[data-tahoe-review="filters"] > div > button:hover { background: var(--fill) !important; }
+#app_reviews_hash [data-tahoe-review="total"] { border-radius: 10px !important; background: var(--web-card) !important; box-shadow: var(--web-hairline) !important; }
+.review_ctn, [data-tahoe-review="title"], [data-tahoe-review="filters"] ~ div { border-color: var(--separator) !important; }
+[data-tahoe-review="title"] h2 { color: var(--label) !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.015em; }
+#app_reviews_hash hr { border: 0 !important; height: 0.5px !important; background: var(--separator) !important; }
+

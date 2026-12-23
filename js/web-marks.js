@@ -96,6 +96,63 @@ function buttons(doc) {
 	}
 }
 
+/* Customer reviews on a game's page: a rule separates each text from its votes. */
+function reviews(doc) {
+	const root = doc.querySelector('#app_reviews_hash');
+	if (!root) return;
+	for (const rule of root.querySelectorAll('hr')) {
+		const content = rule.parentElement.parentElement;
+		const card = content.parentElement;
+		if (card.dataset.tahoeReview !== undefined) continue;
+		const wide = card.firstElementChild !== content;
+		card.dataset.tahoeReview = wide ? 'wide' : 'narrow';
+		content.firstElementChild.dataset.tahoeReview = 'head';
+		if (wide) card.firstElementChild.firstElementChild.dataset.tahoeReview = 'avatar';
+	}
+	const title = root.querySelector('h2')?.parentElement;
+	if (title) title.dataset.tahoeReview = 'title';
+	const filters = root.querySelector('button.DialogButton')?.parentElement.parentElement;
+	if (filters?.offsetHeight < 60) filters.dataset.tahoeReview = 'filters';
+	/* The verdict, and the totals beside it */
+	const verdict = title?.nextElementSibling?.children;
+	if (verdict?.length === 4) for (const el of [verdict[1], ...verdict[2].children]) el.dataset.tahoeReview = 'total';
+}
+
+/* Developers draw for Steam's dark page. White logos on a clear ground need one of their own in the light appearance. */
+const drawn = new WeakSet();
+
+function clearArt(doc) {
+	for (const img of doc.querySelectorAll('.game_area_description img, #awardsTable img')) {
+		if (drawn.has(img) || !img.complete || !img.naturalWidth) continue;
+		drawn.add(img);
+		if (/\.jpe?g(\?|$)/i.test(img.currentSrc)) continue;
+		const copy = new Image();
+		copy.crossOrigin = 'anonymous';
+		copy.onload = () => {
+			const canvas = new OffscreenCanvas(24, 24).getContext('2d');
+			canvas.drawImage(copy, 0, 0, 24, 24);
+			const { data } = canvas.getImageData(0, 0, 24, 24);
+			let cover = 0;
+			let light = 0;
+			for (let i = 0; i < data.length; i += 4) {
+				cover += data[i + 3];
+				light += (data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11) * data[i + 3];
+			}
+			if (cover < 24 * 24 * 255 * 0.7 && light / cover > 170) img.dataset.tahoeArt = 'light';
+		};
+		copy.src = img.currentSrc;
+	}
+}
+
+/* Steam draws some logos blurred behind a row of games. */
+function glows(doc) {
+	for (const canvas of doc.querySelectorAll('.game_description_column canvas')) {
+		for (const el of canvas.parentElement.parentElement.children) {
+			if (getComputedStyle(el).position === 'absolute' && !el.textContent.trim()) el.dataset.tahoeGlow = '';
+		}
+	}
+}
+
 const checked = new WeakSet();
 
 /* Grey or translucent, which is what every panel becomes after recolouring. */
@@ -107,6 +164,11 @@ function isPanel({ backgroundColor, backgroundImage }) {
 		const [r, g, b, a = 1] = colour.match(/[\d.]+/g).map(Number);
 		return Math.max(r, g, b) - Math.min(r, g, b) < 14 && (a === 1 || a < 0.7);
 	}) && colours.some((colour) => !/, 0\)$/.test(colour));
+}
+
+/* Only a shadow is left of a panel that was painted with a glow. */
+function isRaised({ backgroundColor, backgroundImage, boxShadow }) {
+	return backgroundImage === 'none' && backgroundColor.endsWith(', 0)') && /^rgba?\([^()]*\) (-?[\d.]+px ){2}[1-9]/.test(boxShadow) && !boxShadow.includes('inset');
 }
 
 /* Text over artwork keeps the dark palette. Layers of artwork sit behind their siblings. */
@@ -142,7 +204,7 @@ function cards(doc) {
 		}
 		if (el.closest('[data-tahoe-toolbar], button, [role="dialog"], [role="menu"]')) continue;
 		const style = getComputedStyle(el);
-		if (style.position === 'fixed' || style.position === 'absolute' || !isPanel(style)) continue;
+		if (style.position === 'fixed' || style.position === 'absolute' || !(isPanel(style) || isRaised(style))) continue;
 		if (width > 1400 || width >= doc.documentElement.clientWidth * 0.95) el.dataset.tahoeCard = 'none';
 		else el.dataset.tahoeCard = el.parentElement.closest('[data-tahoe-card=""]') ? 'none' : '';
 	}
@@ -154,6 +216,9 @@ export function markParts(doc) {
 		doc.querySelectorAll('[data-tahoe-toolbar]').forEach(menus);
 		buttons(doc);
 		prices(doc);
+		reviews(doc);
+		glows(doc);
+		clearArt(doc);
 		cards(doc);
 	};
 	/* Pages load in bursts; one pass per burst is enough. */
